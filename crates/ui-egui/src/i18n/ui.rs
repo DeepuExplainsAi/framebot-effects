@@ -3711,8 +3711,8 @@ const SWEDISH: &[(&str, &str)] = &[
     ("Action", "Åtgärd"),
     ("Data", "Data"),
     (
-        "Writes other editors XML (.xml), which VAE FrameBot AI opens with File ▸ Import. Native .prproj files are not written.",
-        "Skriver other editors XML (.xml), som VAE FrameBot AI öppnar med Arkiv ▸ Importera. Ursprungliga .prproj-filer skrivs inte.",
+        "Writes other editors XML (.xml), which VE FrameBot AI opens with File ▸ Import. Native .prproj files are not written.",
+        "Skriver other editors XML (.xml), som VE FrameBot AI öppnar med Arkiv ▸ Importera. Ursprungliga .prproj-filer skrivs inte.",
     ),
     ("File", "Fil"),
     ("Format", "Format"),
@@ -3732,7 +3732,7 @@ const SWEDISH: &[(&str, &str)] = &[
     ("Luminance", "Luminans"),
     ("CMX 3600 EDL (.edl, V1 only)", "CMX 3600 EDL (.edl, endast V1)"),
     ("OMF (.omf, audio)", "OMF (.omf, ljud)"),
-    ("Layers VAE FrameBot AI can't show (text, shapes, effects…)", "Lager som VAE FrameBot AI inte kan visa (text, former, effekter…)"),
+    ("Layers VE FrameBot AI can't show (text, shapes, effects…)", "Lager som VE FrameBot AI inte kan visa (text, former, effekter…)"),
     ("Pre-render", "Förrendera"),
     ("Puppet Follow-Through", "Dockans eftersläpning"),
     ("Puppet Record Options", "Inspelningsalternativ för docka"),
@@ -3747,7 +3747,7 @@ const SWEDISH: &[(&str, &str)] = &[
     ("Auto-trace", "Autokonturera"),
     ("Scene Edit Detection", "Identifiering av scensnitt"),
     ("Align Video to Data", "Justera video efter data"),
-    ("Export VAE FrameBot AI Project", "Exportera VAE FrameBot AI-projekt"),
+    ("Export VE FrameBot AI Project", "Exportera VE FrameBot AI-projekt"),
     ("New Placeholder", "Ny platshållare"),
     ("Solid Settings", "Inställningar för enfärgad yta"),
     ("Save as Template", "Spara som mall"),
@@ -9043,8 +9043,8 @@ const GEORGIAN_PANELS: &[(&str, &str)] = &[
     ("Video start (ISO date-time, hh:mm:ss, timecode; empty: file date)", "ვიდეოს დასაწყისი (ISO თარიღი-დრო, hh:mm:ss, თაიმკოდი; ცარიელი: ფაილის თარიღი)"),
     ("First sample at (comp seconds)", "პირველი ნიმუში (კომპოზიციის წამი)"),
     (
-        "Writes other editors XML (.xml), which VAE FrameBot AI opens with File ▸ Import. Native .prproj files are not written.",
-        "იწერს other editors XML-ს (.xml), რომელსაც VAE FrameBot AI ხსნის ბრძანებით File ▸ Import. მშობლიური .prproj ფაილები არ იწერება.",
+        "Writes other editors XML (.xml), which VE FrameBot AI opens with File ▸ Import. Native .prproj files are not written.",
+        "იწერს other editors XML-ს (.xml), რომელსაც VE FrameBot AI ხსნის ბრძანებით File ▸ Import. მშობლიური .prproj ფაილები არ იწერება.",
     ),
     ("File", "ფაილი"),
     ("Format", "ფორმატი"),
@@ -9086,7 +9086,7 @@ const GEORGIAN_PANELS: &[(&str, &str)] = &[
     ("Split and Precompose", "დაყოფა და კომპოზიციაში მოთავსება"),
     ("CMX 3600 EDL (.edl, V1 only)", "CMX 3600 EDL (.edl, მხოლოდ V1)"),
     ("OMF (.omf, audio)", "OMF (.omf, აუდიო)"),
-    ("Layers VAE FrameBot AI can't show (text, shapes, effects…)", "VAE FrameBot AI-ში უხილავი შრეები"),
+    ("Layers VE FrameBot AI can't show (text, shapes, effects…)", "VE FrameBot AI-ში უხილავი შრეები"),
     ("All layers", "ყველა შრე"),
     ("None (leave them out)", "არცერთი (გამოტოვება)"),
     ("Nested sequences", "ჩადგმული სეკვენციები"),
@@ -9104,7 +9104,7 @@ const GEORGIAN_PANELS: &[(&str, &str)] = &[
     ("Auto-trace", "ავტომატური ვექტორიზაცია"),
     ("Scene Edit Detection", "სცენების ჭრილების ამოცნობა"),
     ("Align Video to Data", "ვიდეოს მონაცემებთან სწორება"),
-    ("Export VAE FrameBot AI Project", "VAE FrameBot AI-ს პროექტის ექსპორტი"),
+    ("Export VE FrameBot AI Project", "VE FrameBot AI-ს პროექტის ექსპორტი"),
     ("New Placeholder", "ახალი ჩანაცვლების ობიექტი"),
     ("Solid Settings", "სოლიდის პარამეტრები"),
     ("Save as Template", "შაბლონად შენახვა"),
@@ -10040,8 +10040,8 @@ const FRENCH: &[(&str, &str)] = &[
     ("Video start (ISO date-time, hh:mm:ss, timecode; empty: file date)", "Début de la vidéo (date-heure ISO, hh:mm:ss, timecode ; vide : date du fichier)"),
     ("First sample at (comp seconds)", "Premier échantillon à (secondes de composition)"),
     (
-        "Writes other editors XML (.xml), which VAE FrameBot AI opens with File ▸ Import. Native .prproj files are not written.",
-        "Écrit un XML other editors (.xml), que VAE FrameBot AI ouvre avec Fichier ▸ Importer. Les fichiers .prproj natifs ne sont pas écrits.",
+        "Writes other editors XML (.xml), which VE FrameBot AI opens with File ▸ Import. Native .prproj files are not written.",
+        "Écrit un XML other editors (.xml), que VE FrameBot AI ouvre avec Fichier ▸ Importer. Les fichiers .prproj natifs ne sont pas écrits.",
     ),
     ("File", "Fichier"),
     ("Format", "Format"),
@@ -10083,7 +10083,7 @@ const FRENCH: &[(&str, &str)] = &[
     ("Split and Precompose", "Fractionner et précomposer"),
     ("CMX 3600 EDL (.edl, V1 only)", "CMX 3600 EDL (.edl, V1 uniquement)"),
     ("OMF (.omf, audio)", "OMF (.omf, audio)"),
-    ("Layers VAE FrameBot AI can't show (text, shapes, effects…)", "Calques que VAE FrameBot AI ne peut pas afficher (texte, formes, effets…)"),
+    ("Layers VE FrameBot AI can't show (text, shapes, effects…)", "Calques que VE FrameBot AI ne peut pas afficher (texte, formes, effets…)"),
     ("All layers", "Tous les calques"),
     ("None (leave them out)", "Aucun (les exclure)"),
     ("Nested sequences", "Séquences imbriquées"),
@@ -10101,7 +10101,7 @@ const FRENCH: &[(&str, &str)] = &[
     ("Auto-trace", "Tracé automatique"),
     ("Scene Edit Detection", "Détection des coupes de scène"),
     ("Align Video to Data", "Aligner la vidéo sur les données"),
-    ("Export VAE FrameBot AI Project", "Exporter un projet VAE FrameBot AI"),
+    ("Export VE FrameBot AI Project", "Exporter un projet VE FrameBot AI"),
     ("New Placeholder", "Nouvel espace réservé"),
     ("Solid Settings", "Paramètres du solide"),
     ("Save as Template", "Enregistrer en tant que modèle"),
@@ -10471,7 +10471,7 @@ mod tests {
                 }
             }
             // A real interchange label remains factual, not rewritten or rejected.
-            assert!(!tr("Export VAE FrameBot AI Project").is_empty());
+            assert!(!tr("Export VE FrameBot AI Project").is_empty());
         }
         set_current("en");
     }

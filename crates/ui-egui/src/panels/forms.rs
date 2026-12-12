@@ -469,21 +469,21 @@ fn project_settings_form(s: &effectcraft_engine::Session) -> (String, Vec<Field>
     )
 }
 
-/// The Export VAE FrameBot AI Project dialog's title and fields.
+/// The Export VE FrameBot AI Project dialog's title and fields.
 fn export_timeline_form(s: &effectcraft_engine::Session) -> (String, Vec<Field>) {
     let name = s.active_comp_id().and_then(|c| s.project.item(c)).map(|i| i.name.clone()).unwrap_or_else(|| "Composition".into());
     let dir = s.path.as_deref().and_then(|p| std::path::Path::new(p).parent()).map(|d| d.to_path_buf()).unwrap_or_default();
     let path = dir.join(format!("{name}.xml")).to_string_lossy().to_string();
     (
-        "Export VAE FrameBot AI Project".into(),
+        "Export VE FrameBot AI Project".into(),
         vec![
-            Field::note("note", "Writes other editors XML (.xml), which VAE FrameBot AI opens with File ▸ Import. Native .prproj files are not written."),
+            Field::note("note", "Writes other editors XML (.xml), which VE FrameBot AI opens with File ▸ Import. Native .prproj files are not written."),
             Field::save_path("path", "File", &path),
             Field::choice(
                 "format",
                 "Format",
                 &[
-                    ("other editors XML (.xml) – VAE FrameBot AI", json!("xml")),
+                    ("other editors XML (.xml) – VE FrameBot AI", json!("xml")),
                     ("FCPXML (.fcpxml)", json!("fcpxml")),
                     ("OpenTimelineIO (.otio)", json!("otio")),
                     ("CMX 3600 EDL (.edl, V1 only)", json!("edl")),
@@ -496,7 +496,7 @@ fn export_timeline_form(s: &effectcraft_engine::Session) -> (String, Vec<Field>)
                 "prerender",
                 "Pre-render (ProRes 4444)",
                 &[
-                    ("Layers VAE FrameBot AI can't show (text, shapes, effects…)", json!("unsupported")),
+                    ("Layers VE FrameBot AI can't show (text, shapes, effects…)", json!("unsupported")),
                     ("All layers", json!("all")),
                     ("None (leave them out)", json!("none")),
                 ],
@@ -806,7 +806,7 @@ pub fn open_form(app: &mut EffectcraftApp, id: &str, p: &Value) -> bool {
                 ],
             )
         }
-        // File ▸ Export ▸ VAE FrameBot AI Project…: other editors XML (or FCPXML / OTIO / EDL).
+        // File ▸ Export ▸ VE FrameBot AI Project…: other editors XML (or FCPXML / OTIO / EDL).
         "file.exportTimeline" if !has(p, &["path"]) => {
             // Its pre-renders run as a job in Window ▸ Progress, not with the window waiting (#2269).
             match base.as_object_mut() {
