@@ -105,7 +105,7 @@ fn lower_third(p: &mut Project) -> Comp {
             false,
             [-280.0, 0.0],
             [280.0, 0.0],
-            Gradient { colors: vec![(0.0, [0.18, 0.55, 0.92, 1.0]), (1.0, [0.55, 0.32, 0.98, 1.0])], opacities: vec![(0.0, 1.0), (1.0, 1.0)] },
+            Gradient { colors: vec![(0.0, [1.0, 0.45, 0.05, 1.0]), (1.0, [1.0, 0.75, 0.25, 1.0])], opacities: vec![(0.0, 1.0), (1.0, 1.0)] },
         );
         let g = build::shape_group(&mut ids, "Bar", vec![rect, gfill]);
         contents(&mut bar, vec![g]);
@@ -116,8 +116,8 @@ fn lower_third(p: &mut Project) -> Comp {
     let mut title = text_layer(
         p,
         &c,
-        "Made with FrameBot AI",
-        TextDoc { text: "Made with FrameBot AI".into(), size: 40.0, style: "SemiBold".into(), justify: Justify::Center, ..Default::default() },
+        "Directed by an AI agent",
+        TextDoc { text: "Directed by an AI agent".into(), size: 40.0, style: "SemiBold".into(), justify: Justify::Center, ..Default::default() },
         [440.0, 914.0],
     );
     anim(&mut title, "transform/opacity", keys(&[(0.4, Value::Scalar(0.0)), (0.9, Value::Scalar(100.0))]));
@@ -192,7 +192,7 @@ fn showcase_3d(p: &mut Project, solids: ItemId) -> Comp {
             ("width", Value::Scalar(100.0)),
             ("height", Value::Scalar(100.0)),
             ("border", Value::Scalar(3.0)),
-            ("color", Value::Color(hex("#6F7BB8"))),
+            ("color", Value::Color(hex("#B8856F"))),
             ("opacity", Value::Scalar(45.0)),
             ("blendingMode", Value::Enum(1)),
         ],
@@ -214,7 +214,7 @@ fn showcase_3d(p: &mut Project, solids: ItemId) -> Comp {
         p,
         &c,
         "3D Title",
-        TextDoc { text: "DEPTH SCENE".into(), size: 150.0, style: "Bold".into(), tracking: 60.0, justify: Justify::Center, ..Default::default() },
+        TextDoc { text: "DEPTH STAGE".into(), size: 150.0, style: "Bold".into(), tracking: 60.0, justify: Justify::Center, ..Default::default() },
         [960.0, 560.0],
     );
     title.switches.three_d = true;
@@ -250,7 +250,7 @@ fn showcase_3d(p: &mut Project, solids: ItemId) -> Comp {
     set(&mut key, "lightOptions/shadowDiffusion", Value::Scalar(12.0));
     let mut fill = build::layer(p, &c, "Fill Light", LayerSource::Light { kind: effectcraft_project::LightKind::Ambient }, (1920, 1080), None);
     set(&mut fill, "lightOptions/intensity", Value::Scalar(35.0));
-    set(&mut fill, "lightOptions/color", Value::Color(hex("#B9C8FF")));
+    set(&mut fill, "lightOptions/color", Value::Color(hex("#FFD9B9")));
 
     // 2D caption on top (2D layers break 3D groups, so it always draws over the 3D scene).
     let mut caption = text_layer(
@@ -258,7 +258,7 @@ fn showcase_3d(p: &mut Project, solids: ItemId) -> Comp {
         &c,
         "Caption",
         TextDoc {
-            text: "ORBIT  ·  LIGHT  ·  SHADOW  ·  DEPTH".into(),
+            text: "CAMERA  ·  LIGHT  ·  SHADOW  ·  DEPTH".into(),
             size: 30.0,
             style: "Medium".into(),
             tracking: 220.0,
@@ -297,8 +297,8 @@ pub fn demo_project() -> Project {
         &[
             ("start", Value::Vec2([960.0, 470.0])),
             ("end", Value::Vec2([960.0, 1500.0])),
-            ("startColor", Value::Color(hex("#26306E"))),
-            ("endColor", Value::Color(hex("#05060D"))),
+            ("startColor", Value::Color(hex("#4A1E05"))),
+            ("endColor", Value::Color(hex("#0B0503"))),
             ("shape", Value::Enum(1)),
         ],
     );
@@ -307,20 +307,20 @@ pub fn demo_project() -> Project {
     let mut null = build::layer(&mut p, &comp, "Controller", LayerSource::Null, (100, 100), None);
     set(&mut null, "transform/anchor", Value::Vec3([50.0, 50.0, 0.0]));
     set(&mut null, "transform/position", Value::Vec3([960.0, 540.0, 0.0]));
-    anim(&mut null, "transform/rotation", vec![Keyframe::new(t(0.0), Value::Scalar(-30.0)), Keyframe::new(t(10.0), Value::Scalar(60.0))]);
+    anim(&mut null, "transform/rotation", vec![Keyframe::new(t(0.0), Value::Scalar(20.0)), Keyframe::new(t(10.0), Value::Scalar(-90.0))]);
     let null_id = null.id;
 
     // Orbit rings with trim-path write-on.
-    let mut rings = build::layer(&mut p, &comp, "Halo Rings", LayerSource::Shape, (1920, 1080), None);
+    let mut rings = build::layer(&mut p, &comp, "Orbit Arcs", LayerSource::Shape, (1920, 1080), None);
     let mut next = p.next_id;
     {
         let mut ids = Ids(&mut next);
-        let e1 = build::shape_ellipse(&mut ids, [720.0, 720.0], [0.0, 0.0]);
-        let s1 = build::shape_stroke(&mut ids, hex("#3D8FF5"), 4.0);
+        let e1 = build::shape_ellipse(&mut ids, [600.0, 600.0], [0.0, 0.0]);
+        let s1 = build::shape_stroke(&mut ids, hex("#FF9933"), 4.0);
         let tr1 = build::shape_trim(&mut ids, 0.0, 0.0, 0.0);
-        let g1 = build::shape_group(&mut ids, "Inner Ring", vec![e1, tr1, s1]);
-        let e2 = build::shape_ellipse(&mut ids, [860.0, 860.0], [0.0, 0.0]);
-        let mut s2 = build::shape_stroke(&mut ids, hex("#8E6BFF"), 2.0);
+        let g1 = build::shape_group(&mut ids, "Arc A", vec![e1, tr1, s1]);
+        let e2 = build::shape_ellipse(&mut ids, [780.0, 780.0], [0.0, 0.0]);
+        let mut s2 = build::shape_stroke(&mut ids, hex("#FFD27A"), 2.0);
         if let Some(d) = s2.sub_mut("dashes") {
             if let Some(x) = d.get_mut("dash") {
                 x.value = Value::Scalar(18.0);
@@ -333,7 +333,7 @@ pub fn demo_project() -> Project {
             x.value = Value::Enum(1);
         }
         let tr2 = build::shape_trim(&mut ids, 0.0, 0.0, 0.0);
-        let g2 = build::shape_group(&mut ids, "Outer Ring", vec![e2, tr2, s2]);
+        let g2 = build::shape_group(&mut ids, "Arc B", vec![e2, tr2, s2]);
         contents(&mut rings, vec![g1, g2]);
     }
     p.next_id = next;
@@ -341,19 +341,19 @@ pub fn demo_project() -> Project {
     rings.parent = Some(null_id);
     anim(&mut rings, "contents/group#1/contents/trim/end", keys(&[(0.2, Value::Scalar(0.0)), (1.8, Value::Scalar(100.0))]));
     anim(&mut rings, "contents/group#2/contents/trim/end", keys(&[(0.5, Value::Scalar(0.0)), (2.3, Value::Scalar(100.0))]));
-    anim(&mut rings, "contents/group#2/contents/trim/offset", vec![Keyframe::new(t(0.0), Value::Scalar(0.0)), Keyframe::new(t(10.0), Value::Scalar(-240.0))]);
+    anim(&mut rings, "contents/group#2/contents/trim/offset", vec![Keyframe::new(t(0.0), Value::Scalar(0.0)), Keyframe::new(t(10.0), Value::Scalar(360.0))]);
 
     // Tick burst: a repeater of rounded bars around the centre.
-    let mut burst = build::layer(&mut p, &comp, "Spark Burst", LayerSource::Shape, (1920, 1080), None);
+    let mut burst = build::layer(&mut p, &comp, "Tick Ring", LayerSource::Shape, (1920, 1080), None);
     let mut next = p.next_id;
     {
         let mut ids = Ids(&mut next);
-        let r = build::shape_rect(&mut ids, [6.0, 36.0], [0.0, -470.0], 3.0);
-        let f = build::shape_fill(&mut ids, hex("#E8EEFF"));
-        let mut rep = build::shape_repeater(&mut ids, 60.0, [0.0, 0.0]);
+        let r = build::shape_rect(&mut ids, [10.0, 54.0], [0.0, -430.0], 3.0);
+        let f = build::shape_fill(&mut ids, hex("#FFE9CC"));
+        let mut rep = build::shape_repeater(&mut ids, 36.0, [0.0, 0.0]);
         if let Some(tr) = rep.sub_mut("transform") {
             if let Some(x) = tr.get_mut("rotation") {
-                x.value = Value::Scalar(6.0);
+                x.value = Value::Scalar(10.0);
             }
             if let Some(x) = tr.get_mut("endOpacity") {
                 x.value = Value::Scalar(8.0);
@@ -380,7 +380,7 @@ pub fn demo_project() -> Project {
             [-320.0, 0.0],
             [320.0, 0.0],
             Gradient {
-                colors: vec![(0.0, [0.24, 0.56, 0.96, 1.0]), (1.0, [0.56, 0.42, 1.0, 1.0])],
+                colors: vec![(0.0, [1.0, 0.5, 0.1, 1.0]), (1.0, [1.0, 0.82, 0.4, 1.0])],
                 opacities: vec![(0.0, 0.0), (0.2, 1.0), (0.8, 1.0), (1.0, 0.0)],
             },
         );
@@ -396,7 +396,7 @@ pub fn demo_project() -> Project {
         &mut p,
         &comp,
         "FRAMEBOT AI",
-        TextDoc { text: "FRAMEBOT AI".into(), size: 148.0, style: "Bold".into(), tracking: 120.0, justify: Justify::Center, ..Default::default() },
+        TextDoc { text: "FRAMEBOT AI".into(), size: 160.0, style: "Bold".into(), tracking: 120.0, justify: Justify::Center, ..Default::default() },
         [960.0, 560.0],
     );
     let mut next = p.next_id;
@@ -441,11 +441,11 @@ pub fn demo_project() -> Project {
         &comp,
         "Tagline",
         TextDoc {
-            text: "TITLES  ·  MOTION  ·  EFFECTS  ·  BUILT FOR CREATORS".into(),
+            text: "PROMPT  ·  ANIMATE  ·  EXPORT  ·  FRAMEBOT AI".into(),
             size: 30.0,
             style: "Medium".into(),
             tracking: 260.0,
-            fill: [0.68, 0.75, 1.0, 1.0],
+            fill: [1.0, 0.8, 0.55, 1.0],
             justify: Justify::Center,
             ..Default::default()
         },
