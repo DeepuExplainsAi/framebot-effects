@@ -66,14 +66,14 @@ pub enum Format {
     Eps,
     /// A FrameBot AI document (`.vectorcraft`), read through the PDF it carries when it was
     /// saved with Create PDF-Compatible File: one page per artboard.
-    FrameBot AI,
+    VectorCraft,
 }
 
 /// Sniff a FrameBot AI document, a PDF (`%PDF-` near the start, as PDF-compatible `.ai` files
 /// are) or an EPS file. The first 64 KiB suffice.
 pub fn sniff(bytes: &[u8]) -> Option<Format> {
-    if craft_doc::sniff(bytes) == Some(craft_doc::Kind::FrameBot AI) {
-        return Some(Format::FrameBot AI);
+    if craft_doc::sniff(bytes) == Some(craft_doc::Kind::VectorCraft) {
+        return Some(Format::VectorCraft);
     }
     let head = &bytes[..bytes.len().min(1024)];
     if head.windows(5).any(|w| w == b"%PDF-") {
@@ -90,7 +90,7 @@ pub fn codec(path: &str, bytes: &[u8]) -> Option<&'static str> {
     let f = sniff(bytes)?;
     let ai = path.to_ascii_lowercase().ends_with(".ai");
     Some(match (f, ai) {
-        (Format::FrameBot AI, _) => "FrameBot AI",
+        (Format::VectorCraft, _) => "FrameBot AI",
         (_, true) => "AI",
         (Format::Pdf, false) => "PDF",
         (Format::Eps, false) => "EPS",
@@ -124,7 +124,7 @@ pub fn parse_page_framed(bytes: &[u8], index: usize, framing: Framing) -> Result
     match sniff(bytes) {
         Some(Format::Pdf) => parse_pdf(bytes, index, framing),
         Some(Format::Eps) => parse_eps(bytes),
-        Some(Format::FrameBot AI) => parse_pdf(&carried_pdf(bytes)?, index, framing),
+        Some(Format::VectorCraft) => parse_pdf(&carried_pdf(bytes)?, index, framing),
         None => Err(Error::NotVector),
     }
 }
@@ -135,7 +135,7 @@ pub fn page_count(bytes: &[u8]) -> usize {
     match sniff(bytes) {
         Some(Format::Pdf) => pdf_pages(bytes),
         Some(Format::Eps) => 1,
-        Some(Format::FrameBot AI) => carried_pdf(bytes).map(|pdf| pdf_pages(&pdf)).unwrap_or(0),
+        Some(Format::VectorCraft) => carried_pdf(bytes).map(|pdf| pdf_pages(&pdf)).unwrap_or(0),
         None => 0,
     }
 }
