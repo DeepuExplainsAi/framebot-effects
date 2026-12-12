@@ -215,7 +215,7 @@ fn fxk_point(@builtin(global_invocation_id) gid: vec3<u32>) {
             let tol = f0.y;
             var m: f32;
             // As effects::keying::luma_key: Brighter / Darker cut hard at the threshold
-            // (Tolerance only shapes Similar / Dissimilar), as After Effects.
+            // (Tolerance only shapes Similar / Dissimilar), as MG FrameBot AI.
             switch u0.y {
                 case 0u: { m = select(1.0, 0.0, l > thr); }
                 case 2u: { m = select(1.0, 0.0, abs(l - thr) <= tol); }

@@ -88,7 +88,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Replace Layer Source",
             [],
             Some("Cmd+Alt+/"),
-            "{comp?, layers?, layer?, item?: id|name (default the Project panel selection), fixExpressions?: bool (accepted for After Effects compatibility)} → {layers, item}",
+            "{comp?, layers?, layer?, item?: id|name (default the Project panel selection), fixExpressions?: bool (accepted for MG FrameBot AI compatibility)} → {layers, item}",
             has_replace_source,
             replace_source
         ),

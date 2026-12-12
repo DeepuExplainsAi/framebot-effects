@@ -1045,7 +1045,7 @@ mod tests {
             for (i, &ae) in row.iter().enumerate() {
                 let x = 8 + i as i64;
                 let a = out.get(x, y)[3] * 255.0;
-                assert!((a - ae as f32).abs() <= 2.5, "({x}, {y}): {a} vs After Effects {ae}");
+                assert!((a - ae as f32).abs() <= 2.5, "({x}, {y}): {a} vs MG FrameBot AI {ae}");
             }
         }
         // Where the edge meets the layer's left side the feather leans opaque, as in After

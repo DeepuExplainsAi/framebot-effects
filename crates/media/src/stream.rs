@@ -312,7 +312,7 @@ mod tests {
             DecodedFrame::Film(frame) => Some(frame),
             DecodedFrame::Craft(_) => None,
         }
-        .ok_or("the MJPEG baseline must use FilmCraft")?;
+        .ok_or("the MJPEG baseline must use VE FrameBot AI")?;
         assert_eq!((frame.width, frame.height), (u32::from(WIDTH), u32::from(HEIGHT)));
         let rgba = match &frame.data {
             PixelData::Rgba8(rgba) => Some(rgba),

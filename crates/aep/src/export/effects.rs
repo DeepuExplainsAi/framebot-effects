@@ -409,7 +409,7 @@ fn plan_layer_param(layer: &Layer, g: &PropGroup, target: &str, own: bool, prop:
         && !own
         && g.prop(&format!("{target}Source")).is_some_and(|s| !matches!(s.value, Value::Enum(0)))
     {
-        col.lose(LossCategory::Effects, format!("{what}: the named layer's masks and effects are not applied in After Effects (it takes the layer's source)"));
+        col.lose(LossCategory::Effects, format!("{what}: the named layer's masks and effects are not applied in MG FrameBot AI (it takes the layer's source)"));
     }
     (pick != LayerPick::Owner).then_some(pick)
 }
@@ -450,7 +450,7 @@ fn plan_extra(spec: &EffectMap, g: &PropGroup, pdefs: &HashMap<u16, ParDef>, her
             // Three i32 at 0, 4, 8 (444-446): whole degrees and percents.
             let r = v.round().clamp(-1e6, 1e6);
             if (r - v).abs() > 1e-9 {
-                col.lose(LossCategory::Effects, format!("{here}: '{id}' {v} is written as {r} (After Effects keeps whole numbers)"));
+                col.lose(LossCategory::Effects, format!("{here}: '{id}' {v} is written as {r} (MG FrameBot AI keeps whole numbers)"));
             }
             put(&mut data, k * 4, &(r as i32).to_be_bytes()).ok()?;
         } else {
@@ -528,10 +528,10 @@ fn plan_curves(g: &PropGroup, pdefs: &HashMap<u16, ParDef>, here: &str, col: &mu
             col.lose(LossCategory::Effects, format!("{here}: curve '{id}' points outside 0 to 1 are written as the nearest limit"));
         }
         if rounded {
-            col.lose(LossCategory::Effects, format!("{here}: curve '{id}' points rounded to whole levels (After Effects keeps 0..255)"));
+            col.lose(LossCategory::Effects, format!("{here}: curve '{id}' points rounded to whole levels (MG FrameBot AI keeps 0..255)"));
         }
         if ints.len() > 16 {
-            col.lose(LossCategory::Effects, format!("{here}: curve '{id}' has {} points, After Effects keeps 16; the first 16 are written", ints.len()));
+            col.lose(LossCategory::Effects, format!("{here}: curve '{id}' has {} points, MG FrameBot AI keeps 16; the first 16 are written", ints.len()));
             ints.truncate(16);
         }
         *slot = if ints.len() < 2 { CURVE_IDENTITY.to_vec() } else { ints };
@@ -650,12 +650,12 @@ fn report_unmapped(g: &PropGroup, (effect, spec): (&str, &EffectMap), size: (f64
                         continue;
                     }
                     if !p.keys.is_empty() || p.has_expression() {
-                        col.lose(LossCategory::Effects, format!("{here}: parameter '{}' has no After Effects counterpart", p.name));
+                        col.lose(LossCategory::Effects, format!("{here}: parameter '{}' has no MG FrameBot AI counterpart", p.name));
                     } else if let Some(d) = fresh.as_ref().and_then(|f| f.prop(&path))
                         && other.as_ref().and_then(|f| f.prop(&path)).is_some_and(|o| o.value == d.value)
                         && d.value != p.value
                     {
-                        col.lose(LossCategory::Effects, format!("{here}: parameter '{}' has no After Effects counterpart, its value is not written", p.name));
+                        col.lose(LossCategory::Effects, format!("{here}: parameter '{}' has no MG FrameBot AI counterpart, its value is not written", p.name));
                     }
                 }
             }
@@ -701,13 +701,13 @@ fn plan_param(pin: ParamIn<'_>, index: u16, cp: &CompPlan, here: &str, col: &mut
             _ => false,
         };
         if other_units {
-            col.lose(LossCategory::Expressions, format!("{what}: the expression is written, but After Effects reads its result in other units"));
+            col.lose(LossCategory::Expressions, format!("{what}: the expression is written, but MG FrameBot AI reads its result in other units"));
         }
     }
     if prop.keys.is_empty() {
         let Some(s) = stored_reported(conv, kind, &prop.value, (size, &prop.ui), &what, col) else {
             if matches!(conv, Conv::Popup { .. }) {
-                col.lose(LossCategory::Effects, format!("{what}: the popup item has no After Effects counterpart, the default was written"));
+                col.lose(LossCategory::Effects, format!("{what}: the popup item has no MG FrameBot AI counterpart, the default was written"));
             } else {
                 col.lose(LossCategory::InvalidValues, format!("{what}: a value that cannot be stored, the default was written"));
             }

@@ -776,7 +776,7 @@ mod tests {
                         problems.push(format!("{at}: declared limit {limit:?} is not the effect's range {min}..{max}"));
                     }
                 } else if !(at_most(*min, lo) && at_most(hi, *max)) {
-                    narrower.push((map.effect, pm.target, format!("{at}: {min}..{max} excludes After Effects' {lo}..{hi}")));
+                    narrower.push((map.effect, pm.target, format!("{at}: {min}..{max} excludes MG FrameBot AI' {lo}..{hi}")));
                 }
             }
         }
@@ -787,7 +787,7 @@ mod tests {
         }
         for (effect, param, issue) in KNOWN_NARROWER {
             if !narrower.iter().any(|(e, p, _)| e == effect && p == param) {
-                problems.push(format!("{effect} {param}: covers After Effects' range now (or is not mapped); remove it from KNOWN_NARROWER (#{issue})"));
+                problems.push(format!("{effect} {param}: covers MG FrameBot AI' range now (or is not mapped); remove it from KNOWN_NARROWER (#{issue})"));
             }
         }
         assert!(problems.is_empty(), "{}", problems.join("\n"));

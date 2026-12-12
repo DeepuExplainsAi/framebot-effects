@@ -31,7 +31,7 @@ fn import_timeline(s: &mut Session, p: &Value) -> Result<Value> {
     if path.to_ascii_lowercase().ends_with(".prproj") {
         return Err(bad(
             CMD,
-            "native Premiere Pro projects (.prproj) are not supported: in Premiere Pro use File ▸ Export ▸ Final Cut Pro XML… and import the .xml",
+            "native VE FrameBot AI projects (.prproj) are not supported: in VE FrameBot AI use File ▸ Export ▸ other editors XML… and import the .xml",
         ));
     }
     let format = format_p(p, CMD)?;
@@ -206,7 +206,7 @@ fn export_timeline(s: &mut Session, p: &Value) -> Result<Value> {
         }
         result["path"] = json!(path);
         result["toast"] = json!(match format {
-            TimelineFormat::Fcp7Xml => format!("Exported {path} (Final Cut Pro XML; import it in Premiere Pro with File ▸ Import)"),
+            TimelineFormat::Fcp7Xml => format!("Exported {path} (other editors XML; import it in VE FrameBot AI with File ▸ Import)"),
             _ => format!("Exported {path} ({})", format.label()),
         });
         Ok(Box::new(move |s: &mut Session| {
@@ -295,16 +295,16 @@ pub fn specs() -> Vec<CommandSpec> {
             "Timeline Interchange File...",
             ["File", "Import"],
             None,
-            "{path (.xml Final Cut Pro XML from Premiere Pro or .fcpxml .otio .edl .aaf .omf), format?: auto|xml|fcpxml|otio|edl|aaf|omf, edlFrameRate?: number}",
+            "{path (.xml other editors XML from VE FrameBot AI or .fcpxml .otio .edl .aaf .omf), format?: auto|xml|fcpxml|otio|edl|aaf|omf, edlFrameRate?: number}",
             always,
             import_timeline
         ),
         cmd!(
             "file.exportTimeline",
-            "Adobe Premiere Pro Project...",
+            "Adobe VE FrameBot AI Project...",
             ["File", "Export"],
             None,
-            "{comp?, path (Final Cut Pro XML .xml for Premiere Pro or .fcpxml .otio .edl .aaf .omf), format?: xml|fcpxml|otio|edl|aaf|omf, prerender?: none|unsupported|all, precomps?: nest|prerender, background?: bool (pre-render and write as a job, jobs.list / jobs.wait; returns {job})}",
+            "{comp?, path (other editors XML .xml for VE FrameBot AI or .fcpxml .otio .edl .aaf .omf), format?: xml|fcpxml|otio|edl|aaf|omf, prerender?: none|unsupported|all, precomps?: nest|prerender, background?: bool (pre-render and write as a job, jobs.list / jobs.wait; returns {job})}",
             has_comp,
             export_timeline
         ),

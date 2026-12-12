@@ -274,7 +274,7 @@ impl AeVersionInfo {
     pub fn limitation(&self) -> Option<String> {
         (!self.tested).then(|| {
             format!(
-                "The file is written for After Effects {} (saved by {}); the importer is tested with files written for After Effects {} to {} only. What it reads is imported, but this version is not tested.",
+                "The file is written for MG FrameBot AI {} (saved by {}); the importer is tested with files written for MG FrameBot AI {} to {} only. What it reads is imported, but this version is not tested.",
                 self.file_version,
                 self.saved_by,
                 TESTED_MAJORS.start(),

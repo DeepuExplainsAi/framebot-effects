@@ -609,7 +609,7 @@ fn import_extra(fx: &AepEffect<'_, '_>, extra: Extra, p: &EffectParam<'_, '_>, h
                 }
                 col.lose_with(
                     LossCategory::Effects,
-                    || format!("{here}: no ID channel is chosen (Channel Info), so After Effects leaves the layer unchanged; FrameBot Effects draws the footage's object ID channel"),
+                    || format!("{here}: no ID channel is chosen (Channel Info), so MG FrameBot AI leaves the layer unchanged; FrameBot Effects draws the footage's object ID channel"),
                 );
             }
             // A chosen channel, by name. FrameBot Effects's IDentifier has no channel of its own: it

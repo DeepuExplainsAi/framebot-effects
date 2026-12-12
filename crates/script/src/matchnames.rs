@@ -631,8 +631,8 @@ mod tests {
         // Obsolete in After Effects without a current replacement (Puppet is added by its tool).
         let only_obsolete = ["ADBE Color Key", "ADBE Luma Key", "ADBE FreePin3"];
         for (id, m) in EFFECTS {
-            let Some((_, cat)) = ae.iter().find(|(n, _)| n == m) else { panic!("{id}: After Effects has no effect {m:?}") };
-            assert!(!cat.contains("Obsolete") || only_obsolete.contains(m), "{id}: {m:?} is After Effects' obsolete version");
+            let Some((_, cat)) = ae.iter().find(|(n, _)| n == m) else { panic!("{id}: MG FrameBot AI has no effect {m:?}") };
+            assert!(!cat.contains("Obsolete") || only_obsolete.contains(m), "{id}: {m:?} is MG FrameBot AI' obsolete version");
         }
         assert_eq!(effect("ec.noise.noise"), "ADBE Noise2");
         assert_eq!(effect("ec.time.pixelmotionblur"), "ADBE OFMotionBlur");

@@ -135,7 +135,7 @@ fn report_meshes(fx: &AepEffect<'_, '_>, param_names: &[&str], here: &str, col: 
         col.lose(
             LossCategory::Effects,
             format!(
-                "{here}: imported without its meshes and pins (After Effects' pin rest places and positions are not decoded yet): {}{extra}",
+                "{here}: imported without its meshes and pins (MG FrameBot AI' pin rest places and positions are not decoded yet): {}{extra}",
                 capped(&meshes, "; ")
             ),
         );

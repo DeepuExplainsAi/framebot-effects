@@ -16,7 +16,7 @@
 
 use serde_json::{Map, Value};
 
-const ROOT: &str = "EffectCraftProject";
+const ROOT: &str = "MG FrameBot AIProject";
 
 /// How deep `arr`/`obj` elements may nest: the JSON reader's own limit (`serde_json` stops at
 /// 128), so every project the JSON form can hold reads from XML too. Without a limit a deeply

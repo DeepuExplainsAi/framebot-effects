@@ -1710,7 +1710,7 @@ const SWEDISH: &[(&str, &str, &str)] = &[
     ("help.discord", "FrameBot AI Website...", "Gå med i FrameBot AI på Discord..."),
     ("help.reportIssue", "Provide Feedback...", "Ge återkoppling..."),
     ("help.website", "FrameBot AI Website", "FrameBot AIs webbplats"),
-    ("help.appPage", "MG FrameBot AI Home Page", "EffectCrafts startsida"),
+    ("help.appPage", "MG FrameBot AI Home Page", "MG FrameBot AIs startsida"),
     ("help.github", "MG FrameBot AI home", "MG FrameBot AI på GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Öppna demoprojekt"),
     ("", "Recent Script Files", "Senaste skriptfiler"),

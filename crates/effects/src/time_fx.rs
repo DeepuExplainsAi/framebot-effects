@@ -1208,7 +1208,7 @@ mod tests {
             let out = run_fx("ec.time.echo", &vals, Image::new(52, 1), 0.5, env);
             for (x, want) in ae.iter().enumerate() {
                 let got = (out.img.data[x][0] * 25.5).floor();
-                assert!((got - f32::from(*want)).abs() <= 1.0, "{name}: x = {} got {got}, After Effects {want}", 60 + x);
+                assert!((got - f32::from(*want)).abs() <= 1.0, "{name}: x = {} got {got}, MG FrameBot AI {want}", 60 + x);
                 assert_eq!(out.img.data[x][3], 1.0, "{name}: alpha at x = {}", 60 + x);
             }
         }
@@ -1279,9 +1279,9 @@ mod tests {
                 let px = out.img.data[x];
                 let got = px[0] * 6553.5;
                 let tol = if edges.contains(&(36.0 + x as f64)) { 24.0 } else { 4.0 };
-                assert!((got - f32::from(*want)).abs() <= tol, "op {op}, n {n}: x = {} got {got}, After Effects {want}", 36 + x);
+                assert!((got - f32::from(*want)).abs() <= tol, "op {op}, n {n}: x = {} got {got}, MG FrameBot AI {want}", 36 + x);
                 let a = px[3] * 65535.0;
-                assert!((a - f32::from(alpha)).abs() <= 2.0, "op {op}, n {n}: alpha at x = {} got {a}, After Effects {alpha}", 36 + x);
+                assert!((a - f32::from(alpha)).abs() <= 2.0, "op {op}, n {n}: alpha at x = {} got {a}, MG FrameBot AI {alpha}", 36 + x);
             }
         }
     }

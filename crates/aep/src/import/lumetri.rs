@@ -626,7 +626,7 @@ pub(crate) fn import_lumetri(fx: &AepEffect<'_, '_>, params: &[EffectParam<'_, '
     }
     for (sec, list) in off {
         let why = if sec == Section::HslSecondary && switch_on(68) {
-            "has no key colour picked (After Effects applies it to nothing)"
+            "has no key colour picked (MG FrameBot AI applies it to nothing)"
         } else {
             "is switched off (FrameBot Effects's Lumetri has no section switch)"
         };

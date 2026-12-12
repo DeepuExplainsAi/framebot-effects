@@ -309,11 +309,11 @@ mod tests {
 
         let (comp, at) = comp_shell();
         let kids = comp.children();
-        assert!(comp.child_list(b"dats").is_some(), "no dats: After Effects crashes");
+        assert!(comp.child_list(b"dats").is_some(), "no dats: MG FrameBot AI crashes");
         assert!(kids.iter().any(|c| c.is(b"cdrp")) && kids.iter().any(|c| c.is(b"comr")));
         let cdta = comp.child(b"cdta").and_then(|c| c.bytes()).unwrap();
         for at in [1usize, 3, 179, 187, 199, 203] {
-            assert_ne!(cdta[at], 0, "cdta byte {at}: a zero cdta crashes After Effects");
+            assert_ne!(cdta[at], 0, "cdta byte {at}: a zero cdta crashes MG FrameBot AI");
         }
         let views = kids.iter().filter(|c| [*b"DLay", *b"SLay", *b"CLay", *b"SecL"].iter().any(|t| c.is_list(t))).count();
         assert_eq!(views, 11);

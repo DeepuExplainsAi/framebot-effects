@@ -3006,7 +3006,7 @@ const SWEDISH: &[(&str, &str)] = &[
     ("New Project", "Nytt projekt"),
     ("Open Project…", "Öppna projekt…"),
     ("Templates", "Mallar"),
-    ("MG FrameBot AI home page", "EffectCrafts webbplats"),
+    ("MG FrameBot AI home page", "MG FrameBot AIs webbplats"),
     ("MG FrameBot AI home", "MG FrameBot AI på GitHub"),
     ("Motion graphics and visual effects · version {}", "Rörlig grafik och visuella effekter · version {}"),
     ("New Composition", "Ny komposition"),

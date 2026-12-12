@@ -3919,7 +3919,7 @@ mod tests {
             .video_frame(filmcraft_media::FrameRequest { time: filmcraft_time::Tick::ZERO, scale: 1.0 })
             .err()
             .map(crate::MediaError::from)
-            .expect("FilmCraft does not play FFV1");
+            .expect("VE FrameBot AI does not play FFV1");
         assert!(matches!(&legacy_error, crate::MediaError::Unsupported(message) if message.contains("no decoder")));
 
         let missing_probe = crate::probe(&missing_path).expect("public probe preserves metadata without config");
@@ -4370,7 +4370,7 @@ mod tests {
         assert_eq!(demuxed.tracks[track].edit_offset, 20);
         let params = demuxed.tracks[track].codec_params();
         let crate::stream::MediaSource::Craft(source) = crate::stream::open_bytes("serial.mov", bytes.into()).expect("MOV opener") else {
-            panic!("generated ProRes cannot fall back to FilmCraft");
+            panic!("generated ProRes cannot fall back to VE FrameBot AI");
         };
         assert!(source.info().video.as_ref().expect("video").has_alpha);
 

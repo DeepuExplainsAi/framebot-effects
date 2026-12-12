@@ -1,4 +1,4 @@
-// FrameBot Effects expression runtime: the After Effects expression object model and global
+// FrameBot Effects expression runtime: the MG FrameBot AI expression object model and global
 // functions, written from the public Expression Language Reference (behaviour only).
 //
 // Natives (Rust): __h(op, ...) host data request; __wig(...) wiggle offsets; __noise(x, y, z);
@@ -168,7 +168,7 @@ function normalize(a) {
 }
 
 // Orientation that points the layer's z axis at `at` with its x axis kept level, in the
-// Orientation order (Rx · Ry · Rz) and wrapped to [0, 360), as After Effects returns it.
+// Orientation order (Rx · Ry · Rz) and wrapped to [0, 360), as MG FrameBot AI returns it.
 function lookAt(from, at) {
   var d = normalize(sub(__v(at), __v(from)));
   var x = d[0], y = d[1], z = d[2] || 0;
@@ -495,7 +495,7 @@ function __mod(a, d) { return ((a % d) + d) % d; }
 function __child(c, l, group, key) {
   var info = __h(__CHILD, c, l, group, key);
   if (info === null) return undefined;
-  // `thisLayer(1)` is the layer's markers, as in After Effects (see `ae_order`).
+  // `thisLayer(1)` is the layer's markers, as in MG FrameBot AI (see `ae_order`).
   if (group === '' && info[0] === '@marker') return new Markers(c, l);
   return info[1] ? __mkGroup(c, l, info) : __mkProp(c, l, info[0]);
 }
@@ -615,7 +615,7 @@ var thisProject = {
 
 // Layer -----------------------------------------------------------------------------------------
 
-// A layer is a property group too, as in After Effects: `thisLayer("transform")`, another layer's
+// A layer is a property group too, as in MG FrameBot AI: `thisLayer("transform")`, another layer's
 // `("effects")("Slider Control")`, `thisLayer(1)` (what the pick whip writes with Compact English
 // off). Callable like a group (`__mkGroup`), with the Layer methods.
 function Layer(c, l) {
@@ -870,7 +870,7 @@ Prop.prototype = {
   propertyGroup: function (n) { return __ancestor(this.__c, this.__l, this.__p, n); },
   __wrap: function (v) {
     var kind = this.__info[2];
-    // A layer parameter set to None is the layer it sits on, as in After Effects.
+    // A layer parameter set to None is the layer it sits on, as in MG FrameBot AI.
     if (kind === 'layer') return __layer(this.__c, v === null ? this.__l : v);
     if (kind === 'path' && v !== null) return new __Path(v[0], v[1], v[2], v[3]);
     return v;
@@ -991,7 +991,7 @@ var __mkProp = (function (P) {
 // attributes at, and the setter calls made on it ([key, value, start, count]). Setters return
 // new objects; returning a style from a Source Text expression applies it.
 
-// After Effects' names for a paragraph's justification, which its expressions read and write,
+// MG FrameBot AI' names for a paragraph's justification, which its expressions read and write,
 // from every spelling `Justify::parse` accepts (case, '_', '-' and spaces ignored).
 var __AE_JUSTIFY = {
   left: 'alignLeft', leftjustify: 'alignLeft', alignleft: 'alignLeft',

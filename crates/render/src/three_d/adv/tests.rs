@@ -877,7 +877,7 @@ fn the_default_environment_casts_shadows() {
     }
     assert!(side > 0.1, "the floor is lit: {side}");
     assert!(core < side * 0.8, "the default environment shadows the sphere onto the floor: {core} vs {side} at ({cx}, {cy})");
-    assert!(core > side * 0.45, "an area-light shadow, partial like After Effects': {core} vs {side}");
+    assert!(core > side * 0.45, "an area-light shadow, partial like MG FrameBot AI': {core} vs {side}");
 }
 
 #[test]
@@ -1753,6 +1753,6 @@ fn environment_shadows_match_the_after_effects_look() {
         // The edge's 10-90 % ramp from the lit plateau (left) down into the shadow.
         let first_below = |t: f32| (260..cx).position(|x| luma(&img, x, cy) < core + (lit - core) * t).map(|i| 260 + i);
         let w = (first_below(0.1).unwrap() as f32) - (first_below(0.9).unwrap() as f32);
-        assert!(w >= 3.5, "{name}: the edge ramps over {w} px (After Effects' env shadows are soft)");
+        assert!(w >= 3.5, "{name}: the edge ramps over {w} px (MG FrameBot AI' env shadows are soft)");
     }
 }

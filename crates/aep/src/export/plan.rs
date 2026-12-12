@@ -815,7 +815,7 @@ fn plan_source(
                 if fp.seconds > 0.0 && span > fp.seconds + frame.max(1e-6) - 1e-9 && !remapped {
                     col.lose(
                         LossCategory::LayerTiming,
-                        what(&format!("footage layer runs {span:.3} s, past its source's {:.3} s; After Effects ends it there:", fp.seconds)),
+                        what(&format!("footage layer runs {span:.3} s, past its source's {:.3} s; MG FrameBot AI ends it there:", fp.seconds)),
                     );
                 }
                 (LayerSrc::Footage(*item), (f.width.clamp(1, MAX_SIDE), f.height.clamp(1, MAX_SIDE)))
@@ -985,7 +985,7 @@ fn plan_layer(cx: &PlanCx<'_>, at: CompAt<'_>, cp: &CompPlan, layer: &Layer, col
     let remap_prop = layer.props.prop("timeRemap");
     let remappable = matches!(layer.source, LayerSource::Comp { .. } | LayerSource::Footage { .. });
     if remap_prop.is_some() && !remappable {
-        col.lose(LossCategory::TimeRemapping, what("time remapping on a layer After Effects cannot remap is not written; layer"));
+        col.lose(LossCategory::TimeRemapping, what("time remapping on a layer MG FrameBot AI cannot remap is not written; layer"));
     }
     let remapped = remap_prop.is_some() && remappable;
     let (mut src, source_size) = plan_source(cx, comp_id, comp_name, comp, layer, remapped, col)?;

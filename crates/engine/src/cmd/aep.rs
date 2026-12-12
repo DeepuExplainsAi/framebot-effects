@@ -37,7 +37,7 @@ fn import_aep(s: &mut Session, p: &Value) -> Result<Value> {
     let exists = move |f: &str| crate::doc_path::resolve(f, Some(&doc)).ok().and_then(|p| p.to_str().map(|p| services.exists(p))).unwrap_or(false);
     // The renderer's own font lookup (family, full or PostScript name); a miss falls back.
     let has_font = |font: &str| !effectcraft_text::resolve(font, "Regular").missing;
-    let name = std::path::Path::new(&path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "After Effects Project".into());
+    let name = std::path::Path::new(&path).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_else(|| "MG FrameBot AI Project".into());
     // Into a project without compositions the file's settings come along (it is opened as a
     // project); into one with compositions only when asked (`applySettings`). Settings that are not
     // taken over cannot be lost, so the dry run and the refusal leave them out.
@@ -48,7 +48,7 @@ fn import_aep(s: &mut Session, p: &Value) -> Result<Value> {
         return Ok(json!({"dryRun": true, "report": report}));
     }
     let importer = s.importer.clone();
-    let res = s.edit("Import Adobe After Effects Project", None, |proj, st| {
+    let res = s.edit("Import MG FrameBot AI Project", None, |proj, st| {
         let r = effectcraft_aep::import::import(proj, &bytes, &options).map_err(|e| match e {
             AepImportError::Refused(_) => EngineError::Refused {
                 losses: e.to_string(),
@@ -130,9 +130,9 @@ fn export_aep(s: &mut Session, p: &Value) -> Result<Value> {
     s.services.write_file(&path, &res.bytes).map_err(|e| EngineError::Other(format!("cannot write {path}: {e}")))?;
     let losses = res.report.total_losses();
     s.toast(if losses == 0 {
-        format!("Exported After Effects project to {path}")
+        format!("Exported MG FrameBot AI project to {path}")
     } else {
-        format!("Exported After Effects project to {path} ({losses} unsupported item{} not exported)", if losses == 1 { "" } else { "s" })
+        format!("Exported MG FrameBot AI project to {path} ({losses} unsupported item{} not exported)", if losses == 1 { "" } else { "s" })
     });
     Ok(json!({"path": path, "bytes": res.bytes.len(), "report": res.report}))
 }
@@ -142,7 +142,7 @@ pub fn specs() -> Vec<CommandSpec> {
     vec![
         cmd!(
             "file.importAep",
-            "Adobe After Effects Project...",
+            "MG FrameBot AI Project...",
             ["File", "Import"],
             None,
             "{path (.aep or .aepx), allowLosses?: bool (import although parts cannot be imported), dryRun?: bool (only return the report), applySettings?: bool (take over the file's project settings; default: when the project has no compositions)}",
@@ -151,7 +151,7 @@ pub fn specs() -> Vec<CommandSpec> {
         ),
         cmd!(
             "file.exportAep",
-            "Adobe After Effects Project...",
+            "MG FrameBot AI Project...",
             ["File", "Export"],
             None,
             "{path (.aep), allowLosses?: bool (export although parts cannot be exported), dryRun?: bool (only return the report)}",

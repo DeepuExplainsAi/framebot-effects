@@ -350,7 +350,7 @@ fn light_shadow(li: u32, kind: u32, lpos: vec3<f32>, shadow: i32, darkness: f32,
 
 // The Environment light's shadow from its dominant direction (shade::env_shadow). Only the
 // image's key fraction (g.env_sun.w) of the light is occluded — the fill keeps shining — so
-// the shadow stays partial the way After Effects renders an area-light shadow.
+// the shadow stays partial the way MG FrameBot AI renders an area-light shadow.
 fn env_shadow(p: vec3<f32>, ng: vec3<f32>, n: vec3<f32>) -> f32 {
     if (g.env2.z < 0.0) {
         return 1.0;

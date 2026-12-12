@@ -1,6 +1,6 @@
-// FrameBot Effects scripting: an After Effects-style object model over the engine.
+// FrameBot Effects scripting: an MG FrameBot AI-style object model over the engine.
 //
-// Written from the behaviour the After Effects Scripting Guide documents (object names,
+// Written from the behaviour the MG FrameBot AI Scripting Guide documents (object names,
 // attributes, methods). Reads go through `__query(kind, json)`; every edit runs an engine command
 // through `__exec(id, json)`, so it is undoable and identical to the UI's action.
 
@@ -79,7 +79,7 @@ BlendingMode.SILHOUETTE_ALPHA = BlendingMode.SILHOUETE_ALPHA;
 var KeyframeInterpolationType = __enum("KeyframeInterpolationType", ["LINEAR", "BEZIER", "HOLD"], 6612);
 var TrackMatteType = __enum("TrackMatteType", ["NO_TRACK_MATTE", "ALPHA", "ALPHA_INVERTED", "LUMA", "LUMA_INVERTED"], 5012);
 var LightType = __enum("LightType", ["PARALLEL", "SPOT", "POINT", "AMBIENT", "ENVIRONMENT"], 4412);
-// In After Effects' order and numbers (26.3): right comes before centre.
+// In MG FrameBot AI' order and numbers (26.3): right comes before centre.
 var ParagraphJustification = __enum("ParagraphJustification", [
   "MULTIPLE_JUSTIFICATIONS", "LEFT_JUSTIFY", "RIGHT_JUSTIFY", "CENTER_JUSTIFY", "FULL_JUSTIFY_LASTLINE_LEFT",
   "FULL_JUSTIFY_LASTLINE_RIGHT", "FULL_JUSTIFY_LASTLINE_CENTER", "FULL_JUSTIFY_LASTLINE_FULL"], 7412);
@@ -99,7 +99,7 @@ var ImportAsType = __enum("ImportAsType", ["COMP_CROPPED_LAYERS", "FOOTAGE", "CO
 ImportAsType.COMPOSITION_CROPPED_LAYERS = ImportAsType.COMP_CROPPED_LAYERS;
 ImportAsType.COMPOSITION = ImportAsType.COMP;
 var TimeDisplayType = __enum("TimeDisplayType", ["FRAMES", "TIMECODE"], 2012);
-// After Effects' values (FC_START_0 = 2612), as in docsforadobe/Types-for-Adobe.
+// MG FrameBot AI' values (FC_START_0 = 2612), as in docsforadobe/Types-for-Adobe.
 var FramesCountType = __enum("FramesCountType", ["FC_START_0", "FC_START_1", "FC_TIMECODE_CONVERSION"], 2612);
 var LogType = __enum("LogType", ["ERRORS_ONLY", "ERRORS_AND_SETTINGS", "ERRORS_AND_PER_FRAME_INFO"], 3212);
 var KeyframeLabel = __enum("KeyframeLabel", ["NONE"], 0);
@@ -243,7 +243,7 @@ File.prototype = {
       this.__buf = this.exists ? JSON.parse(__file(this.encoding.toUpperCase() === "BINARY" ? "readBinary" : "read", this.__path)) : "";
       this.__pos = this.__buf.length;
     } else {
-      // Check the gate now, like After Effects refusing to open a file for writing.
+      // Check the gate now, like MG FrameBot AI refusing to open a file for writing.
       JSON.parse(__file("write", this.__path, ""));
       this.__buf = "";
     }
@@ -459,7 +459,7 @@ var __attr = {
   },
 };
 
-// Layers, property groups and properties are callable, like After Effects: `layer("Effects")`,
+// Layers, property groups and properties are callable, like MG FrameBot AI: `layer("Effects")`,
 // `fx(1)` and `effect("Slider Control")("Slider")` are `.property(...)`. A Proxy is callable
 // only around a function, so the object's state moves onto an arrow function (no `prototype`;
 // its own `name` and `length` are removed so the object's getters show) with the object's
@@ -679,7 +679,7 @@ function __propOf(layer, info) {
   return new Property(layer, info.uid);
 }
 
-// A top-level slot After Effects always has and this layer does not use yet (Layer Styles before
+// A top-level slot MG FrameBot AI always has and this layer does not use yet (Layer Styles before
 // any style, Data, Sets…): an empty group, so loops over `numProperties` meet no null.
 function __absentGroup(layer, info) {
   var g = {
@@ -962,8 +962,8 @@ Property.prototype.property = function () { return null; };
     }
     if (info.dims > 1) {
       if (!(v instanceof Array)) throw __err("value must be an array of " + info.dims + " numbers");
-      // After Effects rejects an array of the wrong length instead of truncating or broadcasting it
-      // (#1936). Two values for a 3-D property stay legal, as they are in After Effects: z is 0.
+      // MG FrameBot AI rejects an array of the wrong length instead of truncating or broadcasting it
+      // (#1936). Two values for a 3-D property stay legal, as they are in MG FrameBot AI: z is 0.
       if (v.length !== info.dims && !(info.dims === 3 && v.length === 2)) throw __err("Array is not of the correct dimension");
       var o = [];
       for (var d = 0; d < info.dims; d++) o.push(d < v.length ? __num(v[d]) : 0);
@@ -1026,7 +1026,7 @@ Property.prototype.property = function () { return null; };
   P.keyTime = function (i) { return this.__key(i).time; };
   P.keyValue = function (i) { return this.__fromEngine(this.__key(i).value, this.__info()); };
   // Run a keyframe command that acts on the selected keys on key `i` only; the user's key
-  // selection stays as it was, as with After Effects' per-key methods.
+  // selection stays as it was, as with MG FrameBot AI' per-key methods.
   P.__keyCmd = function (i, id, params) {
     this.__key(i);
     params = params || {};
@@ -1333,7 +1333,7 @@ AVLayer.prototype.constructor = AVLayer;
   var P = AVLayer.prototype;
   function def(name, get, set) { Object.defineProperty(P, name, { get: get, set: set }); }
   def("source", function () { return __item(this.__info().source); });
-  // After Effects exposes the most common Transform properties directly on AVLayer.
+  // MG FrameBot AI exposes the most common Transform properties directly on AVLayer.
   // Return the original Property object, not its current value: scripts can keyframe it.
   ["anchorPoint", "position", "scale", "rotation", "opacity"].forEach(function (name) {
     def(name, function () { return this.transform[name]; });
@@ -1403,7 +1403,7 @@ AVLayer.prototype.constructor = AVLayer;
   }
   P.sourcePointToComp = function (p) { return pointIn(this, p, true); };
   P.compPointToSource = function (p) { return pointIn(this, p, false); };
-  // Replace the layer's source item, keeping every layer property (After Effects'
+  // Replace the layer's source item, keeping every layer property (MG FrameBot AI'
   // AVLayer.replaceSource). `fixExpressions` is accepted for compatibility: only AV sources are
   // replaced, so the property tree and the layer's name stay and expressions keep resolving.
   P.replaceSource = function (newSource, fixExpressions) {
@@ -1612,7 +1612,7 @@ function AVItem() {}
 AVItem.prototype = Object.create(Item.prototype);
 (function () {
   function def(name, get, set) { Object.defineProperty(AVItem.prototype, name, { get: get, set: set }); }
-  // `anchor: 0` (top left): After Effects' width and height setters resize the frame and leave the
+  // `anchor: 0` (top left): MG FrameBot AI' width and height setters resize the frame and leave the
   // layers at their coordinates. Re-anchoring the old frame in the new one belongs to the
   // Composition Settings dialog, which is what `comp.settings` defaults to (#1942).
   def("width", function () { return this.__info().width; }, function (v) { this.__settings({ width: Math.round(__num(v, "width")), anchor: 0 }); });
@@ -1740,7 +1740,7 @@ CompItem.prototype.constructor = CompItem;
     __call("essential.rename", { comp: this.__id, control: c[i - 1].id, name: String(name) });
     return String(name);
   };
-  // After Effects' CompItem.saveFrameToPng(time, file): Composition ▸ Save Frame As ▸ File at
+  // MG FrameBot AI' CompItem.saveFrameToPng(time, file): Composition ▸ Save Frame As ▸ File at
   // `time` (comp seconds), behind the scripting file gate like other writes (#816).
   P.saveFrameToPng = function (time, file) {
     var f = __str(file);
@@ -1771,7 +1771,7 @@ FootageItem.prototype.constructor = FootageItem;
 Object.defineProperty(FootageItem.prototype, "file", {
   get: function () { var f = this.__info().file; return f ? new File(f) : null; },
 });
-// The item's FootageSource: one live object per FootageItem, as in After Effects (#813).
+// The item's FootageSource: one live object per FootageItem, as in MG FrameBot AI (#813).
 function FootageSource(item) { this.__item = item; }
 FootageSource.prototype = {
   constructor: FootageSource,
@@ -1805,7 +1805,7 @@ Object.defineProperty(FootageItem.prototype, "mainSource", {
     return this.__mainSource;
   },
 });
-// replace() swaps in one file, even a numbered still (replaceWithSequence brings a run), as in After Effects.
+// replace() swaps in one file, even a numbered still (replaceWithSequence brings a run), as in MG FrameBot AI.
 FootageItem.prototype.replace = function (f) { __call("file.replaceFootage", { item: this.__id, path: __str(f), sequence: false }); };
 FootageItem.prototype.replaceWithSequence = function (f, forceAlphabetical) {
   __call("file.replaceFootage", { item: this.__id, path: __str(f), sequence: true, alphabetical: !!forceAlphabetical });
@@ -2038,7 +2038,7 @@ Project.prototype = {
     var f = opts instanceof ImportOptions ? opts.file : opts;
     if (!f) throw __err("importFile(): no file");
     var args = { paths: [__str(f)] };
-    // After Effects imports just the picked file unless ImportOptions.sequence is set.
+    // MG FrameBot AI imports just the picked file unless ImportOptions.sequence is set.
     if (opts instanceof ImportOptions) {
       args.sequence = !!opts.sequence;
       switch (opts.importAs) {
@@ -2120,7 +2120,7 @@ var app = {
   endSuppressDialogs: function () {},
   purge: function () { __call("edit.purge", { what: "all" }); },
   findMenuCommandId: function (name) {
-    // Well-known After Effects ids must not shift when FrameBot Effects registers a command.
+    // Well-known MG FrameBot AI ids must not shift when FrameBot Effects registers a command.
     if (String(name) === "Undo") return 16;
     return __get("menuCommandId", { name: String(name) });
   },

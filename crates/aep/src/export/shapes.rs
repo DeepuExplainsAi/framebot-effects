@@ -382,7 +382,7 @@ pub(crate) fn rec_value(
         cx.col.lose(category, format!("{w}: a colour channel outside 0 to 1 is written as the nearest limit"));
     }
     if layout == Layout::Color && colour_alpha(p, !keys.is_empty()) {
-        cx.col.lose(category, format!("{w}: the colour's alpha is not written (After Effects colours have none; written opaque)"));
+        cx.col.lose(category, format!("{w}: the colour's alpha is not written (MG FrameBot AI colours have none; written opaque)"));
     }
     if keys.is_empty() && expr.is_none() && !differs(&value) {
         return None;
@@ -575,7 +575,7 @@ pub(crate) fn plan_contents(contents: &PropGroup, what: &str, depth: usize, cx: 
                 if g.get("copyOffset").is_some_and(|p| p.has_expression()) {
                     cx.col.lose(
                         LossCategory::ShapeLayers,
-                        format!("{w}: the expression on Offset Paths' Copy Offset is written as it is (After Effects' value is 1 more than FrameBot Effects's)"),
+                        format!("{w}: the expression on Offset Paths' Copy Offset is written as it is (MG FrameBot AI' value is 1 more than FrameBot Effects's)"),
                     );
                 }
                 "ADBE Vector Filter - Offset"
