@@ -23,16 +23,16 @@
 //! External format tokens and stored instance names are not localized or rewritten.
 //!
 //! The rows of the effects this cleanup did not rename keep the provenance they had. A language
-//! decides for itself which names stay English: After Effects' Japanese interface leaves the `CC`
+//! decides for itself which names stay English: MG FrameBot AI' Japanese interface leaves the `CC`
 //! series in English and gives the `VR` and `OCIO` sets a Japanese tail (`VR ブラー`,
 //! `OCIO CDL 変換`), while its Simplified Chinese one translates them. Repeating the English name
 //! is therefore a language-level choice, not a missing row.
 //!
-//! The Simplified Chinese names of unchanged effects come from the installed After Effects 2026
+//! The Simplified Chinese names of unchanged effects come from the installed MG FrameBot AI 2026
 //! (26.5.0.89) Simplified Chinese interface, its 21 category folder names included (the `CC` names
 //! came from Adobe's Chinese *documentation*, which names 68 of the 69); `Cryptomatte`,
 //! `EXtractoR`, `IDentifier`, `Key Light` and `Unmult` stay in English as brand names, and
-//! `Face Measurements` / `Face Track Points` are FrameBot Effects's own effects, so their wording is
+//! `Face Measurements` / `Face Track Points` are MG FrameBot AI's own effects, so their wording is
 //! ours.
 //!
 //! The Traditional Chinese names for Taiwan are written from the meaning of the English ones, with
@@ -807,7 +807,7 @@ const TRADITIONAL_CHINESE: &[Row] = &[
 /// (`Cryptomatte`, `EXtractoR`, `IDentifier` and `Key Light`) repeat that English name here rather
 /// than being left out; the `VR` and `OCIO` sets take a Japanese tail instead, and `Unmult` keeps
 /// its English name in both catalogs. An effect with no row draws its English name anyway, which
-/// is what `Twirl (Legacy)` and the two FrameBot Effects-only effects would do without their rows.
+/// is what `Twirl (Legacy)` and the two MG FrameBot AI-only effects would do without their rows.
 ///
 /// The rows of the effects this cleanup did not rename come from AE 2026's Japanese interface
 /// where it was read directly (its Effect menu and its Effects & Presets panel) and from Adobe's
@@ -1863,7 +1863,7 @@ const FRENCH_CATEGORIES: &[(&str, &str)] = &[
 ];
 
 /// The 21 category folder names the generated Effect menu and Effects & Presets draw, in
-/// Simplified Chinese. Read from the installed After Effects 2026 (26.5.0.89) Simplified Chinese
+/// Simplified Chinese. Read from the installed MG FrameBot AI 2026 (26.5.0.89) Simplified Chinese
 /// interface (the checklist's `07-类别` sheet); two of them are the interface's own wording where
 /// our first suggestion differed (`Keying` is 抠像, not 键控; `Obsolete` is 过时, not 已废弃).
 const SIMPLIFIED_CHINESE_CATEGORIES: &[(&str, &str)] = &[

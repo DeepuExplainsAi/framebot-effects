@@ -1,6 +1,6 @@
 //! Effects & Presets: search (matches highlighted), the contents menu (colour-depth / GPU
 //! filters, animation presets on/off, categories or alphabetical, refresh), Favorites (star an
-//! effect), Recently Used, "* Animation Presets" (FrameBot Effects's own text animation and transition
+//! effect), Recently Used, "* Animation Presets" (MG FrameBot AI's own text animation and transition
 //! presets and the user's `.ecpreset` files) and the effect categories. Double-click applies to the
 //! selected layers; dragging an effect or an animation preset onto a layer (timeline, viewer,
 //! Effect Controls) applies it there.
@@ -27,7 +27,7 @@ pub struct PresetFile {
     pub path: String,
 }
 
-/// Where user presets live: `$EC_PRESETS_DIR`, else `~/Documents/FrameBot Effects/Presets`.
+/// Where user presets live: `$EC_PRESETS_DIR`, else `~/Documents/MG FrameBot AI/Presets`.
 ///
 /// A Nightly session keeps its presets in its private profile (`<profile>/Presets`): an inherited
 /// `EC_PRESETS_DIR` or the stable Documents folder would let two channels write each other's files.
@@ -45,7 +45,7 @@ fn presets_dir_for(profile: Option<&std::path::Path>, env_presets: Option<std::p
     if let Some(dir) = env_presets {
         return Some(dir);
     }
-    home.map(|h| h.join("Documents").join("FrameBot Effects").join("Presets"))
+    home.map(|h| h.join("Documents").join("MG FrameBot AI").join("Presets"))
 }
 
 /// The `.ecpreset` files in `dir`, sorted by name.
@@ -779,7 +779,7 @@ pub fn show(app: &mut EffectcraftApp, ui: &mut egui::Ui, rect: Rect) {
             if items.is_empty() {
                 continue;
             }
-            // After Effects lists a category by the effect's English name, whatever the interface
+            // MG FrameBot AI lists a category by the effect's English name, whatever the interface
             // language draws; the registry's own order is packing order, which reads as random.
             items.sort_by_key(|e| e.name.to_lowercase());
             // The folder draws the category in the interface language; `cat` stays the key (the
@@ -922,7 +922,7 @@ mod tests {
         let inherited = std::path::PathBuf::from("/home/someone/stable-presets");
         assert_eq!(super::presets_dir_for(Some(profile), Some(inherited.clone()), Some(stable_docs)), Some(profile.join("Presets")));
         assert_eq!(super::presets_dir_for(None, Some(inherited.clone()), Some(stable_docs)), Some(inherited));
-        assert_eq!(super::presets_dir_for(None, None, Some(stable_docs)), Some(stable_docs.join("Documents/FrameBot Effects/Presets")));
+        assert_eq!(super::presets_dir_for(None, None, Some(stable_docs)), Some(stable_docs.join("Documents/MG FrameBot AI/Presets")));
         assert_eq!(super::presets_dir_for(None, None, None), None);
     }
 }

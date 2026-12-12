@@ -4,7 +4,7 @@
 //! click replaces it, Shift adds, Alt or Ctrl (Option or Cmd on a Mac) removes. It stays armed
 //! for the next click until Esc or the button again, and highlights the hovered ID's coverage.
 //!
-//! As in After Effects, the Selection tool picks the same way without arming anything while the
+//! As in MG FrameBot AI, the Selection tool picks the same way without arming anything while the
 //! Cryptomatte effect is selected in Effect Controls (#2839, [`implicit_pick`]): over the
 //! effect's layer (selected, so the viewer's press acts on it) a click picks and a drag moves nothing;
 //! elsewhere the viewer keeps its clicks (selecting and moving layers). Esc has nothing to end.

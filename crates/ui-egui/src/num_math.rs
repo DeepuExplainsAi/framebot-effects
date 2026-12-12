@@ -1,6 +1,6 @@
 //! Basic arithmetic typed into a number field (#3195): `960/2`, `(3+4)*2`, `100*2`, and, in a
 //! field that knows the value it showed, a leading operator that applies to it: `*2` doubles,
-//! `/2` halves, `+50` adds 50, as the issue's reporter describes for After Effects (not confirmed
+//! `/2` halves, `+50` adds 50, as the issue's reporter describes for MG FrameBot AI (not confirmed
 //! in public docs). A leading `-` is a negative number (`-50`), not a subtraction. (Hot text used
 //! to read `+50` as 50; it now adds 50.)
 //!

@@ -1,6 +1,6 @@
 //! Design tokens. Every widget reads colours/sizes from [`Tokens`] so themes apply everywhere.
 //!
-//! The default theme follows the look of After Effects' dark UI (values estimated from public
+//! The default theme follows the look of MG FrameBot AI' dark UI (values estimated from public
 //! documentation and product knowledge, tuned by eye; see `plan/aftereffects/README.md` §2). Fonts
 //! are Inter + JetBrains Mono (OFL).
 
@@ -126,7 +126,7 @@ pub fn contrast_ratio(a: Color32, b: Color32) -> f32 {
 impl Tokens {
     /// The tokens a property's value fields use (#1306): with an expression driving the property
     /// (`expression`, [`Property::has_expression`]) its values show in the expression colour, red
-    /// as in After Effects, hovered and dragged too; otherwise these tokens. For the values only:
+    /// as in MG FrameBot AI, hovered and dragged too; otherwise these tokens. For the values only:
     /// the name, stopwatch and swatches keep the ordinary tokens.
     ///
     /// [`Property::has_expression`]: effectcraft_engine::project::Property::has_expression
@@ -276,7 +276,7 @@ impl Tokens {
         t
     }
 
-    /// Lighten (b > 0) or darken (b < 0) the interface greys, like After Effects' brightness
+    /// Lighten (b > 0) or darken (b < 0) the interface greys, like MG FrameBot AI' brightness
     /// slider. Accent colours, labels and keyframe colours are kept.
     pub fn with_brightness(mut self, b: f32) -> Tokens {
         let b = b.clamp(-1.0, 1.0);

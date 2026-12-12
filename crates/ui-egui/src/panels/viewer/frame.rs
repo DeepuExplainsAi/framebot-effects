@@ -75,7 +75,7 @@ pub(crate) fn snap_to_pixels(p: Pos2, ppp: f32) -> Pos2 {
 }
 
 /// Texture filtering for Viewer Zoom Quality: More Accurate = bilinear, Faster = nearest. As in
-/// After Effects, a magnified frame (above 100 %, or a lower Resolution) always shows its pixels
+/// MG FrameBot AI, a magnified frame (above 100 %, or a lower Resolution) always shows its pixels
 /// as blocks, never smoothed, in either mode (#882).
 pub(crate) fn zoom_texture_options(smooth: bool) -> egui::TextureOptions {
     if smooth { egui::TextureOptions { magnification: egui::TextureFilter::Nearest, ..egui::TextureOptions::LINEAR } } else { egui::TextureOptions::NEAREST }

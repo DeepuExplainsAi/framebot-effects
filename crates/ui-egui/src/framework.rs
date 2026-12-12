@@ -1,13 +1,13 @@
-//! The craft-ui runtime, hosted from FrameBot Effects's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
+//! The craft-ui runtime, hosted from MG FrameBot AI's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
 //! The desktop app calls [`install`] once, [`EffectcraftApp::before_input`] in `raw_input_hook`,
 //! [`EffectcraftApp::close_path`] last in `logic`, and [`before_ui`] first in `ui`; the browser build and tests
 //! install with [`install_headless`]. The framework dialogs run on [`EffectcraftApp::framework_dialogs`] after
-//! FrameBot Effects's own UI.
+//! MG FrameBot AI's own UI.
 //!
-//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of FrameBot Effects's own egui
-//! widgets has the keyboard. [`return_window_keys`] puts the window's Escape back into egui's input for FrameBot Effects's
+//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of MG FrameBot AI's own egui
+//! widgets has the keyboard. [`return_window_keys`] puts the window's Escape back into egui's input for MG FrameBot AI's
 //! own handlers (the window's plain Enter stays in egui's input); the Composition viewer is declared to the runtime with [`host_canvas`], which keeps
-//! the edit chords and the clipboard events in egui's input for FrameBot Effects's shortcuts.
+//! the edit chords and the clipboard events in egui's input for MG FrameBot AI's shortcuts.
 
 use std::sync::{Arc, OnceLock};
 
@@ -34,7 +34,7 @@ pub use craft_ui::shell::embed::before_ui;
 /// The scripts of the interface languages, for the font stack.
 static SCRIPTS: I18nScripts = I18nScripts;
 
-/// The runtime's first font stack: egui's bundled faces and no installed system fonts. FrameBot Effects's own definitions
+/// The runtime's first font stack: egui's bundled faces and no installed system fonts. MG FrameBot AI's own definitions
 /// ([`crate::theme::install`]) replace it before anything is drawn.
 fn ui_fonts() -> UiFonts<'static> {
     UiFonts::new(&SCRIPTS).system_fonts(SystemFonts::Off)
@@ -45,7 +45,7 @@ fn install_with(ctx: &egui::Context, shell: ShellInfo, windows: Arc<dyn WindowSy
     embed::install(ctx, spec, &ui_fonts()).map(drop).map_err(|error| format!("the UI runtime could not be installed: {error}"))
 }
 
-/// Installs the runtime on the desktop window's context, once, before the first pass. FrameBot Effects keeps the system
+/// Installs the runtime on the desktop window's context, once, before the first pass. MG FrameBot AI keeps the system
 /// title bar, so the window gets no frame decision.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn install(ctx: &egui::Context) -> Result<(), String> {
@@ -60,16 +60,16 @@ pub fn install_headless(ctx: &egui::Context) {
     }
 }
 
-/// Who FrameBot Effects is to the framework's dialogs (the update dialogs show its name and icon).
+/// Who MG FrameBot AI is to the framework's dialogs (the update dialogs show its name and icon).
 pub(crate) fn host() -> Arc<Host> {
     Arc::new(
-        Host::builder(AppInfo { id: "effectcraft", name: "FrameBot Effects", version: env!("CARGO_PKG_VERSION") })
+        Host::builder(AppInfo { id: "effectcraft", name: "MG FrameBot AI", version: env!("CARGO_PKG_VERSION") })
             .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png"))
             .build(),
     )
 }
 
-/// FrameBot Effects's own shortcut table keeps the keys the framework binds by default: Cmd+Q is `app.quit`, and F6 is
+/// MG FrameBot AI's own shortcut table keeps the keys the framework binds by default: Cmd+Q is `app.quit`, and F6 is
 /// free for the user to bind there, so the framework's quit and pane moves are unbound. Overrides are keyed by command
 /// id, which the command sets give.
 fn command_overrides() -> Arc<Overrides> {
@@ -92,11 +92,11 @@ impl EffectcraftApp {
         embed::before_input(ctx, |output| self.frame_input(ctx, output));
     }
 
-    /// The root values of this frame. FrameBot Effects registers no commands with the runtime (its own shortcut table runs
+    /// The root values of this frame. MG FrameBot AI registers no commands with the runtime (its own shortcut table runs
     /// every key, [`command_overrides`]) and lets it toggle no chrome. The one output it acts on is the clipboard
     /// chords of a window with no canvas ([`clipboard_events`]). The
     /// interface scale is Settings > Appearance > UI Scale; the runtime writes it to the context. While one of
-    /// FrameBot Effects's own dialogs or a command's file dialog is up, the runtime blocks the panels floated into windows
+    /// MG FrameBot AI's own dialogs or a command's file dialog is up, the runtime blocks the panels floated into windows
     /// of their own.
     pub(crate) fn frame_input(&mut self, ctx: &egui::Context, output: FrameOutput) -> FrameInput {
         self.forwarded.clips.extend(clipboard_events(&output));
@@ -107,7 +107,7 @@ impl EffectcraftApp {
         FrameInput::new(root).commands(CommandInput::new().overrides(command_overrides())).host(Arc::clone(&self.framework_host)).app_modal(app_modal)
     }
 
-    /// The framework's part of `App::logic`, after FrameBot Effects's own: the root window's close path
+    /// The framework's part of `App::logic`, after MG FrameBot AI's own: the root window's close path
     /// ([`crate::panels::unsaved::close_decision`]).
     pub fn close_path(&mut self, ctx: &egui::Context) {
         embed::logic(ctx, || crate::panels::unsaved::close_decision(self));
@@ -146,7 +146,7 @@ pub(crate) fn viewer_id() -> egui::Id {
 
 /// Declares the Composition viewer, drawn in this pass, as the window's document canvas. With nothing focused it
 /// is the window's key target: the edit chords and the clipboard events stay in
-/// egui's input for FrameBot Effects's shortcuts. The focused viewer keeps its focus at Escape, which FrameBot Effects's own
+/// egui's input for MG FrameBot AI's shortcuts. The focused viewer keeps its focus at Escape, which MG FrameBot AI's own
 /// handlers read from egui.
 pub(crate) fn host_canvas(ctx: &egui::Context) {
     const KEYS: KeyUse = KeyUse::CANVAS.with_edits(EditSet::ALL);
@@ -154,7 +154,7 @@ pub(crate) fn host_canvas(ctx: &egui::Context) {
 }
 
 /// The widget other than the Composition viewer and the open Mini-Flowchart's focused comp that has the keyboard.
-/// Those two as the focused widget leave the keys to FrameBot Effects, as with nothing focused (the Mini-Flowchart takes
+/// Those two as the focused widget leave the keys to MG FrameBot AI, as with nothing focused (the Mini-Flowchart takes
 /// its own keys before the shortcuts).
 pub(crate) fn focused_widget(ctx: &egui::Context) -> Option<egui::Id> {
     let pill = crate::panels::precomp::mini_focus_widget(ctx);
@@ -167,9 +167,9 @@ pub(crate) fn widget_has_keyboard(ctx: &egui::Context) -> bool {
 }
 
 /// Puts the window's Escape (the key the runtime routes to no component while nothing has framework focus) back into
-/// egui's input as a key press, first in the pass, so FrameBot Effects's dialogs, popups, tools and shortcuts read it from
+/// egui's input as a key press, first in the pass, so MG FrameBot AI's dialogs, popups, tools and shortcuts read it from
 /// egui as they read every other key. The window's plain Enter is its Submit and also stays in egui's input, where
-/// FrameBot Effects reads it.
+/// MG FrameBot AI reads it.
 pub(crate) fn return_window_keys(ctx: &egui::Context) {
     if take_window_intent(ctx, Intent::Cancel) {
         let held = escape_mods(ctx).unwrap_or_default();

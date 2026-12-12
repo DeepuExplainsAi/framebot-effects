@@ -1,4 +1,4 @@
-//! FrameBot Effects's `craft-nightly` isolation specification: stable paths, environment guards,
+//! MG FrameBot AI's `craft-nightly` isolation specification: stable paths, environment guards,
 //! portable markers, folder-only entries, and platform-specific extra forbidden roots.
 
 use std::ffi::OsString;
@@ -8,8 +8,8 @@ use craft_nightly::AppProfileSpec;
 use effectcraft_host::app_dirs::PORTABLE_MARKERS;
 
 pub const APP_ID: &str = "effectcraft";
-const DISPLAY_NAME: &str = "FrameBot Effects";
-const STABLE_DIR_NAMES: &[&str] = &["effectcraft", "FrameBot Effects"];
+const DISPLAY_NAME: &str = "MG FrameBot AI";
+const STABLE_DIR_NAMES: &[&str] = &["effectcraft", "MG FrameBot AI"];
 const STABLE_PACKAGE_ID: &str = "ai.storyteller.effectcraft";
 const NIGHTLY_PACKAGE_ID: &str = "ai.storyteller.effectcraft.nightly";
 const FORBIDDEN_ENV_VARS: &[&str] = &["EFFECTCRAFT_CONFIG_DIR"];
@@ -49,7 +49,7 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
     // The stable app's folder under Documents (`presets_dir` keeps `Presets` there, from HOME,
     // else USERPROFILE). Fence the whole folder so Nightly never shares stable presets.
     if let Some(home) = non_empty_abs(env, "HOME").or_else(|| non_empty_abs(env, "USERPROFILE")) {
-        roots.push(home.join("Documents").join("FrameBot Effects"));
+        roots.push(home.join("Documents").join("MG FrameBot AI"));
     }
 
     #[cfg(target_os = "windows")]
@@ -57,11 +57,11 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
         // The MSI's default per-user and per-machine folders (install-policy.wxi). A custom
         // install folder is not known here; the executable's own folder is fenced by craft-nightly.
         if let Some(local) = non_empty_abs(env, "LOCALAPPDATA").or_else(|| non_empty_abs(env, "USERPROFILE").map(|p| p.join("AppData").join("Local"))) {
-            roots.push(local.join("Programs").join("FrameBot AI").join("FrameBot Effects"));
+            roots.push(local.join("Programs").join("FrameBot AI").join("MG FrameBot AI"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs(env, key) {
-                roots.push(base.join("FrameBot AI").join("FrameBot Effects"));
+                roots.push(base.join("FrameBot AI").join("MG FrameBot AI"));
             }
         }
     }
@@ -81,9 +81,9 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
             let library = home.join("Library");
             roots.push(library.join("Preferences/ai.storyteller.effectcraft.plist"));
             roots.push(library.join("Saved Application State/ai.storyteller.effectcraft.savedState"));
-            roots.push(home.join("Applications/FrameBot Effects.app"));
+            roots.push(home.join("Applications/MG FrameBot AI.app"));
         }
-        roots.push(PathBuf::from("/Applications/FrameBot Effects.app"));
+        roots.push(PathBuf::from("/Applications/MG FrameBot AI.app"));
     }
 
     roots
@@ -112,7 +112,7 @@ mod tests {
         env.insert("ProgramFiles", program_files.clone().into_os_string());
 
         let spec = spec_with_env(|key| env.get(key).cloned());
-        assert!(spec.extra_forbidden_roots.contains(&home.join("Documents").join("FrameBot Effects")));
+        assert!(spec.extra_forbidden_roots.contains(&home.join("Documents").join("MG FrameBot AI")));
 
         #[cfg(all(unix, not(target_os = "macos")))]
         {
@@ -127,14 +127,14 @@ mod tests {
             let library = home.join("Library");
             assert!(spec.extra_forbidden_roots.contains(&library.join("Preferences/ai.storyteller.effectcraft.plist")));
             assert!(spec.extra_forbidden_roots.contains(&library.join("Saved Application State/ai.storyteller.effectcraft.savedState")));
-            assert!(spec.extra_forbidden_roots.contains(&home.join("Applications/FrameBot Effects.app")));
-            assert!(spec.extra_forbidden_roots.contains(&std::path::PathBuf::from("/Applications/FrameBot Effects.app")));
+            assert!(spec.extra_forbidden_roots.contains(&home.join("Applications/MG FrameBot AI.app")));
+            assert!(spec.extra_forbidden_roots.contains(&std::path::PathBuf::from("/Applications/MG FrameBot AI.app")));
         }
 
         #[cfg(target_os = "windows")]
         {
-            assert!(spec.extra_forbidden_roots.contains(&local.join("Programs").join("FrameBot AI").join("FrameBot Effects")));
-            assert!(spec.extra_forbidden_roots.contains(&program_files.join("FrameBot AI").join("FrameBot Effects")));
+            assert!(spec.extra_forbidden_roots.contains(&local.join("Programs").join("FrameBot AI").join("MG FrameBot AI")));
+            assert!(spec.extra_forbidden_roots.contains(&program_files.join("FrameBot AI").join("MG FrameBot AI")));
         }
     }
 
@@ -162,8 +162,8 @@ mod tests {
         env.insert("HOME", fake_home.clone().into_os_string());
         let spec = spec_with_env(|key| env.get(key).cloned());
 
-        // Stable Documents/FrameBot Effects fence is enforced before directory creation.
-        let presets_overlap = fake_home.join("Documents/FrameBot Effects/nightly");
+        // Stable Documents/MG FrameBot AI fence is enforced before directory creation.
+        let presets_overlap = fake_home.join("Documents/MG FrameBot AI/nightly");
         assert!(matches!(validate_and_prepare_root(&presets_overlap, &spec), Err(ProfileError::ForbiddenRootOverlap { .. })));
         assert!(!presets_overlap.exists());
 

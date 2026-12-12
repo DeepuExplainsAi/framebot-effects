@@ -17,7 +17,7 @@ pub use super::comp_settings::CompDraft;
 pub struct DialogState {
     pub comp: CompDraft,
     /// The settings of the last composition made with New Composition (the next one starts
-    /// from them, as in After Effects).
+    /// from them, as in MG FrameBot AI).
     pub last_new_comp: Option<CompDraft>,
     pub editing_existing: bool,
     /// The composition Composition Settings edits (the Project panel's row menu can pick one
@@ -428,7 +428,7 @@ fn about(app: &mut EffectcraftApp, ctx: &egui::Context, t: &Tokens) {
     let mut cmd: Option<&str> = None;
     let tab_id = egui::Id::unique("about_tab");
     // Wide enough for every Contributors column at its natural width, and resizable by its corner.
-    modal_resizable(ctx, "About FrameBot Effects", vec2(900.0, 560.0), vec2(560.0, 360.0), t, |ui, body_h| {
+    modal_resizable(ctx, "About MG FrameBot AI", vec2(900.0, 560.0), vec2(560.0, 360.0), t, |ui, body_h| {
         let mut tab = ui.data_mut(|d| d.get_temp::<usize>(tab_id)).unwrap_or(0);
         ui.horizontal(|ui| {
             for (i, (label, id)) in ABOUT_TABS.iter().enumerate() {
@@ -502,7 +502,7 @@ fn about_main(app: &mut EffectcraftApp, ui: &mut egui::Ui, t: &Tokens, cmd: &mut
     let links: [(Icon, &str, &str, &'static str); 4] = [
         (Icon::Chat, "FrameBot AI Website", effectcraft_engine::links::DISCORD, "help.discord"),
         (Icon::Globe, "FrameBot AI website", effectcraft_engine::links::WEBSITE, "help.website"),
-        (Icon::Sparkle, "FrameBot Effects home page", effectcraft_engine::links::APP_PAGE, "help.appPage"),
+        (Icon::Sparkle, "MG FrameBot AI home page", effectcraft_engine::links::APP_PAGE, "help.appPage"),
         (Icon::Code, "Source code on GitHub", effectcraft_engine::links::GITHUB, "help.github"),
     ];
     for (icon, label, url, c) in links {
@@ -567,7 +567,7 @@ fn comp_settings(app: &mut EffectcraftApp, ctx: &egui::Context, t: &Tokens, exis
     });
     app.dialog_state.live.on = preview;
     if d.preset_name.is_some() {
-        // Save Preset asks for the name in its own window over the dialog, as After Effects does.
+        // Save Preset asks for the name in its own window over the dialog, as MG FrameBot AI does.
         result = None;
         modal(ctx, "Choose Name", vec2(360.0, 150.0), t, |ui| super::comp_settings::choose_name(ui, &mut d, t, &mut app.auto, &custom, &mut cmds));
     }

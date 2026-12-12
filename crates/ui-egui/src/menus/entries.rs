@@ -56,7 +56,7 @@ pub(crate) fn panel_shown(app: &EffectcraftApp, p: PanelKind) -> bool {
 }
 
 /// The command a menu entry runs when chosen from a menu: Window ▸ `<panel>` closes a panel whose
-/// entry is checked, as in After Effects (#1630). Shortcuts and agents calling `window.panel`
+/// entry is checked, as in MG FrameBot AI (#1630). Shortcuts and agents calling `window.panel`
 /// still only show the panel.
 pub(crate) fn menu_choice(app: &EffectcraftApp, id: String, params: Value) -> (String, Value) {
     if id == "window.panel"

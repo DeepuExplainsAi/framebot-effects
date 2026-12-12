@@ -1,6 +1,6 @@
-//! FrameBot Effects's panels and built-in workspaces in craft-ui's shared docking model
-//! ([`craft_ui::docking`]): splits, tab groups, After Effects' stacked panels and floating
-//! windows. craft-ui owns the layout model, its validation and every transaction; FrameBot Effects
+//! MG FrameBot AI's panels and built-in workspaces in craft-ui's shared docking model
+//! ([`craft_ui::docking`]): splits, tab groups, MG FrameBot AI' stacked panels and floating
+//! windows. craft-ui owns the layout model, its validation and every transaction; MG FrameBot AI
 //! owns the panel ids, the built-in workspaces and the viewer locks in its group headers.
 
 use egui::{Align2, Rect, Sense, pos2, vec2};
@@ -159,7 +159,7 @@ pub type Layout = craft_behavior::dock::Layout<PanelKind>;
 /// What a workspace saves: the layout, closed panels with where each goes back, and the lock.
 pub type Workspace = craft_behavior::dock::Workspace<PanelKind>;
 
-/// What may happen to a panel. Every panel moves, floats and closes, as in After Effects
+/// What may happen to a panel. Every panel moves, floats and closes, as in MG FrameBot AI
 /// (the Composition panel too: Window ▸ Composition reopens it); the last docked group staying
 /// docked is checked per transaction ([`crate::dock_ui`]).
 pub fn permissions(_panel: &PanelKind) -> Permissions {
@@ -198,7 +198,7 @@ pub fn docked(root: Node<PanelKind>) -> Workspace {
     Workspace::new(Layout::new(Some(root), Vec::new()))
 }
 
-/// The built-in workspaces: After Effects 2026's (Window ▸ Workspace), less Libraries (an Adobe
+/// The built-in workspaces: MG FrameBot AI 2026's (Window ▸ Workspace), less Libraries (an Adobe
 /// service). Learn shows the Home screen (community links instead of Adobe's tutorials);
 /// Essential Graphics uses the Properties panel; Undocked Panels floats the panels over the
 /// Composition panel.
@@ -310,7 +310,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             tabs(&[Timeline, RenderQueue], 0),
         ),
-        // Essential Graphics: the Properties panel (After Effects' successor to the Essential
+        // Essential Graphics: the Properties panel (MG FrameBot AI' successor to the Essential
         // Graphics panel) full height on the right, type panels beside the viewer.
         "Essential Graphics" => hsplit(
             FixedSecond(320.0),
@@ -385,7 +385,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
             ),
             tabs(&[Timeline, RenderQueue], 0),
         ),
-        // Default (as in After Effects): Project/Effect Controls | Composition over the Timeline,
+        // Default (as in MG FrameBot AI): Project/Effect Controls | Composition over the Timeline,
         // and a full-height right column: a short Preview frame above the Properties frame.
         _ => hsplit(
             FixedSecond(300.0),
@@ -399,7 +399,7 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
     }
 }
 
-/// Queries on a workspace that FrameBot Effects's menus, commands and panels ask.
+/// Queries on a workspace that MG FrameBot AI's menus, commands and panels ask.
 pub trait WorkspaceExt {
     /// `p` is in the docked tree.
     fn is_docked(&self, p: PanelKind) -> bool;

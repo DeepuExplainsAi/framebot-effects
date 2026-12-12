@@ -1,8 +1,8 @@
-//! FrameBot Effects's panels in craft-ui's shared docking. craft-ui's `DockArea` draws the frames,
+//! MG FrameBot AI's panels in craft-ui's shared docking. craft-ui's `DockArea` draws the frames,
 //! tab strips (the Timeline's comp tabs included, as its panel's documents), stacked panels,
 //! floating windows, dividers and drop previews and owns the gestures (drag a tab onto a group to
 //! tab it there or split it off to a side; hold Cmd/Ctrl at the release, or drop outside every
-//! group, to float it). FrameBot Effects draws the panel bodies and the viewer lock and ≡ panel menu in
+//! group, to float it). MG FrameBot AI draws the panel bodies and the viewer lock and ≡ panel menu in
 //! each group header, and runs every layout change through its command path
 //! (`window.dockAction`), so pointer, menu and control-channel changes share one route.
 
@@ -72,7 +72,7 @@ pub(crate) fn route(app: &mut EffectcraftApp, ctx: &egui::Context, id: &str, par
         _ if DockCommand::IDS.contains(&id) => Some((|| {
             let mut params = if params.is_object() { params.clone() } else { json!({}) };
             if let Some(fields) = params.as_object_mut() {
-                // FrameBot Effects's panel names ("Effect Controls") as well as the serialized ids.
+                // MG FrameBot AI's panel names ("Effect Controls") as well as the serialized ids.
                 for key in ["panel", "anchor", "before"] {
                     if let Some(name) = fields.get(key).and_then(Value::as_str) {
                         let panel = PanelKind::from_name(name).ok_or(format!("unknown panel `{name}`"))?;
@@ -106,7 +106,7 @@ impl EffectcraftApp {
     }
 
     /// Run a docking command on the current workspace, all or nothing. Named workspaces and
-    /// Reset are FrameBot Effects's own (`window.workspace`, `window.resetWorkspace`).
+    /// Reset are MG FrameBot AI's own (`window.workspace`, `window.resetWorkspace`).
     pub(crate) fn run_dock_command(&mut self, ctx: &egui::Context, command: DockCommand) -> Result<(), String> {
         if let Some(action) = command.raw_action() {
             check_raw_action(action)?;
@@ -114,7 +114,7 @@ impl EffectcraftApp {
         if let DockCommand::Window { panel, native } = command {
             return self.set_panel_window(ctx, panel, native.or(Some(true))).map(drop);
         }
-        // A closed panel opens through FrameBot Effects's own path, which puts it in its usual place
+        // A closed panel opens through MG FrameBot AI's own path, which puts it in its usual place
         // and runs the viewer and ScriptUI lifecycles.
         if let Some(panel) = command.shown().filter(|panel| !self.ui.dock.is_open(*panel)) {
             self.show_panel(panel);
@@ -237,7 +237,7 @@ impl EffectcraftApp {
         Ok(true)
     }
 
-    /// Tab labels that name what the panel shows, as After Effects does: "Composition Intro",
+    /// Tab labels that name what the panel shows, as MG FrameBot AI does: "Composition Intro",
     /// "Effect Controls Title", "Properties: Title" (the Timeline's tabs are its comps, see
     /// [`Self::tab_docs`]).
     fn tab_titles(&self) -> Vec<(PanelKind, String)> {
@@ -273,7 +273,7 @@ impl EffectcraftApp {
         }
     }
 
-    /// The Timeline's comp tabs: one per open comp, as in After Effects (opening a precomp adds a
+    /// The Timeline's comp tabs: one per open comp, as in MG FrameBot AI (opening a precomp adds a
     /// tab next to its parent's instead of replacing it).
     fn tab_docs(&self) -> Vec<DocRow> {
         let st = &self.session.state;
@@ -385,7 +385,7 @@ impl EffectcraftApp {
         let t = self.tokens;
         let ctx = ui.ctx().clone();
         if self.ui.start_screen {
-            // Home covers the whole workspace, as in After Effects (the panels wait behind it).
+            // Home covers the whole workspace, as in MG FrameBot AI (the panels wait behind it).
             let mut child = ui.new_child(egui::UiBuilder::new().max_rect(body).id_salt("home"));
             child.set_clip_rect(body.intersect(ui.clip_rect()));
             panels::home::show(self, &mut child, body);
@@ -571,7 +571,7 @@ fn path_id(path: &[bool]) -> String {
     path.iter().map(|second| if *second { 'b' } else { 'a' }).collect()
 }
 
-/// After Effects' window is all frames: drops on all four window edges, Ctrl/Cmd-drag undocks,
+/// MG FrameBot AI' window is all frames: drops on all four window edges, Ctrl/Cmd-drag undocks,
 /// a release over no target floats, a floating window's title bar only moves it, and the tabs
 /// close with their ×, a middle click, or the group menu's Close Other Panels in Group.
 fn dock_config() -> DockConfig {
@@ -654,7 +654,7 @@ impl PanelSpecs<PanelKind> for DockSpecs {
     fn spec(&self, panel: &PanelKind) -> PanelSpec {
         let id = panel.id();
         let Some(row) = self.rows.iter().find(|row| row.panel == id) else { return PanelSpec::new(panel.title()).host_body() };
-        // Every panel body is FrameBot Effects's own egui code: the dock runs it with the window's style.
+        // Every panel body is MG FrameBot AI's own egui code: the dock runs it with the window's style.
         let mut spec = PanelSpec::new(row.label.clone()).host_body();
         if let Some(swatch) = row.swatch {
             spec = spec.swatch(swatch.map(srgba));
@@ -690,7 +690,7 @@ fn is_locked(app: &EffectcraftApp, panel: PanelKind) -> bool {
     }
 }
 
-/// FrameBot Effects's side of the dock area for one frame.
+/// MG FrameBot AI's side of the dock area for one frame.
 struct EffectPanels<'a> {
     app: &'a mut EffectcraftApp,
     tokens: Tokens,

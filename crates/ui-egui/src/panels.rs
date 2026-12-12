@@ -170,7 +170,7 @@ pub fn duration(session: &Session, comp: &Comp, len: Tick) -> String {
 }
 
 /// Ctrl/Cmd-click on a current-time display toggles the project's Time Display Style between
-/// Timecode and Frames, as in After Effects (through Project Settings: one undo step).
+/// Timecode and Frames, as in MG FrameBot AI (through Project Settings: one undo step).
 pub(crate) fn toggle_time_display(app: &mut EffectcraftApp, resp: &egui::Response) {
     if !(resp.clicked() && resp.ctx.input(|i| i.modifiers.command)) {
         return;

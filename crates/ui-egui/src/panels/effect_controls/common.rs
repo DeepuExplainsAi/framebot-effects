@@ -95,7 +95,7 @@ pub(super) fn prune_lock(app: &mut EffectcraftApp) {
 
 /// An effect was just applied (`effect.apply` / `effect.applyLast` with `params`): Effect
 /// Controls comes up (opened if closed, brought to the front, the focus left where it is) on the
-/// layer the effect went to, with the new effect selected, as in After Effects.
+/// layer the effect went to, with the new effect selected, as in MG FrameBot AI.
 pub fn reveal_applied(app: &mut EffectcraftApp, params: &serde_json::Value) {
     // `effect.apply` selects the new effect on (the last of) the layers it went to.
     let target = app.session.state.selected_props.last().map(|(l, _)| *l);
@@ -116,7 +116,7 @@ pub fn reveal_applied(app: &mut EffectcraftApp, params: &serde_json::Value) {
         }
     }
     // The effect went to another layer than the one the locked panel shows: say why it isn't
-    // there (After Effects opens another Effect Controls tab).
+    // there (MG FrameBot AI opens another Effect Controls tab).
     if let (Some(k), Some(l)) = (locked, target)
         && k.layer != l.0
         && let Some(name) = app.session.active_comp().and_then(|c| c.layer(effectcraft_engine::project::LayerId(k.layer))).map(|x| x.name.clone())
@@ -126,7 +126,7 @@ pub fn reveal_applied(app: &mut EffectcraftApp, params: &serde_json::Value) {
     app.raise_panel(crate::dock::PanelKind::EffectControls);
 }
 
-/// After Effects asks for an effect's file as it applies it (Apply Color LUT opens the file
+/// MG FrameBot AI asks for an effect's file as it applies it (Apply Color LUT opens the file
 /// dialog for its LUT). For the instances `effect.apply` made (`applied`, its result), open the
 /// file dialog for their first empty file parameter and set the file on each; cancelling
 /// leaves the effect without one. Does nothing without a file dialog (tests, agents).

@@ -1,4 +1,4 @@
-//! The launch channel: stable FrameBot Effects, or the isolated Nightly flavor the FrameBot AI
+//! The launch channel: stable MG FrameBot AI, or the isolated Nightly flavor the FrameBot AI
 //! starts from its own profile. Selected once at startup, before any window or saved state.
 
 use std::path::{Path, PathBuf};
@@ -48,8 +48,8 @@ pub fn app_id() -> &'static str {
 /// The product name this launch shows: the window title, About and the version line.
 pub const fn name_for(identity: LaunchIdentity) -> &'static str {
     match identity {
-        LaunchIdentity::Stable => "FrameBot Effects",
-        LaunchIdentity::NightlyV1 => "FrameBot Effects Nightly",
+        LaunchIdentity::Stable => "MG FrameBot AI",
+        LaunchIdentity::NightlyV1 => "MG FrameBot AI Nightly",
     }
 }
 

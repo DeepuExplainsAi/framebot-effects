@@ -40,9 +40,9 @@ fn brand_and_home(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter
     let brand = Rect::from_min_size(pos2(x, cy - 12.0), vec2(24.0, 24.0));
     paint_logo(p, brand);
     let bresp = ui.interact(brand, egui::Id::unique("brand"), Sense::click());
-    app.auto.add_response("header.about", &bresp, "About FrameBot Effects");
+    app.auto.add_response("header.about", &bresp, "About MG FrameBot AI");
     widgets::focus_outline(ui, &bresp, &t);
-    if bresp.on_hover_text(tr("About FrameBot Effects")).clicked() {
+    if bresp.on_hover_text(tr("About MG FrameBot AI")).clicked() {
         app.dialog = Some(Dialog::About);
     }
     x += 32.0;
@@ -103,7 +103,7 @@ fn tool_slot(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, si:
     let resp = resp.on_hover_text(tip);
     let held = ui.data(|d| d.get_temp::<egui::Id>(held_id)) == Some(id);
     // Plain click selects the shown tool; Alt/Option-click cycles the flyout slot
-    // (After Effects / Photoshop parity with the Shift+letter key cycle).
+    // (MG FrameBot AI / Photoshop parity with the Shift+letter key cycle).
     // Prefer the primary-release event's modifiers: Alt may already be up by the
     // time this frame reads i.modifiers. When a double-click lands as two releases
     // in one frame, the earlier release is the first click.
@@ -215,7 +215,7 @@ fn selected_shape_layers(app: &EffectcraftApp) -> Vec<u64> {
         .unwrap_or_default()
 }
 
-/// Mirrors the first selected shape layer's paint into the shape tool (as in After Effects).
+/// Mirrors the first selected shape layer's paint into the shape tool (as in MG FrameBot AI).
 fn sync_layer_paint(app: &mut EffectcraftApp, shape_layers: &[u64]) {
     let Some(comp) = app.session.active_comp() else { return };
     let Some(layer) = shape_layers.first().and_then(|id| comp.layer(LayerId(*id))) else { return };
@@ -226,7 +226,7 @@ fn sync_layer_paint(app: &mut EffectcraftApp, shape_layers: &[u64]) {
 
 /// Options for the active tool (shape creation, fill and stroke, puppet, roto); returns the x after them.
 fn tool_options_bar(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, mut x: f32, cy: f32) -> f32 {
-    // Selected shape layers: the options show their paint and edit it (as in After Effects).
+    // Selected shape layers: the options show their paint and edit it (as in MG FrameBot AI).
     let shape_layers = selected_shape_layers(app);
     sync_layer_paint(app, &shape_layers);
     // One undo step per picker session or width drag: end the merge once both are done.
@@ -235,7 +235,7 @@ fn tool_options_bar(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Paint
         app.session.history.merge_key = None;
     }
     let drawing = app.ui.tool.is_shape() || app.ui.tool == Tool::Pen;
-    // Tool Creates Shape / Tool Creates Mask, with a shape layer selected (as in After Effects).
+    // Tool Creates Shape / Tool Creates Mask, with a shape layer selected (as in MG FrameBot AI).
     if drawing && !shape_layers.is_empty() {
         x = creates_buttons(app, ui, x, cy);
     }
@@ -301,7 +301,7 @@ fn community_buttons(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Pain
     }
     rx = discord.min.x - 6.0;
     for (id, icon, tip, cmd) in
-        [("hdr-github", Icon::Code, "FrameBot Effects on GitHub", "help.github"), ("hdr-web", Icon::Globe, "FrameBot Effects on framebotai.com", "help.appPage")]
+        [("hdr-github", Icon::Code, "MG FrameBot AI on GitHub", "help.github"), ("hdr-web", Icon::Globe, "MG FrameBot AI on framebotai.com", "help.appPage")]
     {
         let r = Rect::from_min_max(pos2(rx - 26.0, cy - 13.0), pos2(rx, cy + 13.0));
         if widgets::icon_button(ui, r, icon, false, &t, egui::Id::unique(id)).on_hover_text(tip).clicked() {
@@ -386,7 +386,7 @@ fn workspace_menu(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter
 }
 
 /// Workspace tabs, right to left from `rx`, stopping 120 px right of `left`.
-/// After Effects 2026's order (right to left here): Default, Review, Learn, Small Screen, Standard.
+/// MG FrameBot AI 2026's order (right to left here): Default, Review, Learn, Small Screen, Standard.
 fn workspace_tabs(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, mut rx: f32, left: f32, cy: f32) {
     let t = app.tokens;
     let shown = ["Standard", "Small Screen", "Learn", "Review", "Default"];
@@ -423,7 +423,7 @@ fn workspace_tabs(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter
 }
 
 /// Double-clicking a creation tool in the Tools bar makes an instance of what it draws, as in
-/// After Effects (#1072): a text layer from the Type tools; from the shape tools, a shape that
+/// MG FrameBot AI (#1072): a text layer from the Type tools; from the shape tools, a shape that
 /// fills the comp — into the selected shape layer's Contents, as a mask on the selected layer
 /// (any non-shape layer, or Tool Creates Mask), or as a new shape layer when neither applies.
 fn create_on_double_click(app: &EffectcraftApp, tool: Tool) -> Option<(&'static str, serde_json::Value)> {
@@ -474,7 +474,7 @@ fn create_on_double_click(app: &EffectcraftApp, tool: Tool) -> Option<(&'static 
     }
 }
 
-/// The Snapping options menu beside the checkbox: After Effects' Snap Edges Extended and Snap to
+/// The Snapping options menu beside the checkbox: MG FrameBot AI' Snap Edges Extended and Snap to
 /// Features in Collapsed Compositions and Text Layers (`view.snappingOptions`).
 fn snapping_options(app: &mut EffectcraftApp, ui: &mut egui::Ui, r: Rect) {
     let t = app.tokens;
@@ -574,7 +574,7 @@ fn fill_stroke_options(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Pa
         }
         // The swatch picks a Solid Color's colour, edits a Linear or Radial Gradient's colours in
         // the Gradient Editor (the selected shape layer's Gradient Fill / Gradient Stroke), and
-        // opens the options otherwise; Alt-click steps through the kinds (as in After Effects).
+        // opens the options otherwise; Alt-click steps through the kinds (as in MG FrameBot AI).
         let sr = Rect::from_min_size(pos2(wr.max.x + 6.0, cy - 8.0), vec2(20.0, 16.0));
         let sresp = ui.interact(sr, egui::Id::unique(("tool-paint-swatch", key)), Sense::click()).on_hover_text(format!("{title}: {}", tp.kind.label()));
         paint_swatch(p, sr, &tp, sresp.hovered(), &t);
@@ -624,7 +624,7 @@ fn fill_stroke_options(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Pa
     r.max.x + 14.0
 }
 
-/// A Fill or Stroke kind: for new shapes, and (as in After Effects) for the selected shape
+/// A Fill or Stroke kind: for new shapes, and (as in MG FrameBot AI) for the selected shape
 /// layers' fills or strokes, which None switches off (#732).
 fn paint_kind(app: &mut EffectcraftApp, shape_layers: &[u64], key: &str, kind: PaintKind) {
     let k_type = format!("{key}Type");
@@ -644,7 +644,7 @@ fn paint_kind(app: &mut EffectcraftApp, shape_layers: &[u64], key: &str, kind: P
 }
 
 /// Fill Options / Stroke Options: None, Solid Color, Linear Gradient or Radial Gradient, and the
-/// blend mode and opacity new shapes get (After Effects' dialogs, applied as they change).
+/// blend mode and opacity new shapes get (MG FrameBot AI' dialogs, applied as they change).
 fn paint_options_popup(app: &mut EffectcraftApp, ui: &mut egui::Ui, shape_layers: &[u64], key: &str, title: &str, pos: egui::Pos2) {
     let id = egui::Id::unique(("tool-paint-options", key));
     if !widgets::popup_is_open(ui, id) {
@@ -751,7 +751,7 @@ fn paint_swatch(p: &egui::Painter, r: Rect, paint: &ToolPaint, hovered: bool, t:
 }
 
 /// Roto Brush / Refine Edge tool options: the brush Diameter (⌘/Ctrl-drag in the Layer panel
-/// sets it too, as in After Effects). Returns the next x.
+/// sets it too, as in MG FrameBot AI). Returns the next x.
 fn roto_options(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, mut x: f32, cy: f32) -> f32 {
     let t = app.tokens;
     let refine = app.ui.tool.roto_kind(false).is_some_and(|k| k.starts_with("refine"));
@@ -856,7 +856,7 @@ fn ws_menu(app: &mut EffectcraftApp, ui: &mut egui::Ui, target: &str) {
         }
     }
     ui.separator();
-    // The workspace options After Effects puts at the foot of its workspace menu, in its order and
+    // The workspace options MG FrameBot AI puts at the foot of its workspace menu, in its order and
     // grouping: reset the current layout, save over it, save a copy, then edit the list. All four
     // are engine commands, so a script drives the same things from the command line.
     for (id, source) in [

@@ -1,6 +1,6 @@
 [package]
 name = "effectcraft-cli"
-description = "FrameBot Effects headless CLI: render frames and sequences, run commands, MCP server"
+description = "MG FrameBot AI headless CLI: render frames and sequences, run commands, MCP server"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

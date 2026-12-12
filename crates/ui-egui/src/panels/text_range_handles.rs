@@ -1,7 +1,7 @@
 //! A text layer's Range Selector Start and End in the Composition viewer (#1011). With the
 //! selector, its animator or a property in the animator selected, each enabled Range Selector of
 //! the animator shows two bars on the text, at Start + Offset and End + Offset (where the
-//! renderer applies the range), as in After Effects. With the Selection tool a drag sets Start or
+//! renderer applies the range), as in MG FrameBot AI. With the Selection tool a drag sets Start or
 //! End with `prop.set`, leaving Offset alone: one undo step per drag, and on an animated
 //! property a keyframe at the current time. A bar whose place falls outside the text (a negative
 //! Offset, say) is pinned to its end, and dragging it writes the value for where it's dropped.

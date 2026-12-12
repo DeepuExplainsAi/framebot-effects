@@ -207,7 +207,7 @@ pub(super) fn select_motion_key(app: &mut EffectcraftApp, k: &ov::KeyHit) -> boo
 }
 
 /// The pointer for a Pen slot tool: the tool's own pen, the Pen showing Add Vertex's over a path
-/// it would add a point to (After Effects).
+/// it would add a point to (MG FrameBot AI).
 pub(super) fn pen_cursor_icon(tool: Tool, over_path: bool) -> crate::icons::Icon {
     use crate::icons::Icon;
     match tool {

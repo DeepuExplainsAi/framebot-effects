@@ -1,4 +1,4 @@
-//! Composition Settings dialog (also New Composition), laid out like After Effects': name, then
+//! Composition Settings dialog (also New Composition), laid out like MG FrameBot AI': name, then
 //! Basic / Advanced / 3D Renderer tabs, Cancel / OK. Every control registers an automation id
 //! (`dialog.comp.<field>`).
 
@@ -365,7 +365,7 @@ fn tab_body(
                     }
                 });
                 ui.end_row();
-                // As in After Effects, the Resolution menu (the Composition panel's popup) with
+                // As in MG FrameBot AI, the Resolution menu (the Composition panel's popup) with
                 // the frame it renders beside it.
                 ui.label(tr("Resolution:"));
                 ui.horizontal(|ui| {

@@ -1,5 +1,5 @@
 //! Preview for the settings dialogs that edit something that already exists (Solid Settings on a
-//! solid layer, Camera Settings, Light Settings, Composition Settings): After Effects' Preview
+//! solid layer, Camera Settings, Light Settings, Composition Settings): MG FrameBot AI' Preview
 //! checkbox. Each change of the draft is applied to the project at once, so the canvas shows it
 //! while it is made; OK keeps it and Cancel and Escape take it back.
 //!

@@ -165,7 +165,7 @@ impl Pen16<'_> {
     fn dot(&self, x: f32, y: f32, r: f32) {
         self.painter.circle_filled(self.p(x, y), r * self.s(), self.color);
     }
-    /// A filled dot in its own colour, for the icons that are coloured in After Effects too (the
+    /// A filled dot in its own colour, for the icons that are coloured in MG FrameBot AI too (the
     /// channel picker's red, green and blue). The tint's alpha is kept, so a dimmed button stays
     /// dimmed.
     fn dot_colored(&self, x: f32, y: f32, r: f32, color: Color32) {
@@ -665,7 +665,7 @@ pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
             pen.line(&[(6.0, 14.0), (2.0, 14.0), (2.0, 10.0)]);
         }
         Channel => {
-            // After Effects draws this one in colour: red, green and blue, as the channels it picks
+            // MG FrameBot AI draws this one in colour: red, green and blue, as the channels it picks
             // between. The circles keep the geometry this icon already had; only their fill changes.
             pen.dot_colored(6.0, 6.5, 3.6, Color32::from_rgb(226, 58, 58));
             pen.dot_colored(10.0, 6.5, 3.6, Color32::from_rgb(58, 200, 88));
@@ -755,7 +755,7 @@ pub fn keyframe_bounds(center: Pos2, size: f32, left: effectcraft_engine::keyfra
     egui::Shape::Vec(keyframe_shapes(center, size, left, right, Color32::WHITE)).visual_bounding_rect()
 }
 
-/// The halves of a [`keyframe`] glyph. Flat, without a dark outline (as in After Effects), so
+/// The halves of a [`keyframe`] glyph. Flat, without a dark outline (as in MG FrameBot AI), so
 /// keys that overlap read as one shape instead of a tangle of borders (#284); the hairline in
 /// the fill colour closes the seam between the halves.
 fn keyframe_shapes(

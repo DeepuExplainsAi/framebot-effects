@@ -13,7 +13,7 @@ fn pen_shift_click_keeps_the_segment_at_45_degrees() {
     assert!(constrain_45(from, [f64::NAN, 3.0])[0].is_nan(), "a non-finite point stays as it is");
 }
 
-/// The Rotation tool counts past a full turn in both directions, as in After Effects: the
+/// The Rotation tool counts past a full turn in both directions, as in MG FrameBot AI: the
 /// pointer going round the anchor 1.5 turns clockwise gives 540°, then back 2 turns gives
 /// −180°, with no jump where atan2 wraps from 180° to −180°.
 #[test]

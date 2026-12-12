@@ -86,7 +86,7 @@ pub fn project_name(app: &EffectcraftApp) -> String {
 }
 
 /// The window title: the project's path (or name) and `*` while it has unsaved changes, under the
-/// channel's own product name (`FrameBot Effects`, or `FrameBot Effects Nightly`).
+/// channel's own product name (`MG FrameBot AI`, or `MG FrameBot AI Nightly`).
 pub fn window_title(app: &EffectcraftApp) -> String {
     let doc = app.session.path.clone().unwrap_or_else(|| project_name(app));
     title_for(crate::channel::name_for(crate::channel::identity()), &doc, app.session.is_dirty())
@@ -269,9 +269,9 @@ mod tests {
         modified(&mut app);
         assert!(window_title(&app).ends_with("Untitled Project.ecproj *"), "{}", window_title(&app));
         // The channel's own name leads the title, in both its clean and dirty form.
-        assert_eq!(title_for("FrameBot Effects Nightly", "Shot.ecproj", false), "FrameBot Effects Nightly - Shot.ecproj");
-        assert_eq!(title_for("FrameBot Effects Nightly", "Shot.ecproj", true), "FrameBot Effects Nightly - Shot.ecproj *");
-        assert_eq!(title_for("FrameBot Effects", "Shot.ecproj", false), "FrameBot Effects - Shot.ecproj");
+        assert_eq!(title_for("MG FrameBot AI Nightly", "Shot.ecproj", false), "MG FrameBot AI Nightly - Shot.ecproj");
+        assert_eq!(title_for("MG FrameBot AI Nightly", "Shot.ecproj", true), "MG FrameBot AI Nightly - Shot.ecproj *");
+        assert_eq!(title_for("MG FrameBot AI", "Shot.ecproj", false), "MG FrameBot AI - Shot.ecproj");
         let r = crate::menus::invoke(&mut app, &ctx, "file.newProject", json!({})).unwrap();
         assert_eq!(r, json!({"dialog": "unsavedChanges"}));
         assert_eq!(app.dialog, Some(Dialog::UnsavedChanges));

@@ -1,4 +1,4 @@
-//! The FrameBot Effects egui frontend (swappable): docking panels, the Composition viewer, the
+//! The MG FrameBot AI egui frontend (swappable): docking panels, the Composition viewer, the
 //! Timeline with property twirl-downs and keyframes, Effect Controls, Effects & Presets, Preview,
 //! Info, Character/Paragraph/Align, menus, dialogs and the control channel.
 //!
@@ -9,7 +9,7 @@
 
 pub(crate) mod a11y;
 
-/// FrameBot Effects as craft-update knows it, with its 128 px icon and accent colour: the update
+/// MG FrameBot AI as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
@@ -161,7 +161,7 @@ pub enum Dialog {
     UnsavedChanges,
     /// Delete Project items that compositions use? (`panels::delete_items`).
     DeleteItems,
-    /// Import an After Effects project although some of it cannot be imported exactly?
+    /// Import an MG FrameBot AI project although some of it cannot be imported exactly?
     /// (`panels::aep_losses`).
     AepLosses,
     /// Un-precompose although it changes the picture or drops something? (`panels::unprecompose`).
@@ -504,9 +504,9 @@ pub struct EffectcraftApp {
     /// Audio scrubbing's open output (Ctrl/Cmd-drag the current time, `playback.scrubAudio`).
     pub scrub: Option<audio::AudioScrub>,
     pub(crate) updates_rt: updates_ui::Runtime,
-    /// The framework dialogs (the update dialogs), run once per pass after FrameBot Effects's own UI.
+    /// The framework dialogs (the update dialogs), run once per pass after MG FrameBot AI's own UI.
     pub framework_dialogs: craft_ui::dialog::DialogHost,
-    /// Who FrameBot Effects is to the framework's dialogs.
+    /// Who MG FrameBot AI is to the framework's dialogs.
     pub(crate) framework_host: std::sync::Arc<craft_host::Host>,
     /// Audio panel VU meters.
     pub meter: audio::Meter,

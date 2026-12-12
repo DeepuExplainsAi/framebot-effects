@@ -1,5 +1,5 @@
 //! macOS: the menu bar in the system menu bar (`NSMenu` through `muda`), built from
-//! [`effectcraft_ui_egui::native_menu`]'s spec of the engine's After Effects menu tree.
+//! [`effectcraft_ui_egui::native_menu`]'s spec of the engine's MG FrameBot AI menu tree.
 //!
 //! Each frame [`NativeBar::update`] runs menu activations (the same command ids as the in-window
 //! bar), and when [`native_menu::state_key`] or whether a text field has the keyboard changed it

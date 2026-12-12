@@ -1,6 +1,6 @@
 {
-  "name": "FrameBot Effects",
-  "short_name": "FrameBot Effects",
+  "name": "MG FrameBot AI",
+  "short_name": "MG FrameBot AI",
   "description": "Motion graphics and visual effects compositor, in the browser",
   "id": "./",
   "start_url": "./",

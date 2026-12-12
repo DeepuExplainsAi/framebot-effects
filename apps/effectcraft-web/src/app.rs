@@ -81,7 +81,7 @@ pub(crate) fn open_or_import(app: &mut EffectcraftApp, paths: Vec<String>) {
     }
 }
 
-/// The eframe app: the shared FrameBot Effects UI plus the browser host's per-frame duties.
+/// The eframe app: the shared MG FrameBot AI UI plus the browser host's per-frame duties.
 pub struct WebApp {
     pub app: EffectcraftApp,
     /// Keep the session snapshot (off with `?empty`; off with an explicit `"demo"` startup until

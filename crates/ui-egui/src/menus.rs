@@ -1,4 +1,4 @@
-//! Menus, keyboard shortcuts and UI-level commands. The menu bar is the engine's After Effects
+//! Menus, keyboard shortcuts and UI-level commands. The menu bar is the engine's MG FrameBot AI
 //! menu tree (`effectcraft_engine::menus`): every entry is an engine command, and frontend-only
 //! commands (viewer zoom, panels, dialogs…) come back as `Event::Frontend` and are performed by
 //! [`frontend`]. [`UI_COMMANDS`] holds the remaining UI-only shortcuts (tools, timeline

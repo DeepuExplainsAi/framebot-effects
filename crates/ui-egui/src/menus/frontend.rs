@@ -5,16 +5,16 @@ use super::{EffectcraftApp, PanelKind, Resolution, Value, json};
 const COPY_COMMANDS: &[&str] =
     &["edit.copy", "edit.cut", "edit.copyWithPropertyLinks", "edit.copyWithRelativePropertyLinks", "edit.copyExpressionOnly", "keys.copy", "effect.copy"];
 
-/// Text for the system clipboard: copied keyframes and values as After Effects keyframe text,
-/// for other applications (#1908), else a line naming what FrameBot Effects copied. The system
+/// Text for the system clipboard: copied keyframes and values as MG FrameBot AI keyframe text,
+/// for other applications (#1908), else a line naming what MG FrameBot AI copied. The system
 /// clipboard must hold something: with nothing on it, the windowing layer sends no paste event
-/// for Ctrl+V. Paste in FrameBot Effects uses its own clipboard either way.
+/// for Ctrl+V. Paste in MG FrameBot AI uses its own clipboard either way.
 fn clipboard_text(s: &effectcraft_engine::Session) -> String {
     let st = &s.state;
     if let Some(text) = &st.keyframe_text {
         return text.clone();
     }
-    let n = |n: usize, one: &str, many: &str| format!("FrameBot Effects: {n} {}", if n == 1 { one } else { many });
+    let n = |n: usize, one: &str, many: &str| format!("MG FrameBot AI: {n} {}", if n == 1 { one } else { many });
     if st.clip_is_keys && !st.key_clipboard.is_empty() {
         n(st.key_clipboard.iter().map(|c| c.keys.len()).sum(), "keyframe", "keyframes")
     } else if !st.effect_clipboard.is_empty() {
@@ -24,7 +24,7 @@ fn clipboard_text(s: &effectcraft_engine::Session) -> String {
     } else if !st.mask_clipboard.is_empty() {
         n(st.mask_clipboard.len(), "mask", "masks")
     } else if st.link_clipboard.is_some() {
-        "FrameBot Effects: property links".into()
+        "MG FrameBot AI: property links".into()
     } else {
         n(st.clipboard.len(), "layer", "layers")
     }
@@ -40,7 +40,7 @@ fn home_mark(app: &EffectcraftApp) -> HomeMark {
     (app.session.active_comp_id(), app.session.script_ui.project_epoch)
 }
 
-/// A command that opened a composition (an imported After Effects project, a new or opened
+/// A command that opened a composition (an imported MG FrameBot AI project, a new or opened
 /// project) leaves the Home screen, as the Home screen's own buttons do: it otherwise stayed
 /// over the opened project.
 fn leave_home_if_opened(app: &mut EffectcraftApp, before: HomeMark, ok: bool) {
@@ -336,7 +336,7 @@ pub fn frontend(app: &mut EffectcraftApp, ctx: &egui::Context, id: &str, p: Valu
             };
             Value::Null
         }
-        // Ctrl+\ / Cmd+\, as in After Effects (#336): `{maximized}`, the window's new state.
+        // Ctrl+\ / Cmd+\, as in MG FrameBot AI (#336): `{maximized}`, the window's new state.
         "window.maximizeApp" => {
             let maximized = !ctx.input(|i| i.viewport().maximized.unwrap_or(false));
             ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(maximized));
@@ -463,7 +463,7 @@ pub fn frontend(app: &mut EffectcraftApp, ctx: &egui::Context, id: &str, p: Valu
             Value::Null
         }
         "comp.miniFlowchart" => {
-            // Tab toggles it (After Effects), centred on the pointer over the active panel, else
+            // Tab toggles it (MG FrameBot AI), centred on the pointer over the active panel, else
             // on that panel.
             if app.ui.mini_flowchart.is_some() {
                 crate::panels::precomp::close_mini(app, ctx);
@@ -523,7 +523,7 @@ pub fn frontend(app: &mut EffectcraftApp, ctx: &egui::Context, id: &str, p: Valu
             return run_engine(app, ctx, "window.assignWorkspaceShortcut", q);
         }
         "file.interpretFootage" => {
-            // A background import finishing while another dialog waits (the After Effects losses
+            // A background import finishing while another dialog waits (the MG FrameBot AI losses
             // prompt of the same drop) does not replace it: that dialog's work would be lost. The
             // footage keeps the default interpretation; the note says where to change it.
             if app.dialog.is_some() {
@@ -640,7 +640,7 @@ pub(super) fn file_dialog(app: &mut EffectcraftApp, id: &str, params: &Value) ->
         OpenFootage(&'static [&'static str]),
     }
     // Save As, Save a Copy and Save a Copy As XML start from the open project's file, in its
-    // folder, as After Effects does (#2788); an untitled project starts from Untitled Project.
+    // folder, as MG FrameBot AI does (#2788); an untitled project starts from Untitled Project.
     // Save a Copy adds ` copy` (`suffix`): it never writes over the open project's file.
     let project_as = |suffix: &str, ext: &str| -> std::borrow::Cow<'static, str> {
         let Some(path) = app.session.path.as_deref().map(std::path::Path::new) else { return format!("Untitled Project{suffix}.{ext}").into() };
@@ -648,8 +648,8 @@ pub(super) fn file_dialog(app: &mut EffectcraftApp, id: &str, params: &Value) ->
         path.with_file_name(format!("{stem}{suffix}.{ext}")).to_string_lossy().into_owned().into()
     };
     let (key, ask) = match id {
-        // Projects too, as After Effects' File… takes an .aep: they import as projects
-        // (`run_with_picked`, and `file.import` for FrameBot Effects projects).
+        // Projects too, as MG FrameBot AI' File… takes an .aep: they import as projects
+        // (`run_with_picked`, and `file.import` for MG FrameBot AI projects).
         "file.import" | "file.importMultiple" => ("paths", Ask::Import(&["aep", "aepx", "ecproj", "ecprojx"])),
         "file.open" => ("path", Ask::OpenProject),
         "file.save" if app.session.path.is_none() => ("path", Ask::Save(project_as("", "ecproj"))),
@@ -852,7 +852,7 @@ fn run_with_picked(app: &mut EffectcraftApp, id: &str, key: &str, params: &Value
         p.insert("background".into(), Value::Bool(true));
     }
     // Photoshop files ask how to import them first; numbered stills whether to import them as an
-    // image sequence. Not while the losses prompt of an After Effects project picked with them
+    // image sequence. Not while the losses prompt of an MG FrameBot AI project picked with them
     // shows: one dialog at a time, so they import with the defaults.
     let picked = Value::Object(p.clone());
     let asking = crate::panels::aep_losses::asking(app);
@@ -862,7 +862,7 @@ fn run_with_picked(app: &mut EffectcraftApp, id: &str, key: &str, params: &Value
     {
         return Ok(json!({"dialog": id}));
     }
-    // An After Effects import that loses something asks first (`panels::aep_losses`).
+    // An MG FrameBot AI import that loses something asks first (`panels::aep_losses`).
     match crate::panels::aep_losses::guard(app, id, &picked) {
         Ok(true) => return Ok(json!({"dialog": id})),
         Ok(false) => {}
@@ -885,7 +885,7 @@ fn run_with_picked(app: &mut EffectcraftApp, id: &str, key: &str, params: &Value
     r
 }
 
-/// Import After Effects projects dropped or picked together, as File ▸ Import ▸ Adobe After
+/// Import MG FrameBot AI projects dropped or picked together, as File ▸ Import ▸ Adobe After
 /// Effects Project… does each: one that would lose parts asks first (the losses prompt), and the
 /// ones after it wait in its queue until it is answered (`panels::aep_losses`). Returns the errors
 /// of those that could not be imported; each names its file.
@@ -907,7 +907,7 @@ pub(crate) fn import_aep_projects(app: &mut EffectcraftApp, paths: Vec<String>) 
     errors
 }
 
-/// File ▸ Import ▸ File… with After Effects projects picked: they import first, as projects
+/// File ▸ Import ▸ File… with MG FrameBot AI projects picked: they import first, as projects
 /// ([`import_aep_projects`]), then the other files as footage. Their errors lead the result's
 /// `errors` and the status line (callers of the blocking dialog drop the result), or the message
 /// when the footage import failed.

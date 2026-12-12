@@ -1,4 +1,4 @@
-//! The Home screen, laid out like After Effects' (shown over the whole workspace at launch, from
+//! The Home screen, laid out like MG FrameBot AI' (shown over the whole workspace at launch, from
 //! the Tools bar's Home button and by the Learn workspace). A left rail holds New Project / Open
 //! Project, the Home / Templates / Learn pages and, at its foot, the FrameBot AI community links.
 //! The Home page welcomes you with quick-start tiles (New Composition, the demo project, Import,
@@ -108,8 +108,8 @@ pub fn format_size(bytes: u64) -> String {
 /// The Kind column: what a recent file is, by its extension, in the interface language.
 fn kind_of(path: &str) -> &'static str {
     tr(match std::path::Path::new(path).extension().and_then(std::ffi::OsStr::to_str).map(str::to_ascii_lowercase).as_deref() {
-        Some("ecproj") => "FrameBot Effects project",
-        Some("aep" | "aepx") => "After Effects project",
+        Some("ecproj") => "MG FrameBot AI project",
+        Some("aep" | "aepx") => "MG FrameBot AI project",
         Some("json" | "lottie") => "Lottie animation",
         _ => "Project",
     })
@@ -277,8 +277,8 @@ fn rail_ui(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, rail:
     let links = [
         (Icon::Chat, "FrameBot AI Website", "help.discord"),
         (Icon::Globe, "framebotai.com", "help.website"),
-        (Icon::Globe, "FrameBot Effects home page", "help.appPage"),
-        (Icon::Code, "FrameBot Effects on GitHub", "help.github"),
+        (Icon::Globe, "MG FrameBot AI home page", "help.appPage"),
+        (Icon::Code, "MG FrameBot AI on GitHub", "help.github"),
     ];
     let sib = effectcraft_engine::links::SIBLINGS;
     let sib_rows = sib.len().div_ceil(2) as f32;
@@ -332,7 +332,7 @@ fn home_page(
     let t = app.tokens;
     let (x0, w) = (area.min.x, area.width());
     let mut y = area.min.y;
-    p.text(pos2(x0, y + 14.0), Align2::LEFT_CENTER, tr("Welcome to FrameBot Effects"), Tokens::semibold(26.0), t.tab_text_active);
+    p.text(pos2(x0, y + 14.0), Align2::LEFT_CENTER, tr("Welcome to MG FrameBot AI"), Tokens::semibold(26.0), t.tab_text_active);
     y += 40.0;
     p.text(
         pos2(x0, y + 8.0),
@@ -391,7 +391,7 @@ fn home_page(
         }
     }
     y += 42.0;
-    // Column headings (Name / Opened / Size / Kind, as in After Effects).
+    // Column headings (Name / Opened / Size / Kind, as in MG FrameBot AI).
     let (opened_x, size_x, kind_x) = (x0 + w * 0.52, x0 + w * 0.68, x0 + w * 0.80);
     for (label, x) in [("NAME", x0 + 76.0), ("OPENED", opened_x), ("SIZE", size_x), ("KIND", kind_x)] {
         p.text(pos2(x, y), Align2::LEFT_CENTER, tr(label), Tokens::medium(10.5), t.text_faint);
@@ -549,7 +549,7 @@ mod tests {
         assert_eq!(format_ago(now, now - 30 * 86_400), "2026-08-22");
         assert_eq!(format_ago(now, now + 100), "Just now");
         assert_eq!((format_size(900), format_size(13_000), format_size(3_500_000)), ("900 B".into(), "13 KB".into(), "3.3 MB".into()));
-        assert_eq!((kind_of("/a/B.ecproj"), kind_of("c.AEP"), kind_of("x")), ("FrameBot Effects project", "After Effects project", "Project"));
+        assert_eq!((kind_of("/a/B.ecproj"), kind_of("c.AEP"), kind_of("x")), ("MG FrameBot AI project", "MG FrameBot AI project", "Project"));
         // After a week it is the date, whole even for a five-digit year.
         assert_eq!(format_ago(i64::MAX, 253_402_300_800), "10000-01-01");
     }
@@ -561,7 +561,7 @@ mod tests {
         let now = 1_790_000_000;
         crate::i18n::set_current("zh-hans");
         let shown = (format_ago(now, now - 5), format_ago(now, now - 3 * 3_600), format_ago(now, now - 90_000), kind_of("/a/B.ecproj"));
-        let catalog = (tr("Just now").to_string(), tr_args("{} hours ago", &[&3]), tr("Yesterday").to_string(), tr("FrameBot Effects project"));
+        let catalog = (tr("Just now").to_string(), tr_args("{} hours ago", &[&3]), tr("Yesterday").to_string(), tr("MG FrameBot AI project"));
         crate::i18n::set_current("en");
         assert_eq!(shown, catalog);
         assert_eq!(tr("Filter recent files"), "Filter recent files");

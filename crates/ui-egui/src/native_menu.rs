@@ -3,7 +3,7 @@
 //! the menu contains lives here, so it is tested without creating real menus and builds for the
 //! web (where the in-window menu bar is used).
 //!
-//! The spec mirrors the engine's After Effects menu tree ([`effectcraft_engine::menus`]):
+//! The spec mirrors the engine's MG FrameBot AI menu tree ([`effectcraft_engine::menus`]):
 //! submenus, separators, labels (Undo/Redo and label names are live), check marks, enabled
 //! state, and the active shortcut preset's keys as accelerators. File ▸ Open Recent lists the
 //! recent projects. The application menu's Hide / Hide Others / Show All are macOS'
@@ -63,7 +63,7 @@ pub struct NativeItem {
     pub command: String,
     #[serde(skip_serializing_if = "Value::is_null")]
     pub params: Value,
-    /// The shortcut in FrameBot Effects notation (`Cmd+Shift+S`).
+    /// The shortcut in MG FrameBot AI notation (`Cmd+Shift+S`).
     pub shortcut: Option<String>,
     /// The menu key equivalent in `muda` accelerator notation, when the shortcut can be one (see
     /// [`accelerator`]).
@@ -318,7 +318,7 @@ pub fn build(app: &EffectcraftApp) -> NativeMenu {
     NativeMenu { menus }
 }
 
-/// The `muda` accelerator for an FrameBot Effects shortcut, or `None` when it must stay a plain
+/// The `muda` accelerator for an MG FrameBot AI shortcut, or `None` when it must stay a plain
 /// keyboard shortcut. Only shortcuts with Cmd or Ctrl (and function keys) become menu key
 /// equivalents: a single-key shortcut (`V`, `Space`, `U`) or an Alt/Shift-only one would be
 /// swallowed by the menu while typing into a text field. Those still work through the
@@ -665,7 +665,7 @@ mod tests {
         }
         let mut translated = vec![];
         labels(&build(&app).menus, &mut translated);
-        assert_eq!(translated, ["Служби", "Приховати FrameBot Effects", "Приховати решту", "Показати все"]);
+        assert_eq!(translated, ["Служби", "Приховати MG FrameBot AI", "Приховати решту", "Показати все"]);
     }
 
     #[test]

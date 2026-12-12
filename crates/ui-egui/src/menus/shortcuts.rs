@@ -292,7 +292,7 @@ pub fn return_held_keys(app: &mut EffectcraftApp, ctx: &egui::Context) {
     }
 }
 
-/// After Effects: Tab toggles the Composition Mini-Flowchart while the Composition, Layer or
+/// MG FrameBot AI: Tab toggles the Composition Mini-Flowchart while the Composition, Layer or
 /// Timeline panel is active ([`tab_is_mini_flowchart`]). Claim the press before egui's own Tab
 /// focus traversal and the shortcuts see it. Returns whether it ran.
 pub fn claim_mini_flowchart_tab(app: &mut EffectcraftApp, ctx: &egui::Context) -> bool {
@@ -503,7 +503,7 @@ fn handle_shortcuts_impl(app: &mut EffectcraftApp, ctx: &egui::Context, tab_only
         // (Per event: a shortcut can change the tool, the selection or the focused panel.)
         let (focused, contexts) = (app.ui.focused.shortcut_scope(), active_contexts(app));
         // Plain Spacebar runs its shortcut (Play Current Preview) on the release: held, it is
-        // the Hand tool (After Effects), and a drag with it must not start or stop playback.
+        // the Hand tool (MG FrameBot AI), and a drag with it must not start or stop playback.
         if key == egui::Key::Space && (!pressed || !mods.any()) {
             if pressed {
                 if app.dialog.is_none() {

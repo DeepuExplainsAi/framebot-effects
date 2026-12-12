@@ -40,7 +40,7 @@ pub(super) fn aux_views(
     let t = app.session.time();
     let (cw, ch) = (comp.width as f32, comp.height as f32);
     let share = app.session.state.share_view_options;
-    // The camera and light wireframes of each view (as in After Effects, where every view of the
+    // The camera and light wireframes of each view (as in MG FrameBot AI, where every view of the
     // layout shows them), evaluated on a snapshot of the project.
     let snap_project = app.session.project.clone();
     let snap_expr = app.session.expr.clone();

@@ -1,4 +1,4 @@
-//! FrameBot Effects headless CLI: one-shot agent commands, frame rendering and the MCP server.
+//! MG FrameBot AI headless CLI: one-shot agent commands, frame rendering and the MCP server.
 //!
 //! ```text
 //! effectcraft-cli info                                        project + engine summary
@@ -31,7 +31,7 @@
 //!     on a large generated project (open, save, auto-save, undo/redo, timeline, Project panel)
 //! effectcraft-cli bench --roto [--frames N] [--sam2 model.safetensors] [--mobilesam mobile_sam.pt] [--fixes] [--clip FRAMES --truth MASKS] [--json]   Roto Brush trackers on synthetic clips with known mattes
 //!     (classical engine, MobileSAM and SAM 2.1 (any installed size) when installed; IoU, flicker, re-appearance, seconds per frame)
-//! effectcraft-cli script FILE.jsx [F.ecproj] | --eval CODE    run an After Effects-style script
+//! effectcraft-cli script FILE.jsx [F.ecproj] | --eval CODE    run an MG FrameBot AI-style script
 //! effectcraft-cli replay SCRIPT.jsonl [--keep-going]        replay a repro script (docs/agents.md)
 //! effectcraft-cli mcp [--headless] [--when-closed launch|headless|error] [--autosave]   MCP server on stdio
 //!
@@ -142,16 +142,16 @@ const USAGE: &str = "usage: effectcraft-cli <info|commands|exec|run|props|get|se
   bench --roto [--frames N] [--sam2 FILE] [--mobilesam FILE] [--fixes] [--clip FRAMES_DIR --truth MASKS_DIR] [--json]
                                            Roto Brush trackers on synthetic clips with known mattes: movement,
                                            lighting change, occlusion, leaving and re-entering the frame
-  script FILE.jsx [F.ecproj] | --eval CODE run JavaScript with the After Effects-style object model
+  script FILE.jsx [F.ecproj] | --eval CODE run JavaScript with the MG FrameBot AI-style object model
                                            (app.project, comps, layers, properties…); prints writeLn
                                            output and the result; errors exit 1 with file:line:col
   replay SCRIPT.jsonl [--keep-going]       replay a repro script headless (journal.export, crash repros):
                                            per-step ok/error and the first failure; exits 1 when a step
                                            fails, an expectation is not met or a command panics
   mcp [--headless] [--when-closed launch|headless|error]
-                                           MCP server (JSON-RPC over stdio): the open FrameBot Effects window while the
+                                           MCP server (JSON-RPC over stdio): the open MG FrameBot AI window while the
                                            FrameBot AI's Settings > AI agents switch lets agents use it, else
-                                           a session without a window; when FrameBot Effects is closed, the choice in
+                                           a session without a window; when MG FrameBot AI is closed, the choice in
                                            Settings > AI Agents (or --when-closed); --headless never uses the window
       [--autosave]                         headless only: preserves unsaved headless work
       [--automation-read-root DIR] [--automation-write-root DIR]
@@ -695,7 +695,7 @@ fn run(cmd: &str, args: &Args, json_out: bool) -> Result<(), Failure> {
                 emit(&info, true);
             } else {
                 say!(
-                    "FrameBot Effects {} ({}), {} commands, {} effects",
+                    "MG FrameBot AI {} ({}), {} commands, {} effects",
                     info["version"].as_str().unwrap_or(""),
                     info["mode"].as_str().unwrap_or(""),
                     info["commands"],
@@ -895,7 +895,7 @@ fn run(cmd: &str, args: &Args, json_out: bool) -> Result<(), Failure> {
 }
 
 /// Where `mcp` runs its tools. Plain `mcp`: the open window while the FrameBot AI's switch
-/// lets agents use FrameBot Effects, otherwise a session without a window, looked up before every call
+/// lets agents use MG FrameBot AI, otherwise a session without a window, looked up before every call
 /// (`effectcraft_automation::agents`). `--headless`, `--autosave` and the project options (`--project`,
 /// `--demo`, `--empty`) always run headless; `--bridge PORT` (deprecated) drives one
 /// `effectcraft --control PORT`.
@@ -916,7 +916,7 @@ fn mcp_backend(args: &Args) -> Result<Backend, Failure> {
             return usage_err("--bridge drives one running app: it can't be combined with --headless or --when-closed");
         }
         note!(
-            "effectcraft-cli: `mcp --bridge` is deprecated and will be removed: plain `mcp` finds the open FrameBot Effects window by itself while the FrameBot AI's Settings > AI agents switch lets agents use FrameBot Effects"
+            "effectcraft-cli: `mcp --bridge` is deprecated and will be removed: plain `mcp` finds the open MG FrameBot AI window by itself while the FrameBot AI's Settings > AI agents switch lets agents use MG FrameBot AI"
         );
     } else if headless && when_closed.is_some() {
         return usage_err("--when-closed is for a session that may use the open window: --headless, --autosave and the project options always run without it");
@@ -924,14 +924,14 @@ fn mcp_backend(args: &Args) -> Result<Backend, Failure> {
     let config_dir = effectcraft_host::config_dir();
     if config_dir.is_none() && when_closed.is_some_and(|w| w != craft_control::agents::WhenAppClosed::Headless) {
         return Err(Failure::Error(
-            "--when-closed launch and error need FrameBot Effects's settings folder to find the open window, and there is none: set EFFECTCRAFT_CONFIG_DIR, or use --when-closed headless".into(),
+            "--when-closed launch and error need MG FrameBot AI's settings folder to find the open window, and there is none: set EFFECTCRAFT_CONFIG_DIR, or use --when-closed headless".into(),
         ));
     }
     // With agents let in, a session that can't read the agent settings mustn't quietly run
     // without their folders.
     if config_dir.is_none() && args.opt("--bridge").is_none() && !headless && when_closed.is_none() && agents::allowed_now() {
         return Err(Failure::Error(
-            "FrameBot Effects has no settings folder, so plain mcp can't read the agent settings: set EFFECTCRAFT_CONFIG_DIR, or use --headless with --automation-read-root / --automation-write-root".into(),
+            "MG FrameBot AI has no settings folder, so plain mcp can't read the agent settings: set EFFECTCRAFT_CONFIG_DIR, or use --headless with --automation-read-root / --automation-write-root".into(),
         ));
     }
     let (true, Some(config_dir)) = (args.opt("--bridge").is_none() && !headless, config_dir) else {
@@ -1586,7 +1586,7 @@ fn adv3d_bench_comp(p: &mut effectcraft_engine::project::Project) -> Option<Item
     }
     add(p, &comp, LayerSource::Text, &|l| {
         l.switches.three_d = true;
-        let doc = TextDoc { text: "FrameBot Effects".into(), size: 180.0, fill: [0.95, 0.75, 0.2, 1.0], apply_fill: true, ..Default::default() };
+        let doc = TextDoc { text: "MG FrameBot AI".into(), size: 180.0, fill: [0.95, 0.75, 0.2, 1.0], apply_fill: true, ..Default::default() };
         set(l, "text/sourceText", Value::Text(Box::new(doc)));
         let mut next = 900_000u64;
         l.props.children.push(build::extrusion_geometry_options(&mut Ids(&mut next)).into());
@@ -1747,7 +1747,7 @@ fn bench_gpu(s: &Session, args: &Args) -> Result<(), Failure> {
 }
 
 /// A flat property's value for the text listing: an enum's number with the label `options` gives it
-/// (#2928), since the numbers are 0-based where After Effects scripting counts from 1.
+/// (#2928), since the numbers are 0-based where MG FrameBot AI scripting counts from 1.
 fn value_text(p: &Value) -> String {
     let label = p["options"].as_array().and_then(|o| o.iter().find(|o| o["value"] == p["value"])).and_then(|o| o["label"].as_str());
     match label {

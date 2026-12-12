@@ -1,10 +1,10 @@
-//! FrameBot Effects desktop app.
+//! MG FrameBot AI desktop app.
 //!
 //! Usage: `effectcraft [--control <port>] [--demo|--empty|--home] [--] [project.ecproj | media files…]`
 //!
 //! An unknown option or a bad port prints an error and exits with status 1 before anything starts.
 //!
-//! Without a project the app starts with an empty Untitled Project, as After Effects does;
+//! Without a project the app starts with an empty Untitled Project, as MG FrameBot AI does;
 //! `--demo` opens the demo project instead (also Help ▸ Open Demo Project).
 //!
 //! `--control <port>` (or `EFFECTCRAFT_CONTROL_PORT`) starts a localhost JSON-lines control server;
@@ -98,16 +98,16 @@ fn refusal_dialog(flavor: build_flavor::BuildFlavor, desktop_session: bool, maco
 /// Say why a Nightly launch was refused, through a native dialog where a person is looking at one
 /// and a modal renders without the app's run loop (Windows, X11/Wayland; macOS gets the console line).
 fn report_launch_profile_error(error: &str) {
-    eprintln!("FrameBot Effects launch profile: {error}");
+    eprintln!("MG FrameBot AI launch profile: {error}");
     let desktop_session = cfg!(windows)
         || cfg!(target_os = "macos")
         || (cfg!(target_os = "linux") && ["DISPLAY", "WAYLAND_DISPLAY"].into_iter().any(|key| std::env::var_os(key).is_some_and(|v| !v.is_empty())));
     if refusal_dialog(build_flavor::COMPILED, desktop_session, cfg!(target_os = "macos")) {
         if let Err(error) = initialize_nightly_process_identity() {
-            eprintln!("FrameBot Effects launch profile: {error}");
+            eprintln!("MG FrameBot AI launch profile: {error}");
             return;
         }
-        file_dialogs::report_error("FrameBot Effects Nightly", error);
+        file_dialogs::report_error("MG FrameBot AI Nightly", error);
     }
 }
 
@@ -209,7 +209,7 @@ fn agents(ctx: &egui::Context, control_port: Option<u16>) -> effectcraft_ui_egui
     let save_dir = dir.clone();
     let save: effectcraft_ui_egui::agents::SaveFn = Box::new(move |settings| match &save_dir {
         Some(dir) => cli::write_settings(dir, settings).map_err(|e| format!("couldn't save the agent settings: {e}")),
-        None => Err("FrameBot Effects has no settings folder (no home folder), so the agent settings can't be saved".into()),
+        None => Err("MG FrameBot AI has no settings folder (no home folder), so the agent settings can't be saved".into()),
     });
     let agents = effectcraft_ui_egui::agents::Agents::new(dir, env!("EFFECTCRAFT_BUILT_VERSION").to_string(), switch, settings, save, Box::new(agent_scope));
     match control_port {
@@ -384,7 +384,7 @@ fn main() -> eframe::Result {
     // answered before the launch-profile bootstrap so it never initializes a Nightly profile root.
     let raw: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
     if crash_report::maybe_run(&raw, |description| {
-        file_dialogs::message("FrameBot Effects diagnostic report", description.to_owned());
+        file_dialogs::message("MG FrameBot AI diagnostic report", description.to_owned());
     }) {
         return Ok(());
     }
@@ -547,7 +547,7 @@ fn run_desktop(reporter: &crash_report::Shutdown, arguments: &[std::ffi::OsStrin
                 None => diagnostic_state::record(&desktop_reporter, "actual GPU backend: no wgpu device"),
             }
             // This executable owns the shared device's handlers. Install them before
-            // FrameBot Effects's compositor pipelines are built, without changing handlers from
+            // MG FrameBot AI's compositor pipelines are built, without changing handlers from
             // inside Gpu::new. eframe has already constructed its presentation renderer here.
             let gpu_failures = effectcraft_ui_egui::gpu_failure::GpuFailureBridge::new(&cc.egui_ctx);
             let observations = diagnostic_state::GpuObservations::new(&desktop_reporter);
@@ -621,10 +621,10 @@ fn run_desktop(reporter: &crash_report::Shutdown, arguments: &[std::ffi::OsStrin
             app.set_gpu_failure_bridge(gpu_failures);
             app.ui.start_screen = show_home;
             let interruption = if previous_nightly_unclean {
-                Some("The previous FrameBot Effects Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent.")
+                Some("The previous MG FrameBot AI Nightly session did not finish normally. You can report a problem from About. No diagnostics have been sent.")
             } else if session_health_warning {
                 Some(
-                    "FrameBot Effects Nightly could not record session health in its private profile. You can still edit, but abnormal-exit detection is unavailable.",
+                    "MG FrameBot AI Nightly could not record session health in its private profile. You can still edit, but abnormal-exit detection is unavailable.",
                 )
             } else {
                 None
@@ -652,13 +652,13 @@ fn run_desktop(reporter: &crash_report::Shutdown, arguments: &[std::ffi::OsStrin
             if control_port.is_none() {
                 app.hooks.device_lost = Some(Box::new(|saved: Option<Result<String, String>>| {
                     let saved = match saved {
-                        Some(Ok(path)) => format!("\n\nYour unsaved changes were saved to:\n{path}\n\nReopen FrameBot Effects to recover them."),
+                        Some(Ok(path)) => format!("\n\nYour unsaved changes were saved to:\n{path}\n\nReopen MG FrameBot AI to recover them."),
                         Some(Err(e)) => format!("\n\nYour unsaved changes could not be saved ({e})."),
                         None => String::new(),
                     };
                     file_dialogs::message(
-                        "FrameBot Effects: graphics device lost",
-                        format!("The graphics driver stopped responding, so FrameBot Effects has to close.{saved}"),
+                        "MG FrameBot AI: graphics device lost",
+                        format!("The graphics driver stopped responding, so MG FrameBot AI has to close.{saved}"),
                     );
                 }));
             }
@@ -679,7 +679,7 @@ fn run_desktop(reporter: &crash_report::Shutdown, arguments: &[std::ffi::OsStrin
                 app = app.with_control(rx);
             }
             // Agents in the open window: while the FrameBot AI's switch (Settings › AI
-            // agents) names FrameBot Effects, the window serves agents and publishes where. Not in a
+            // agents) names MG FrameBot AI, the window serves agents and publishes where. Not in a
             // Nightly session, which the launcher doesn't list. With `--control` the launch options
             // manage the connection for the whole run instead.
             if stable_services() {
@@ -750,7 +750,7 @@ fn wgpu_options(backends: Option<eframe::wgpu::Backends>) -> eframe::WgpuConfigu
 /// so memory the compositor frees on the shared device goes back to the driver.
 fn device_descriptor(adapter: eframe::wgpu::Limits) -> eframe::wgpu::DeviceDescriptor<'static> {
     eframe::wgpu::DeviceDescriptor {
-        label: Some("FrameBot Effects device"),
+        label: Some("MG FrameBot AI device"),
         required_limits: device_limits(adapter),
         memory_hints: eframe::wgpu::MemoryHints::MemoryUsage,
         ..Default::default()
@@ -769,7 +769,7 @@ fn device_limits(adapter: eframe::wgpu::Limits) -> eframe::wgpu::Limits {
 fn startup_failed(e: &eframe::Error, gl_next: bool) {
     let next = if gl_next { "The next launch will try OpenGL instead. " } else { "" };
     let message = format!(
-        "FrameBot Effects couldn't start its window: {e}\n\n{next}Updating the graphics driver often helps. If it keeps happening, please report it at https://github.com/DeepuExplainsAi/framebotai/issues with this message."
+        "MG FrameBot AI couldn't start its window: {e}\n\n{next}Updating the graphics driver often helps. If it keeps happening, please report it at https://github.com/DeepuExplainsAi/framebotai/issues with this message."
     );
     // Standard error and the session log; standard error alone when RUST_LOG turned errors off.
     if log::log_enabled!(log::Level::Error) {
@@ -777,7 +777,7 @@ fn startup_failed(e: &eframe::Error, gl_next: bool) {
     } else {
         eprintln!("effectcraft: {message}");
     }
-    file_dialogs::message("FrameBot Effects", message);
+    file_dialogs::message("MG FrameBot AI", message);
 }
 
 /// The desktop app: the egui app plus, on macOS, the system menu bar.
@@ -898,7 +898,7 @@ fn disable_app_nap() {
     {
         use objc2_foundation::{NSActivityOptions, NSProcessInfo, NSString};
         let info = NSProcessInfo::processInfo();
-        let reason = NSString::from_str("FrameBot Effects control channel");
+        let reason = NSString::from_str("MG FrameBot AI control channel");
         let opts = NSActivityOptions::UserInitiatedAllowingIdleSystemSleep | NSActivityOptions::LatencyCritical;
         // Leaked on purpose: the activity lasts for the life of the process.
         std::mem::forget(info.beginActivityWithOptions_reason(opts, &reason));

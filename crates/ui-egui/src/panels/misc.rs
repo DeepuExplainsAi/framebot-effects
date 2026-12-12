@@ -23,7 +23,7 @@ pub fn preview(app: &mut EffectcraftApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
     let ctx = ui.ctx().clone();
     // The panel scrolls when it is shorter than its controls (the default workspace shows just
-    // the transport row, as in After Effects).
+    // the transport row, as in MG FrameBot AI).
     let scroll = widgets::PanelScroll::begin(ui, egui::Id::unique("preview-scroll"), rect);
     let rect = scroll.content;
     let p = ui.painter().with_clip_rect(rect);
@@ -504,7 +504,7 @@ fn audio_levels(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, 
 /// state runs `edit.history.goto`, reporting a failure in `app.ui.status`.
 pub fn history(app: &mut EffectcraftApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
-    // The branching history (FrameBot Effects's History panel): every state, branches indented under
+    // The branching history (MG FrameBot AI's History panel): every state, branches indented under
     // the state they grew from; click any state to go there (`edit.history.goto`).
     let nodes = app.session.history_tree();
     let row_h = 22.0;

@@ -294,7 +294,7 @@ pub(crate) fn dyn_ctx<'a>(workspace: &'a str, saved_workspaces: &'a [String]) ->
     effectcraft_engine::menus::DynCtx { workspace: Some(workspace), saved_workspaces }
 }
 
-/// The check-mark column every menu row reserves (like macOS / After Effects menus).
+/// The check-mark column every menu row reserves (like macOS / MG FrameBot AI menus).
 fn gutter(checked: bool) -> egui::Atom<'static> {
     use egui::AtomExt;
     (if checked { "✔" } else { "" }).atom_size(egui::vec2(14.0, 14.0))

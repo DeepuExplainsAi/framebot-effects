@@ -5,7 +5,7 @@ use super::{Align2, Color32, EffectcraftApp, EvalCtx, GroupKind, Icon, Layer, Pr
 use crate::dock::{PanelKind, WorkspaceExt as _};
 use crate::panels::dialogs::{Field, form};
 
-/// Plain arrows in Effect Controls, as in After Effects, before their layer nudge runs: Right /
+/// Plain arrows in Effect Controls, as in MG FrameBot AI, before their layer nudge runs: Right /
 /// Left expand / collapse the selected effects, and Down / Up select the next / previous effect
 /// in the stacking order, from the lowest / highest selected one, stopping at the last / first.
 /// Only while Effect Controls has the focus and is on screen: the front tab of its frame, drawn
@@ -288,7 +288,7 @@ fn about_button(app: &mut EffectcraftApp, ui: &mut egui::Ui, bp: &egui::Painter,
         let lines = vec![
             crate::i18n::effects::name(spec.id, spec.name),
             format!("Category: {}", crate::i18n::effects::category(spec.category)),
-            "FrameBot Effects built-in effect (MIT OR Apache-2.0)".to_string(),
+            "MG FrameBot AI built-in effect (MIT OR Apache-2.0)".to_string(),
         ];
         let _ = widgets::popup_menu(ui, apop, about.left_bottom(), &lines, None);
     }
@@ -519,7 +519,7 @@ pub fn show(app: &mut EffectcraftApp, ui: &mut egui::Ui, rect: Rect) {
         reorder_drag(&ctx, &bp, body, &t, &ReorderDrag { tops: &tops, y, du, drag_id, layer_id: layer.id.0 }, &mut actions);
     }
     // Right-click anywhere a control has no menu of its own: the Effect menu, which applies to
-    // the selected layers (After Effects). Drawn after the rows, whose menus open first.
+    // the selected layers (MG FrameBot AI). Drawn after the rows, whose menus open first.
     let menu_id = bg.id.with("effect-menu");
     let open = ui.input(|i| i.pointer.secondary_clicked())
         && ui.rect_contains_pointer(body)

@@ -1,6 +1,6 @@
 //! A shape layer's Gradient Fill / Gradient Stroke start and end points in the Composition viewer
 //! (#612). With the gradient, or a property in it, selected, its Start Point and End Point show as
-//! draggable ⊕ controls with a guide between them, as in After Effects. A drag sets the point with
+//! draggable ⊕ controls with a guide between them, as in MG FrameBot AI. A drag sets the point with
 //! `prop.set`: one undo step per drag, and on an animated point a keyframe at the current time.
 //!
 //! The points are in the space of the shape group holding the gradient, so they follow that

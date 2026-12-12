@@ -25,7 +25,7 @@ pub use gpu::{GPU_PREPARING, GpuBuild};
 pub(crate) use screenshot::{MAX_PENDING_SHOTS, SCREENSHOT_SETTLE_PASSES, SCREENSHOT_SETTLE_S, SCREENSHOT_TIMEOUT_S};
 
 impl EffectcraftApp {
-    /// The window title as of the last tick (`FrameBot Effects - <project>`, ` *` while modified). The
+    /// The window title as of the last tick (`MG FrameBot AI - <project>`, ` *` while modified). The
     /// app sends it as `ViewportCommand::Title`, which eframe on the web ignores: that host writes
     /// it to `document.title`.
     pub fn window_title(&self) -> &str {
@@ -168,7 +168,7 @@ impl EffectcraftApp {
         self
     }
 
-    /// Lets agents into this window while the FrameBot AI's switch names FrameBot Effects.
+    /// Lets agents into this window while the FrameBot AI's switch names MG FrameBot AI.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn with_agents(mut self, agents: crate::agents::Agents) -> Self {
         self.agents = Some(agents);

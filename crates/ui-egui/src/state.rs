@@ -117,7 +117,7 @@ impl Tool {
         Tool::PuppetAdvanced,
         Tool::PuppetOverlap,
     ];
-    /// Returns the tool's name as After Effects shows it, e.g. `Orbit Around Cursor Tool`.
+    /// Returns the tool's name as MG FrameBot AI shows it, e.g. `Orbit Around Cursor Tool`.
     pub fn label(self) -> &'static str {
         match self {
             Tool::Selection => "Selection Tool",
@@ -230,7 +230,7 @@ impl Tool {
     pub fn is_camera(self) -> bool {
         self.camera_group().is_some()
     }
-    /// A camera tool's engine command and its `mode` (After Effects' variant of the tool).
+    /// A camera tool's engine command and its `mode` (MG FrameBot AI' variant of the tool).
     pub fn camera_command(self) -> Option<(&'static str, &'static str)> {
         Some(match self {
             Tool::Orbit => ("camera.orbit", "aroundCursor"),
@@ -672,7 +672,7 @@ impl Default for AnimToolsState {
     }
 }
 
-/// The layer a locked Effect Controls panel keeps showing (the tab's lock icon, as After Effects'
+/// The layer a locked Effect Controls panel keeps showing (the tab's lock icon, as MG FrameBot AI'
 /// panel lock): comp item id and layer id.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EffectControlsLock {
@@ -732,7 +732,7 @@ pub struct UiState {
     #[serde(default)]
     pub dock_locked: bool,
     /// Locked Composition / Timeline tabs (panel ids): opening another composition does not
-    /// bring a locked panel forward (the tab's lock icon, as After Effects' viewer lock).
+    /// bring a locked panel forward (the tab's lock icon, as MG FrameBot AI' viewer lock).
     #[serde(default)]
     pub locked_tabs: BTreeSet<String>,
     /// Effect Controls locked to a layer (its tab's lock icon): the panel keeps showing that

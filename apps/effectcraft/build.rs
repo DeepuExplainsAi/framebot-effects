@@ -67,9 +67,9 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "FrameBot Effects Nightly" } else { "FrameBot Effects" })
-        .set("FileDescription", if nightly { "FrameBot Effects Nightly motion graphics" } else { "FrameBot Effects motion graphics and visual effects" })
-        .set("LegalCopyright", "Copyright (c) 2026 The FrameBot Effects contributors. MIT OR Apache-2.0.")
+        .set("ProductName", if nightly { "MG FrameBot AI Nightly" } else { "MG FrameBot AI" })
+        .set("FileDescription", if nightly { "MG FrameBot AI Nightly motion graphics" } else { "MG FrameBot AI motion graphics and visual effects" })
+        .set("LegalCopyright", "Copyright (c) 2026 The MG FrameBot AI contributors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "effectcraft.exe")
         .set("InternalName", "effectcraft");
     if nightly {

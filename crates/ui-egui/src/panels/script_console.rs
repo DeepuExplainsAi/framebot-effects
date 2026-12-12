@@ -1,4 +1,4 @@
-//! Window ▸ Script Console: a JavaScript REPL over the After Effects-style scripting object model
+//! Window ▸ Script Console: a JavaScript REPL over the MG FrameBot AI-style scripting object model
 //! (`app.project`, comps, layers, properties…). Each run goes through the `script.run` command
 //! in the console's persistent context, so variables survive between runs; edits are undoable.
 
@@ -102,7 +102,7 @@ pub fn show(app: &mut EffectcraftApp, ui: &mut egui::Ui, rect: Rect) {
         p.text(
             out_rect.center(),
             Align2::CENTER_CENTER,
-            crate::i18n::tr("JavaScript with the After Effects scripting object model — try app.project.numItems"),
+            crate::i18n::tr("JavaScript with the MG FrameBot AI scripting object model — try app.project.numItems"),
             Tokens::ui(12.0),
             t.text_faint,
         );

@@ -50,7 +50,7 @@ fn falls_off(kind: LightKind) -> bool {
     !matches!(kind, LightKind::Ambient | LightKind::Environment)
 }
 
-/// Whether a light type has Shadows options in the dialog. After Effects' Light Settings shows
+/// Whether a light type has Shadows options in the dialog. MG FrameBot AI' Light Settings shows
 /// Cast Shadows (with Shadow Darkness and Diffusion) for every light but Ambient — an
 /// Environment light's shadow comes from its image, not a falloff.
 fn casts_shadows(kind: LightKind) -> bool {

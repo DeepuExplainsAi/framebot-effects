@@ -437,7 +437,7 @@ impl EffectcraftApp {
 
     /// The wall clock advances the preview when no audio device drives it, and shows the target
     /// frame (or holds when it is not cached yet). While frames arrive slower than the frame
-    /// rate it runs at their pace ([`pace_for`]): every frame shows, evenly, as After Effects
+    /// rate it runs at their pace ([`pace_for`]): every frame shows, evenly, as MG FrameBot AI
     /// plays a preview it hasn't cached yet; real time again once the frames ahead are cached.
     fn advance_frame_clock(&mut self, pass: &PlaybackPass<'_>, step: i64, fit_ahead: i64) {
         let PlaybackPass { ctx, now, plan, video, frame_rate: fr, cur, series, .. } = *pass;

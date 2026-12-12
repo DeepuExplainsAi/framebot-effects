@@ -173,7 +173,7 @@ fn shown_props(app: &EffectcraftApp, comp: &Comp) -> Vec<(LayerId, u64)> {
     let st = &app.session.state;
     let numeric = |pr: &Property| !pr.value.components().is_empty() && pr.value.interpolates();
     // A selected keyframe counts as selecting its property and layer (as clicking a key does in
-    // After Effects), so selecting a key in the Timeline shows its graph.
+    // MG FrameBot AI), so selecting a key in the Timeline shows its graph.
     let mut picked: Vec<(LayerId, u64)> = st.selected_props.clone();
     for k in &st.selected_keys {
         if !picked.contains(&(k.layer, k.prop)) {
@@ -664,7 +664,7 @@ pub(crate) fn show(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painte
                 let hresp = ui.interact(hr, egui::Id::unique(("ghandle", uid, d, k.idx, side)), Sense::drag());
                 app.auto.add(&format!("timeline.graph.handle.{uid}.{d}.{}.{side}", k.idx), hr, "Bezier handle");
                 // The same side's handles of every selected key move with it, by as much as the
-                // pointer moved (After Effects), in one undo step.
+                // pointer moved (MG FrameBot AI), in one undo step.
                 if unlocked && hresp.drag_started() {
                     let grabs: Vec<HandleGrab> = cs
                         .iter()
@@ -805,7 +805,7 @@ fn button_bar(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, co
     ) {
         app.ui.timeline.graph_mode = if auto_type { if speed { "speed" } else { "value" } } else { "auto" }.into();
     }
-    // Choosing a graph type turns Auto-Select off, as in After Effects.
+    // Choosing a graph type turns Auto-Select off, as in MG FrameBot AI.
     if text_button(app, ui, p, &mut buttons, y, BarBtn { label: "Value", on: !speed, id: "valueGraph", tip: "Edit Value Graph" }) {
         app.ui.timeline.graph_mode = "value".into();
     }
@@ -896,7 +896,7 @@ fn fit_pending_id() -> egui::Id {
 
 /// Called every Timeline frame with whether the Graph Editor is on: switching it on (header
 /// button, menu, Shift+F3 or the control channel) frames the graphs on its first frame, when the
-/// plot rect is known, as After Effects does.
+/// plot rect is known, as MG FrameBot AI does.
 pub(crate) fn track_open(ctx: &egui::Context, on: bool) {
     let was_id = egui::Id::unique("graph-editor-was-on");
     let was = ctx.data(|d| d.get_temp::<bool>(was_id)).unwrap_or(false);

@@ -1,4 +1,4 @@
-//! The keyboard in the in-window menu bar (#279), as in After Effects on Windows: Alt pressed and
+//! The keyboard in the in-window menu bar (#279), as in MG FrameBot AI on Windows: Alt pressed and
 //! released on its own focuses the menu bar (and leaves it again); Left / Right move between its
 //! menus, Down, Enter or Space opens one. In an open menu Up / Down move the highlight through
 //! the entries (skipping disabled ones, wrapping around), Right opens the highlighted submenu and
@@ -43,7 +43,7 @@ pub struct Nav {
     /// which closes the menu (native behaviour; the press itself still reaches what's under it).
     rects: Vec<Rect>,
     /// A title press opened (or kept) the menu this frame: releasing the button over an entry
-    /// chooses it (After Effects' press-and-browse).
+    /// chooses it (MG FrameBot AI' press-and-browse).
     browsing: bool,
 }
 

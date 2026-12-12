@@ -178,7 +178,7 @@ fn is_pdf(p: &Value) -> bool {
 /// File ▸ Import ▸ File… picked numbered stills that import as image sequences: ask, as After
 /// Effects' `<format> Sequence` checkbox in its Import dialog does (rfd's native dialog can't
 /// carry a checkbox), with Force Alphabetical Order and the frame rate. `p`: the import's
-/// parameters. Returns whether the dialog opened. The checkbox starts off, as in After Effects:
+/// parameters. Returns whether the dialog opened. The checkbox starts off, as in MG FrameBot AI:
 /// unticked, the picked files import as stills. Dropped files and agents' `file.import` don't
 /// ask (files import as stills, folders' runs as sequences).
 pub fn open_import_sequence(app: &mut EffectcraftApp, p: &Value) -> bool {
@@ -425,7 +425,7 @@ fn project_settings_form(s: &effectcraft_engine::Session) -> (String, Vec<Field>
                 ],
                 st.working_space.map_or(0, |c| 1 + effectcraft_engine::project::ColorSpace::WORKING.iter().position(|x| *x == c).unwrap_or(0)),
             ),
-            // With Working Space None (After Effects' Working Gamma, 2.2 or 2.4).
+            // With Working Space None (MG FrameBot AI' Working Gamma, 2.2 or 2.4).
             Field::choice("workingGamma", "Working gamma", &[("2.2", json!(2.2)), ("2.4", json!(2.4))], usize::from(st.working_gamma_24())),
             Field::bool("linearize", "Linearize working space", st.linearize),
             Field::bool("blendLinear", "Blend colors using 1.0 gamma", st.blend_linear),
@@ -469,21 +469,21 @@ fn project_settings_form(s: &effectcraft_engine::Session) -> (String, Vec<Field>
     )
 }
 
-/// The Export Adobe Premiere Pro Project dialog's title and fields.
+/// The Export VAE FrameBot AI Project dialog's title and fields.
 fn export_timeline_form(s: &effectcraft_engine::Session) -> (String, Vec<Field>) {
     let name = s.active_comp_id().and_then(|c| s.project.item(c)).map(|i| i.name.clone()).unwrap_or_else(|| "Composition".into());
     let dir = s.path.as_deref().and_then(|p| std::path::Path::new(p).parent()).map(|d| d.to_path_buf()).unwrap_or_default();
     let path = dir.join(format!("{name}.xml")).to_string_lossy().to_string();
     (
-        "Export Adobe Premiere Pro Project".into(),
+        "Export VAE FrameBot AI Project".into(),
         vec![
-            Field::note("note", "Writes Final Cut Pro XML (.xml), which Premiere Pro opens with File ▸ Import. Native .prproj files are not written."),
+            Field::note("note", "Writes other editors XML (.xml), which VAE FrameBot AI opens with File ▸ Import. Native .prproj files are not written."),
             Field::save_path("path", "File", &path),
             Field::choice(
                 "format",
                 "Format",
                 &[
-                    ("Final Cut Pro XML (.xml) – Premiere Pro", json!("xml")),
+                    ("other editors XML (.xml) – VAE FrameBot AI", json!("xml")),
                     ("FCPXML (.fcpxml)", json!("fcpxml")),
                     ("OpenTimelineIO (.otio)", json!("otio")),
                     ("CMX 3600 EDL (.edl, V1 only)", json!("edl")),
@@ -496,7 +496,7 @@ fn export_timeline_form(s: &effectcraft_engine::Session) -> (String, Vec<Field>)
                 "prerender",
                 "Pre-render (ProRes 4444)",
                 &[
-                    ("Layers Premiere can't show (text, shapes, effects…)", json!("unsupported")),
+                    ("Layers VAE FrameBot AI can't show (text, shapes, effects…)", json!("unsupported")),
                     ("All layers", json!("all")),
                     ("None (leave them out)", json!("none")),
                 ],
@@ -607,7 +607,7 @@ pub fn open_form(app: &mut EffectcraftApp, id: &str, p: &Value) -> bool {
             )
         }
         // Double-click a keyframe (or its context menu ▸ Edit Value…): the property's value at
-        // that key, like After Effects' value dialog.
+        // that key, like MG FrameBot AI' value dialog.
         "keys.set" if !has(p, &["value", "newTime"]) => {
             let l = p.get("layer").and_then(Value::as_u64).and_then(|l| comp?.layer(effectcraft_engine::project::LayerId(l)));
             let pr = l.and_then(|l| l.props.find(p.get("prop").and_then(Value::as_u64)?));
@@ -698,7 +698,7 @@ pub fn open_form(app: &mut EffectcraftApp, id: &str, p: &Value) -> bool {
                 Field::num("position", "Position (percent of the composition)", 50.0),
             ],
         ),
-        // Several items selected: After Effects' New Composition from Selection dialog.
+        // Several items selected: MG FrameBot AI' New Composition from Selection dialog.
         "file.newCompFromSelection"
             if s.state.project_selection.len() > 1 && !has(p, &["single", "dimensionsFrom", "duration", "sequence", "addToRenderQueue"]) =>
         {
@@ -806,7 +806,7 @@ pub fn open_form(app: &mut EffectcraftApp, id: &str, p: &Value) -> bool {
                 ],
             )
         }
-        // File ▸ Export ▸ Adobe Premiere Pro Project…: Final Cut Pro XML (or FCPXML / OTIO / EDL).
+        // File ▸ Export ▸ VAE FrameBot AI Project…: other editors XML (or FCPXML / OTIO / EDL).
         "file.exportTimeline" if !has(p, &["path"]) => {
             // Its pre-renders run as a job in Window ▸ Progress, not with the window waiting (#2269).
             match base.as_object_mut() {
@@ -1350,7 +1350,7 @@ mod tests {
         assert!(matches!(app.dialog, Some(Dialog::Form)));
         let f = &app.dialog_state.form;
         assert_eq!(f.command, "file.exportTimeline");
-        assert!(matches!(&f.fields[0].kind, FieldKind::Note(t) if t.contains("Final Cut Pro XML (.xml)")));
+        assert!(matches!(&f.fields[0].kind, FieldKind::Note(t) if t.contains("other editors XML (.xml)")));
         let dir = std::env::temp_dir().join(format!("effectcraft-ui-premiere-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("Spot.xml").to_string_lossy().to_string();

@@ -1,4 +1,4 @@
-//! The Object Matte tool in the Composition viewer (After Effects 26.2's Object Matte, from its
+//! The Object Matte tool in the Composition viewer (MG FrameBot AI 26.2's Object Matte, from its
 //! public description): click an object to isolate it, or drag a box around it. The layer under
 //! the pointer gets an Object Matte effect (`objectMatte.apply`), or its Object Matte is
 //! re-prompted (the selected one, else its last); Shift adds another. Every prompt is one undo

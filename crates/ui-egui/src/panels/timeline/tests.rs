@@ -249,7 +249,7 @@ fn columns_toggle_and_layout() {
     assert!(set_column(tl, "bogus", true).is_err());
     let vis = Vis::of(tl);
     let cw = cols(0.0, 1400.0, vis);
-    // Hidden columns take no room; visible ones are in After Effects' order.
+    // Hidden columns take no room; visible ones are in MG FrameBot AI' order.
     assert_eq!(cw.keys, cw.label);
     assert_eq!(cw.label, cw.num);
     assert!(cw.name < cw.comment && cw.comment < cw.switches && cw.switches < cw.mode && cw.parent < cw.stretch);

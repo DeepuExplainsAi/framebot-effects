@@ -58,7 +58,7 @@ const WAVE_BIT: u64 = 1 << 60;
 const GEOM_BIT: u64 = 1 << 59;
 
 /// Classic 3D comps don't extrude: a 3D text or shape layer's Geometry Options row offers to
-/// change the renderer instead, as in After Effects.
+/// change the renderer instead, as in MG FrameBot AI.
 fn classic_geometry_row(comp: &Comp, l: &Layer) -> bool {
     comp.renderer == effectcraft_engine::project::Renderer::Classic3D && l.is_3d() && matches!(l.source, LayerSource::Text | LayerSource::Shape)
 }
@@ -74,7 +74,7 @@ pub(crate) fn bar_color(label: Color32, selected: bool) -> Color32 {
     Color32::from_rgb(mix(label.r()), mix(label.g()), mix(label.b()))
 }
 
-/// How far a layer bar's trim zones reach past its ends and into it, in points. After Effects'
+/// How far a layer bar's trim zones reach past its ends and into it, in points. MG FrameBot AI'
 /// zones straddle each end, so the pointer needn't land inside the bar.
 const TRIM_OUTSIDE: f32 = 4.0;
 const TRIM_INSIDE: f32 = 5.0;
@@ -130,7 +130,7 @@ fn row_height(row: &Row, rh: f32) -> f32 {
     }
 }
 
-/// An inline expression editor grows with its text up to this many lines (After Effects)...
+/// An inline expression editor grows with its text up to this many lines (MG FrameBot AI)...
 const EXPR_AUTO_LINES: usize = 8;
 /// ...and its bottom edge drags it up to this many.
 const EXPR_MAX_LINES: usize = 100;
@@ -281,7 +281,7 @@ fn edge_scroll_speed_x(x0: f32, x1: f32, x: f32) -> f32 {
 
 /// The timeline's first visible time (`start`, showing `span` seconds of a `duration` comp)
 /// paged so the CTI at `cti` is in view: unchanged while it is, else the page that starts at
-/// the CTI (as After Effects pages the Timeline during a preview).
+/// the CTI (as MG FrameBot AI pages the Timeline during a preview).
 fn page_to_cti(start: f64, span: f64, duration: f64, cti: f64) -> f64 {
     if !(start.is_finite() && span.is_finite() && cti.is_finite()) || (cti >= start && cti <= start + span) {
         return start;
@@ -380,7 +380,7 @@ const LABEL_W: f32 = 20.0;
 const NUM_W: f32 = 26.0;
 const SW: f32 = 19.0;
 
-/// The Timeline's columns in After Effects' order: (id, header label). Right-click a column
+/// The Timeline's columns in MG FrameBot AI' order: (id, header label). Right-click a column
 /// header to show or hide them; the name column is always shown.
 pub const COLUMNS: [(&str, &str); 13] = [
     ("av", "A/V Features"),
@@ -835,7 +835,7 @@ pub fn locate(app: &EffectcraftApp, layer: u64, time: Option<f64>) -> Option<(f3
 /// Start renaming the first selected layer (Enter in the Timeline).
 pub fn begin_rename(app: &mut EffectcraftApp, ctx: &egui::Context) {
     // A selected effect, mask, shape group or text animator renames before its layer (as in
-    // After Effects, #1061).
+    // MG FrameBot AI, #1061).
     let group = app.session.state.selected_props.iter().rev().find_map(|(lid, uid)| {
         let g = app.session.active_comp()?.layer(*lid)?.props.find_group(*uid).filter(|g| g.is_instance())?;
         Some((lid.0, g.uid, g.name.clone(), matches!(g.kind, GroupKind::Effect { .. })))
@@ -874,7 +874,7 @@ pub fn begin_rename(app: &mut EffectcraftApp, ctx: &egui::Context) {
     }
 }
 
-/// What double-clicking a layer's name or bar does, as in After Effects: a precomp opens, footage
+/// What double-clicking a layer's name or bar does, as in MG FrameBot AI: a precomp opens, footage
 /// and solids open in the Layer panel (paint happens there), text is edited in the viewer with the
 /// whole text selected. `None`: the name renames, the bar does nothing.
 fn double_click_action(layer: &Layer) -> Option<(String, serde_json::Value)> {
@@ -961,7 +961,7 @@ fn display_name(app: &EffectcraftApp, l: &Layer) -> String {
     l.name.clone()
 }
 
-/// The timeline search (After Effects' search field): rows for the properties and groups of a
+/// The timeline search (MG FrameBot AI' search field): rows for the properties and groups of a
 /// layer whose names contain `q` (lowercase), each with its enclosing groups. A matching group
 /// brings its whole contents.
 fn search_rows(l: &Layer, q: &str) -> Vec<Row> {
@@ -1046,7 +1046,7 @@ fn reveal_targets(kind: &str) -> Option<(&'static str, &'static [&'static str])>
 }
 
 /// The properties the Timeline shows (revealed rows), as `{layer, prop}`: J / K and Select All
-/// Keyframes act on these, as in After Effects.
+/// Keyframes act on these, as in MG FrameBot AI.
 pub(crate) fn visible_props(app: &EffectcraftApp, comp: &Comp) -> Vec<serde_json::Value> {
     build_rows(app, comp)
         .iter()
@@ -1276,7 +1276,7 @@ fn reveal_rows(app: &EffectcraftApp, l: &Layer, kinds: &[String], rows: &mut Vec
 }
 
 /// Rows for the revealed properties `shown` of `l`, in tree order. Those inside an effect show
-/// under the effect and its groups, as in After Effects (Puppet ▸ Mesh 1 ▸ Deform ▸ Puppet
+/// under the effect and its groups, as in MG FrameBot AI (Puppet ▸ Mesh 1 ▸ Deform ▸ Puppet
 /// Pin 1 ▸ Position: every pin's Position is told apart, #273); the others (Transform, masks…)
 /// on their own. Groups in `skip` already show with their contents; those in `full` (twirled
 /// open by hand since the reveal) show all of theirs.
@@ -1391,7 +1391,7 @@ pub(crate) fn open_revealed(app: &mut EffectcraftApp, layers: &[u64], kinds: &[S
 
 /// After the viewer edits a property (a puppet pin placed, moved or recorded): when `layer` is
 /// twirled open, its groups open, and a U reveal of the layer takes it in, so its keyframes show
-/// (#273). A collapsed layer stays collapsed, as in After Effects.
+/// (#273). A collapsed layer stays collapsed, as in MG FrameBot AI.
 pub fn keep_in_view(app: &mut EffectcraftApp, layer: LayerId, prop: u64) {
     if !app.ui.timeline.open_layers.contains(&layer.0) {
         return;
@@ -1417,7 +1417,7 @@ fn collect_props(g: &PropGroup, out: &mut Vec<u64>, f: &dyn Fn(&Property) -> boo
 /// in `open`, text animators list their selectors and properties directly (as in AE), and a
 /// shape group's inner Contents (AE's elided `ADBE Vectors Group`) is skipped so its items
 /// list directly under the group.
-/// The eye switch of group `g` inside `parent`, as in After Effects: layer styles (not Blending
+/// The eye switch of group `g` inside `parent`, as in MG FrameBot AI: layer styles (not Blending
 /// Options) and every item in a shape layer's Contents (#959), which the renderer skips when off.
 fn eye_of(parent: &PropGroup, g: &PropGroup) -> Option<bool> {
     let style = parent.match_id == effectcraft_engine::project::styles::GROUP && g.match_id != effectcraft_engine::project::styles::BLENDING;
@@ -1556,7 +1556,7 @@ fn quick_offset_note(frames: i64, layers: usize) -> String {
     format!("{}: {:+} f   {}: {:+.2} f", tr("Total Offset"), frames, tr("Per Layer"), per)
 }
 
-/// A Timeline drag's readout by the pointer (After Effects shows it in the Info panel).
+/// A Timeline drag's readout by the pointer (MG FrameBot AI shows it in the Info panel).
 fn drag_tip(ctx: &egui::Context, t: &Tokens, ptr: Pos2, note: String) {
     let fg = ctx.layer_painter(egui::LayerId::new(egui::Order::Tooltip, egui::Id::unique("tl-key-drag-tip")));
     let g = fg.layout_no_wrap(note, Tokens::ui(11.5), t.text);
@@ -1584,7 +1584,7 @@ fn switch_drag_id() -> egui::Id {
 /// The press-and-drag gesture of the Timeline's switches and stopwatches (`switch`, on `row`,
 /// now `on`, pressed through `resp`): the press gives it the opposite state, and dragging on
 /// gives every `switch` the pointer passes that same state, in one undo step, whatever its own
-/// (After Effects). The state to set and the undo step to fold it into, when it changes now.
+/// (MG FrameBot AI). The state to set and the undo step to fold it into, when it changes now.
 fn switch_gesture(ui: &egui::Ui, resp: &egui::Response, row: Rect, switch: &'static str, on: bool) -> Option<(bool, String)> {
     if resp.is_pointer_button_down_on() && ui.input(|i| i.pointer.primary_pressed()) {
         let merge = format!("tl-switch-{}", ui.input(|i| i.time));
@@ -1599,7 +1599,7 @@ fn switch_gesture(ui: &egui::Ui, resp: &egui::Response, row: Rect, switch: &'sta
 
 /// The layers an edit made on `layer`'s row applies to (a switch, its label, its blending mode,
 /// its parent or track matte, moving its bar): the selection when the row is selected, else that
-/// layer alone, as in After Effects (#1260).
+/// layer alone, as in MG FrameBot AI (#1260).
 fn edited_layers(layer: LayerId, selected: &[LayerId]) -> Vec<u64> {
     if selected.contains(&layer) { selected.iter().map(|l| l.0).collect() } else { vec![layer.0] }
 }
@@ -1947,7 +1947,7 @@ fn layout(app: &mut EffectcraftApp, ui: &egui::Ui, rect: Rect, cid: ItemId, comp
     if app.ui.timeline.pps.is_none() {
         app.ui.timeline.start = 0.0;
     } else if app.playback.playing {
-        // During playback the view pages to keep the CTI in sight (After Effects).
+        // During playback the view pages to keep the CTI in sight (MG FrameBot AI).
         let span = ((graph_x1 - graph_x0 - 6.0) as f64 / pps).max(0.0);
         app.ui.timeline.start = page_to_cti(app.ui.timeline.start, span, comp.duration.seconds(), app.session.time().seconds());
     }
@@ -1956,7 +1956,7 @@ fn layout(app: &mut EffectcraftApp, ui: &egui::Ui, rect: Rect, cid: ItemId, comp
         let span = ((graph_x1 - graph_x0 - 6.0) as f64 / pps).max(0.0);
         app.ui.timeline.start = centered_on(span, comp.duration.seconds(), app.session.time().seconds());
     }
-    // As in After Effects, the ruler never scrolls past the comp's end: zoomed in, the last
+    // As in MG FrameBot AI, the ruler never scrolls past the comp's end: zoomed in, the last
     // visible time is at most the comp duration.
     let visible_secs = ((graph_x1 - graph_x0 - 6.0).max(1.0) as f64 / pps.max(1e-6)).max(0.0);
     let max_start = (comp.duration.seconds() - visible_secs).max(0.0);
@@ -2427,7 +2427,7 @@ fn drop_targets(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw) {
     {
         let released = ctx.input(|i| i.pointer.any_released());
         // Alt/Option-drag from the Project panel replaces the source of the layer under the
-        // pointer (After Effects). The shortcut replaces every selected layer instead.
+        // pointer (MG FrameBot AI). The shortcut replaces every selected layer instead.
         let alt_item = ctx.input(|i| i.modifiers.alt) && matches!(payload.as_ref(), crate::panels::DragPayload::Item(_));
         if alt_item {
             drop_replace_source(app, g, &payload, ptr, released);
@@ -2618,7 +2618,7 @@ fn work_area_bar(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Tl) {
     let comp = g.comp.clone();
     let p = g.p.clone();
     let actions = &mut g.actions;
-    // Work area bar: below the ruler, beside the column headers (After Effects' layout), with
+    // Work area bar: below the ruler, beside the column headers (MG FrameBot AI' layout), with
     // blue begin / end handles; the cache bar runs under it. Dragging the bar moves the work
     // area, the handles move its ends; Shift snaps (#252).
     let (wa0, wa1) = (comp.work_area.0.seconds(), comp.work_area.1.seconds());
@@ -2628,7 +2628,7 @@ fn work_area_bar(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Tl) {
     let bar = wa.intersect(wa_row);
     let bresp = ui.interact(bar, egui::Id::unique("wa-bar"), Sense::click_and_drag());
     app.auto.add("timeline.workArea.bar", bar, "Work area");
-    // Right-click: the work area's commands (After Effects).
+    // Right-click: the work area's commands (MG FrameBot AI).
     crate::widgets::context_menu(&bresp, |ui| {
         let mut chosen = None;
         for id in ["comp.trimToWorkArea", "edit.liftWorkArea", "edit.extractWorkArea"] {
@@ -2710,7 +2710,7 @@ fn cache_bars(app: &mut EffectcraftApp, g: &Tl) {
     if let Some((a, b)) = run {
         draw_run(a, b);
     }
-    // Disk-cached frames not in RAM (blue), like After Effects.
+    // Disk-cached frames not in RAM (blue), like MG FrameBot AI.
     if app.session.disk_cache.is_some() || app.frames.remote_disk() {
         let frames = comp.frame_rate.frame_at(comp.duration);
         let opts = app.frame_opts(cid, series.scale as f64 / 1000.0);
@@ -2788,7 +2788,7 @@ fn ruler_scrub(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &Tl) {
     let bin = g.bin;
     let comp = g.comp.clone();
     // Scrub in the ruler: the current time jumps to the pointer as soon as the button goes down
-    // (After Effects), then follows it.
+    // (MG FrameBot AI), then follows it.
     let rresp = ui.interact(
         Rect::from_min_max(pos2(graph_x0, ruler.min.y + 12.0), pos2(bin.min.x, ruler.max.y)),
         egui::Id::unique("tl-ruler"),
@@ -2799,7 +2799,7 @@ fn ruler_scrub(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &Tl) {
     {
         let mut x = pt.x;
         // Zoomed in, a scrub held past either end of the ruler scrolls the timeline that way
-        // (faster the further), with the CTI at the edge (After Effects).
+        // (faster the further), with the CTI at the edge (MG FrameBot AI).
         let mut tm = tm;
         if rresp.dragged() && app.ui.timeline.pps.is_some() {
             let speed = edge_scroll_speed_x(tm.x0, graph_x1, x);
@@ -2824,7 +2824,7 @@ fn ruler_scrub(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &Tl) {
         app.session.set_time(tt);
         app.stop();
         // Dragged past either edge of the ruler (over the layer outline, say), the view scrolls so
-        // the current time indicator stays in sight (After Effects).
+        // the current time indicator stays in sight (MG FrameBot AI).
         if app.ui.timeline.pps.is_some() {
             let now = app.session.time().seconds();
             let span = tm.t(bin.min.x) - tm.start;
@@ -2834,7 +2834,7 @@ fn ruler_scrub(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &Tl) {
                 app.ui.timeline.start = (now - span).max(0.0);
             }
         }
-        // Ctrl/Cmd-drag scrubs the audio too (After Effects).
+        // Ctrl/Cmd-drag scrubs the audio too (MG FrameBot AI).
         if rresp.dragged()
             && ui.input(|i| i.modifiers.command)
             && let Some(cid) = app.session.active_comp_id()
@@ -3074,7 +3074,7 @@ fn pick_whip_edge_scroll(app: &mut EffectcraftApp, g: &Tl) {
     let max_scroll = g.max_scroll;
     let ctx = g.ctx.clone();
     // A pick whip held near the top or bottom of the layers (or past it) scrolls them, as in
-    // After Effects.
+    // MG FrameBot AI.
     if ctx.data(|d| d.get_temp::<PickWhip>(pick_whip_id())).is_some()
         && let Some(ptr) = ctx.input(|i| i.pointer.latest_pos()).filter(|p| rect.x_range().contains(p.x))
     {
@@ -3116,7 +3116,7 @@ fn layer_av_switches(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw, rc
     let cy = rc.cy;
     let sw = &layer.switches;
     // Every layer has the Video switch (the eye), nulls, cameras and lights included,
-    // as in After Effects: it hides a null's outline in the viewer and turns a camera or
+    // as in MG FrameBot AI: it hides a null's outline in the viewer and turns a camera or
     // light off.
     let av_items: [(Icon, bool, &str, bool); 4] = [
         (Icon::Eye, sw.video, "video", switch_applies(layer, "video", &app.session.project)),
@@ -3159,7 +3159,7 @@ fn layer_label_swatch(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw, r
         lp.rect_filled(lr, 2.0, t.label(layer.label));
         let lresp = ui.interact(lr, egui::Id::unique(("label", layer.id.0)), Sense::click());
         app.auto.add(&format!("timeline.layer.{}.label", layer.id.0), lr, layer.label.name());
-        // Click (or right-click) the swatch for the label menu (After Effects).
+        // Click (or right-click) the swatch for the label menu (MG FrameBot AI).
         let pop = egui::Id::unique(("label-pop", layer.id.0));
         if lresp.clicked() || lresp.secondary_clicked() {
             widgets::open_popup(ui, pop);
@@ -3208,7 +3208,7 @@ fn layer_twirl_and_icon(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw,
     }
     app.auto.add(&format!("timeline.layer.{}.twirl", layer.id.0), tw, "twirl");
     icons::paint(&lp, Rect::from_center_size(pos2(cw.name + 24.0, cy), vec2(13.0, 13.0)), layer_icon(layer, &app.session.project), t.text_dim);
-    // A guide layer carries a guide mark before its name (After Effects).
+    // A guide layer carries a guide mark before its name (MG FrameBot AI).
     let name_x = if layer.switches.guide {
         let mark = Rect::from_center_size(pos2(cw.name + 40.0, cy), vec2(11.0, 11.0));
         icons::paint(&lp, mark, Icon::Grid, t.text_dim);
@@ -3703,7 +3703,7 @@ fn bar_drag_frames(px: f64, pps: f64, fd: f64, ends: &[f64], targets: &[f64], sh
 }
 
 /// Moving and trimming a layer bar by whole frames; Shift snaps its ends to the current time,
-/// markers, keys, the work area and other layers' In / Out points, as in After Effects (#1828).
+/// markers, keys, the work area and other layers' In / Out points, as in MG FrameBot AI (#1828).
 fn layer_bar_drag(g: &mut Rw, rc: &RowCtx<'_>, bars: &BarResps, quick: bool) {
     let BarResps { body, lin, lout } = bars;
     let ctx = g.tl.ctx.clone();
@@ -4000,7 +4000,7 @@ fn group_row_click(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw, rc: 
     }
     if gr.double_clicked() {
         if fx.is_some() {
-            // An effect's name: open it in Effect Controls (as in After Effects).
+            // An effect's name: open it in Effect Controls (as in MG FrameBot AI).
             actions.push(("layer.select".into(), json!({"layers": [layer.id.0]})));
             actions.push(("prop.select".into(), json!({"layer": layer.id.0, "prop": uid, "selectKeys": false})));
             actions.push(("window.panel".into(), json!({"panel": "EffectControls"})));
@@ -4037,9 +4037,9 @@ fn static_parametric_paths(g: &PropGroup) -> Vec<u64> {
 }
 
 /// Right-click on a Rectangle, Ellipse or Polystar Path row, or on a shape group holding such
-/// paths: After Effects' Convert To Bezier Path, acting on that row (#3237). A path's own row
-/// converts it even when animated (After Effects makes a static path at the current time); the
-/// group's entry, an addition to After Effects, converts the static paths inside it.
+/// paths: MG FrameBot AI' Convert To Bezier Path, acting on that row (#3237). A path's own row
+/// converts it even when animated (MG FrameBot AI makes a static path at the current time); the
+/// group's entry, an addition to MG FrameBot AI, converts the static paths inside it.
 fn shape_path_menu(
     auto: &mut crate::automation::Registry,
     resp: &egui::Response,
@@ -4285,7 +4285,7 @@ fn expr_editor_cell(app: &mut EffectcraftApp, ui: &mut egui::Ui, g: &mut Rw, rc:
         &t,
     );
     app.auto.add(&format!("timeline.prop.{uid}.expression"), er, &prop.name);
-    // Its bottom edge drags to set its height in whole lines, as in After Effects.
+    // Its bottom edge drags to set its height in whole lines, as in MG FrameBot AI.
     let edge = Rect::from_min_max(pos2(er.min.x, r.max.y - 4.0), pos2(er.max.x, r.max.y));
     let eresp = ui.interact(edge, egui::Id::unique(("expr-edge", uid)), Sense::drag());
     app.auto.add(&format!("timeline.prop.{uid}.expressionHeight"), edge, "Expression field height");
@@ -4570,7 +4570,7 @@ fn key_double_click(g: &mut Rw, rc: &RowCtx<'_>, prop: &Property, kh: &KeyHit<'_
     let uid = &prop.uid;
 
     if kresp.double_clicked() {
-        // Edit the key's value (numeric properties), as After Effects does.
+        // Edit the key's value (numeric properties), as MG FrameBot AI does.
         if matches!(k.value, Value::Scalar(_) | Value::Vec2(_) | Value::Vec3(_)) {
             actions.push(("keys.set".into(), json!({"layer": layer.id.0, "prop": uid, "time": k.time.seconds()})));
         } else {
@@ -5154,7 +5154,7 @@ fn key_drag_follow(app: &mut EffectcraftApp, g: &mut Rw) {
                     ctx.data_mut(|d| d.insert_temp(key_drag_id(), kd));
                 }
                 ctx.set_cursor_icon(egui::CursorIcon::Grabbing);
-                // Where the grabbed key is and how far the keys moved (After Effects shows this
+                // Where the grabbed key is and how far the keys moved (MG FrameBot AI shows this
                 // in the Info panel).
                 let at = Tick::from_seconds_f64(kd.anchor + kd.applied as f64 * fd);
                 let note = match kd.quick {
@@ -5222,7 +5222,7 @@ fn current_time_indicator(app: &mut EffectcraftApp, g: &Rw) {
     }
 }
 
-/// The footer: a scroll strip over a controls row, as in After Effects.
+/// The footer: a scroll strip over a controls row, as in MG FrameBot AI.
 ///
 /// - strip, left (under the layer controls): the outline scroll bar, when the columns overflow;
 /// - strip, right (under the tracks): the time scroll bar, panning the visible span at the
@@ -5676,7 +5676,7 @@ fn dash_buttons(
 }
 
 /// The shape items the Contents row's "Add:" menu offers, as `layer.addShapeItem` kinds ("-" is
-/// a separator), in After Effects' order.
+/// a separator), in MG FrameBot AI' order.
 const SHAPE_ADD_ITEMS: &[(&str, &str)] = &[
     ("group", "Group (empty)"),
     ("-", ""),
@@ -5741,7 +5741,7 @@ fn shape_add_popup(
         if *kind == "merge" {
             params["paint"] = json!(true);
         }
-        // Into the selected shape group, as After Effects does.
+        // Into the selected shape group, as MG FrameBot AI does.
         let group = app.session.state.selected_props.iter().filter(|(l, _)| *l == layer.id).find_map(|(_, u)| {
             let g = layer.props.find_group(*u)?;
             (g.match_id == "group" && g.sub("contents").is_some()).then_some(g.uid)
@@ -5876,7 +5876,7 @@ pub(crate) fn is_position(layer: &Layer, uid: u64) -> bool {
     layer.transform().is_some_and(|tr| ["position", "positionX", "positionY", "positionZ"].iter().any(|m| tr.get(m).is_some_and(|p| p.uid == uid)))
 }
 
-/// A property's context menu: right-click its name in the Timeline, as in After Effects, or its
+/// A property's context menu: right-click its name in the Timeline, as in MG FrameBot AI, or its
 /// stopwatch (an Add Expression that needs no Alt-click, #3192).
 fn prop_menu(
     ui: &mut egui::Ui,
@@ -6001,7 +6001,7 @@ pub(crate) fn new_layer_menu(
     auto.add_response(&format!("{prefix}.new"), &menu.response, "New");
 }
 
-/// A layer row's or bar's context menu. As in After Effects, right-clicking a layer that is part
+/// A layer row's or bar's context menu. As in MG FrameBot AI, right-clicking a layer that is part
 /// of the selection keeps the selection and the menu acts on all of it; right-clicking an
 /// unselected layer selects only that layer.
 fn layer_context_menu(
@@ -6025,7 +6025,7 @@ fn layer_context_menu(
     crate::widgets::context_menu(resp, |ui| layer_menu(ui, &targets, caps, (auto, "timeline.layerMenu"), actions));
 }
 
-/// The layer switches the layer context menus toggle (After Effects lists them after Time):
+/// The layer switches the layer context menus toggle (MG FrameBot AI lists them after Time):
 /// `layer.setSwitch` name and label.
 const MENU_SWITCHES: [(&str, &str); 1] = [("guide", "Guide Layer")];
 
@@ -6199,7 +6199,7 @@ impl<'a> ValueEdit<'a> {
         // With several layers selected the edit applies to all of them (#491): a scrub by the same
         // change, a typed value as it is.
         let scrub = ui.ctx().dragged_id().is_some() && ui.input(|i| i.pointer.is_decidedly_dragging());
-        // Proportional Scrubbing (After Effects 26.2): Ctrl+Alt (Cmd+Opt) spreads the change over the
+        // Proportional Scrubbing (MG FrameBot AI 26.2): Ctrl+Alt (Cmd+Opt) spreads the change over the
         // selected layers by selection order, the first unchanged and the last by all of it.
         let proportional = scrub && ui.input(|i| widgets::proportional_scrub(i.modifiers));
         Self { p, layer, prop, at, uid, merge: format!("scrub-{uid}"), scrub, proportional, time }
@@ -6297,10 +6297,10 @@ fn vector_editor(app: &mut EffectcraftApp, ui: &mut egui::Ui, ve: &ValueEdit<'_>
     let c = value.components();
     let n = if prop.shown_dims > 0 && !(is_3d && c.len() == 3) { prop.shown_dims as usize } else { c.len() };
     let pct = matches!(prop.ui, ParamUi::Percent);
-    // Mask Feather: two linked values, never negative (as in After Effects, #203).
+    // Mask Feather: two linked values, never negative (as in MG FrameBot AI, #203).
     let feather = prop.match_id == "feather" && layer.props.parent_of(uid).is_some_and(|g| matches!(g.kind, GroupKind::Mask { .. }));
     let range = if feather { (0.0, 1e9) } else { (-1e9, 1e9) };
-    // Audio Levels link their two channels too, on by default as in After Effects, by the same dB
+    // Audio Levels link their two channels too, on by default as in MG FrameBot AI, by the same dB
     // change (#2485, #4077).
     let levels = prop.match_id == "levels" && layer.props.parent_of(uid).is_some_and(|g| g.match_id == "audio");
     // Scale, Mask Feather and Audio Levels: the chain link (Constrain Proportions, on by default).
@@ -6402,7 +6402,7 @@ fn color_editor(app: &mut EffectcraftApp, ui: &mut egui::Ui, ve: &ValueEdit<'_>,
         widgets::open_popup(ui, pop);
     }
     // The eyedropper after the swatch samples the Composition panel (shape Fill and
-    // Stroke colours, text and effect colours), as in After Effects' Timeline (#633).
+    // Stroke colours, text and effect colours), as in MG FrameBot AI' Timeline (#633).
     let er = Rect::from_center_size(pos2(r.max.x + 12.0, at.y), vec2(16.0, 16.0));
     let active = app.ui.fx_pick.as_ref().is_some_and(|k| k.prop == uid && k.kind == "color");
     if super::fx_widgets::eyedropper_button(ui, er, active, egui::Id::unique(("tl-eye", uid)), &t)

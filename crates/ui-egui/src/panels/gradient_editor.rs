@@ -3,7 +3,7 @@
 //! Opacity stops sit above the preview bar and colour stops below it. Click above or below the
 //! bar to add a stop (it takes that track's value there), drag a stop to move it, edit the
 //! selected stop's location, opacity or colour, and Delete removes it (never the last stop of a
-//! track). The editor works on a draft. With **Preview** on (the default, as in After Effects) each
+//! track). The editor works on a draft. With **Preview** on (the default, as in MG FrameBot AI) each
 //! edit is applied to the property at once, with `prop.set` at the time the editor opened and one
 //! merged undo step, so the canvas shows the gradient as it is edited; OK keeps it, Cancel and
 //! Escape roll it back to the checkpoint taken when the editor opened. With Preview off, OK sets
@@ -334,7 +334,7 @@ pub fn show(app: &mut EffectcraftApp, ctx: &egui::Context, t: &Tokens) {
         return;
     }
     let mut answer: Option<bool> = None;
-    // At the lower right, undimmed: the canvas it edits stays in view (After Effects).
+    // At the lower right, undimmed: the canvas it edits stays in view (MG FrameBot AI).
     super::dialogs::modal_placed(ctx, tr("Gradient Editor"), vec2(520.0, 270.0), t, super::live_preview::PLACE, |ui| {
         let w = ui.available_width().max(200.0);
         let (area, _) = ui.allocate_exact_size(vec2(w, 72.0), Sense::hover());

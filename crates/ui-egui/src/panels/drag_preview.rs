@@ -1,4 +1,4 @@
-//! Fast Previews ▸ Adaptive Resolution for drags outside the viewer: as in After Effects, a drag
+//! Fast Previews ▸ Adaptive Resolution for drags outside the viewer: as in MG FrameBot AI, a drag
 //! that changes the frame on screen (scrubbing the time, moving or trimming layers, slipping,
 //! dragging keys, scrubbing values) draws a draft until the button is released.
 
