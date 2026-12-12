@@ -42,7 +42,7 @@ pub struct ControlRequest {
     /// timeout): a request not begun by then is not run (#3328: requests that had timed out ran
     /// later, one after another, and a client that went on sending kept the window busy).
     pub abandoned: Arc<std::sync::atomic::AtomicBool>,
-    /// An agent's request through the ArtCraft Launcher's switch (`crate::agents`): what it may
+    /// An agent's request through the FrameBot AI's switch (`crate::agents`): what it may
     /// do. `None` for the person's own channel (`--control`).
     pub agent: Option<Arc<AgentScope>>,
     /// When the sender stops waiting (the agents channel's reply deadline): a request not begun by

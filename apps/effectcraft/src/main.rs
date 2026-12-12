@@ -401,7 +401,7 @@ fn main() -> eframe::Result {
 
 fn run_desktop(reporter: &crash_report::Shutdown, arguments: &[std::ffi::OsString]) -> eframe::Result {
     // Windows: the update helper is a copy of this program started with `--finish-update`. A Nightly
-    // build is never updated by the stable feed; ArtCraft Launcher replaces it.
+    // build is never updated by the stable feed; FrameBot AI replaces it.
     #[cfg(windows)]
     if stable_services()
         && let Some(result) = craft_update::self_update::finish(&effectcraft_ui_egui::UPDATE_APP, arguments)
@@ -678,7 +678,7 @@ fn run_desktop(reporter: &crash_report::Shutdown, arguments: &[std::ffi::OsStrin
                 let rx = control_server::start(listener, cc.egui_ctx.clone(), token);
                 app = app.with_control(rx);
             }
-            // Agents in the open window: while the ArtCraft Launcher's switch (Settings › AI
+            // Agents in the open window: while the FrameBot AI's switch (Settings › AI
             // agents) names FrameBot Effects, the window serves agents and publishes where. Not in a
             // Nightly session, which the launcher doesn't list. With `--control` the launch options
             // manage the connection for the whole run instead.
@@ -769,7 +769,7 @@ fn device_limits(adapter: eframe::wgpu::Limits) -> eframe::wgpu::Limits {
 fn startup_failed(e: &eframe::Error, gl_next: bool) {
     let next = if gl_next { "The next launch will try OpenGL instead. " } else { "" };
     let message = format!(
-        "FrameBot Effects couldn't start its window: {e}\n\n{next}Updating the graphics driver often helps. If it keeps happening, please report it at https://github.com/storytold/effectcraft/issues with this message."
+        "FrameBot Effects couldn't start its window: {e}\n\n{next}Updating the graphics driver often helps. If it keeps happening, please report it at https://github.com/DeepuExplainsAi/framebotai/issues with this message."
     );
     // Standard error and the session log; standard error alone when RUST_LOG turned errors off.
     if log::log_enabled!(log::Level::Error) {

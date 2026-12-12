@@ -57,11 +57,11 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
         // The MSI's default per-user and per-machine folders (install-policy.wxi). A custom
         // install folder is not known here; the executable's own folder is fenced by craft-nightly.
         if let Some(local) = non_empty_abs(env, "LOCALAPPDATA").or_else(|| non_empty_abs(env, "USERPROFILE").map(|p| p.join("AppData").join("Local"))) {
-            roots.push(local.join("Programs").join("ArtCraft").join("FrameBot Effects"));
+            roots.push(local.join("Programs").join("FrameBot AI").join("FrameBot Effects"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs(env, key) {
-                roots.push(base.join("ArtCraft").join("FrameBot Effects"));
+                roots.push(base.join("FrameBot AI").join("FrameBot Effects"));
             }
         }
     }
@@ -133,8 +133,8 @@ mod tests {
 
         #[cfg(target_os = "windows")]
         {
-            assert!(spec.extra_forbidden_roots.contains(&local.join("Programs").join("ArtCraft").join("FrameBot Effects")));
-            assert!(spec.extra_forbidden_roots.contains(&program_files.join("ArtCraft").join("FrameBot Effects")));
+            assert!(spec.extra_forbidden_roots.contains(&local.join("Programs").join("FrameBot AI").join("FrameBot Effects")));
+            assert!(spec.extra_forbidden_roots.contains(&program_files.join("FrameBot AI").join("FrameBot Effects")));
         }
     }
 

@@ -168,7 +168,7 @@ impl EffectcraftApp {
         self
     }
 
-    /// Lets agents into this window while the ArtCraft Launcher's switch names FrameBot Effects.
+    /// Lets agents into this window while the FrameBot AI's switch names FrameBot Effects.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn with_agents(mut self, agents: crate::agents::Agents) -> Self {
         self.agents = Some(agents);

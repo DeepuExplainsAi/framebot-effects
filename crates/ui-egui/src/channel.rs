@@ -1,4 +1,4 @@
-//! The launch channel: stable FrameBot Effects, or the isolated Nightly flavor the ArtCraft Launcher
+//! The launch channel: stable FrameBot Effects, or the isolated Nightly flavor the FrameBot AI
 //! starts from its own profile. Selected once at startup, before any window or saved state.
 
 use std::path::{Path, PathBuf};
@@ -54,7 +54,7 @@ pub const fn name_for(identity: LaunchIdentity) -> &'static str {
 }
 
 /// Whether features that belong to a stable installation (the updater, the control channel, agent
-/// automation) may run. A Nightly session is managed by ArtCraft Launcher.
+/// automation) may run. A Nightly session is managed by FrameBot AI.
 pub const fn stable_services_for(identity: LaunchIdentity) -> bool {
     matches!(identity, LaunchIdentity::Stable)
 }
@@ -116,7 +116,7 @@ pub fn channel_label() -> Option<&'static str> {
 pub fn nightly_about_line() -> Option<String> {
     channel_label()?;
     let commit = commit().map(|sha| format!("  •  commit {}", &sha[..sha.len().min(12)])).unwrap_or_default();
-    Some(format!("Nightly channel, managed by ArtCraft Launcher{commit}  •  Report a problem: {}", effectcraft_engine::links::ISSUES))
+    Some(format!("Nightly channel, managed by FrameBot AI{commit}  •  Report a problem: {}", effectcraft_engine::links::ISSUES))
 }
 
 #[cfg(test)]

@@ -1,4 +1,4 @@
-//! Agents in the open window: FrameBot Effects's side of the ArtCraft Launcher's switch.
+//! Agents in the open window: FrameBot Effects's side of the FrameBot AI's switch.
 //!
 //! While the launcher's *Settings › AI agents* switch names FrameBot Effects (behind the suite's
 //! `AI-MCP` flag), the desktop app serves agents on loopback and publishes where in its settings
@@ -23,9 +23,9 @@ use serde_json::{Value, json};
 use crate::confine::Confinement;
 use crate::{Backend, BridgeClient, Error, Result};
 
-/// The id the ArtCraft Launcher's app list names FrameBot Effects by (its catalog id).
+/// The id the FrameBot AI's app list names FrameBot Effects by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "effectcraft";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/FrameBot Effects`).
+/// The app's name in messages and its default agent folder (`Documents/FrameBot AI/Agents/FrameBot Effects`).
 pub const APP_NAME: &str = "FrameBot Effects";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "effectcraft";

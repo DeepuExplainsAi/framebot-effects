@@ -1,11 +1,11 @@
-//! Agents in the open window: the ArtCraft Launcher's switch lets agents into this window.
+//! Agents in the open window: the FrameBot AI's switch lets agents into this window.
 //!
 //! The switch, the control server, its token and the connection file `effectcraft-cli mcp` finds
 //! the window by are the framework's (`craft_automation::agents::AgentSwitch` and `AgentLink`).
 //! FrameBot Effects supplies its agent settings (saved by the desktop app, `agents.settings`), runs the
 //! requests that arrive through its own control methods ([`crate::control::handle`]), and keeps
 //! them inside the agent folders: the folders set on the Agents page of Settings, or
-//! `Documents/ArtCraft/Agents/FrameBot Effects` for an empty one ([`AgentScope`], made by the desktop
+//! `Documents/FrameBot AI/Agents/FrameBot Effects` for an empty one ([`AgentScope`], made by the desktop
 //! app from the same folder checks a headless agent session runs under).
 
 use std::path::PathBuf;

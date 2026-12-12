@@ -11,7 +11,7 @@ use effectcraft_project::build::{self, Ids};
 use effectcraft_project::{Comp, ItemId, ItemKind, Layer, LayerSource, Project, PropGroup, Solid};
 use effectcraft_time::{FrameRate, Tick};
 
-pub const MAIN_COMP: &str = "FrameBot Effects Intro";
+pub const MAIN_COMP: &str = "FrameBot Launch Titles";
 pub const SHOWCASE_3D: &str = "3D Showcase";
 
 /// Seconds → the nearest frame of the demo's 29.97 fps comps (AE keeps times frame-aligned).
@@ -116,8 +116,8 @@ fn lower_third(p: &mut Project) -> Comp {
     let mut title = text_layer(
         p,
         &c,
-        "Built with FrameBot Effects",
-        TextDoc { text: "Built with FrameBot Effects".into(), size: 40.0, style: "SemiBold".into(), justify: Justify::Center, ..Default::default() },
+        "Made with FrameBot AI",
+        TextDoc { text: "Made with FrameBot AI".into(), size: 40.0, style: "SemiBold".into(), justify: Justify::Center, ..Default::default() },
         [440.0, 914.0],
     );
     anim(&mut title, "transform/opacity", keys(&[(0.4, Value::Scalar(0.0)), (0.9, Value::Scalar(100.0))]));
@@ -180,9 +180,9 @@ fn card(p: &mut Project, comp: &Comp, folder: ItemId, spec: &CardSpec) -> Layer 
 /// The "3D Showcase" comp: camera move, key + fill lights, shadows, DOF, intersecting planes.
 fn showcase_3d(p: &mut Project, solids: ItemId) -> Comp {
     let mut c = Comp::new(1920, 1080, FrameRate::FPS_29_97, t(10.0));
-    c.background = [0.02, 0.02, 0.035];
+    c.background = [0.035, 0.022, 0.012];
     // Floor: a gridded plane laid flat (X rotation 90°) below the cards.
-    let mut floor = solid_sized(p, &c, solids, "Floor", [0.16, 0.17, 0.22], 1000, 1000);
+    let mut floor = solid_sized(p, &c, solids, "Floor", [0.2, 0.15, 0.1], 1000, 1000);
     effect(
         p,
         &mut floor,
@@ -204,17 +204,17 @@ fn showcase_3d(p: &mut Project, solids: ItemId) -> Comp {
     set(&mut floor, "materialOptions/specularIntensity", Value::Scalar(10.0));
 
     // Cards at different depths and angles; the centre pair intersects.
-    let left = card(p, &c, solids, &CardSpec { name: "Card Blue", a: "#2E7BF0", b: "#7A4DFF", size: (520, 340), pos: [520.0, 560.0, 120.0], rot_y: 28.0 });
-    let right = card(p, &c, solids, &CardSpec { name: "Card Coral", a: "#FF6A5C", b: "#FFB347", size: (520, 340), pos: [1420.0, 560.0, 260.0], rot_y: -32.0 });
-    let mut x1 = card(p, &c, solids, &CardSpec { name: "Cross A", a: "#1FD1A5", b: "#2E7BF0", size: (460, 460), pos: [960.0, 470.0, 520.0], rot_y: 40.0 });
+    let left = card(p, &c, solids, &CardSpec { name: "Card Amber", a: "#FF9933", b: "#C25E00", size: (520, 340), pos: [520.0, 560.0, 120.0], rot_y: 28.0 });
+    let right = card(p, &c, solids, &CardSpec { name: "Card Ember", a: "#FFB366", b: "#FFD9A8", size: (520, 340), pos: [1420.0, 560.0, 260.0], rot_y: -32.0 });
+    let mut x1 = card(p, &c, solids, &CardSpec { name: "Cross A", a: "#FF7A00", b: "#FF9933", size: (460, 460), pos: [960.0, 470.0, 520.0], rot_y: 40.0 });
     set(&mut x1, "materialOptions/lightTransmission", Value::Scalar(30.0));
-    let x2 = card(p, &c, solids, &CardSpec { name: "Cross B", a: "#F0E14A", b: "#FF6A5C", size: (460, 460), pos: [960.0, 470.0, 520.0], rot_y: -40.0 });
+    let x2 = card(p, &c, solids, &CardSpec { name: "Cross B", a: "#FFE0B3", b: "#FFB366", size: (460, 460), pos: [960.0, 470.0, 520.0], rot_y: -40.0 });
     // Hero title in 3D space, gently turning.
     let mut title = text_layer(
         p,
         &c,
         "3D Title",
-        TextDoc { text: "CLASSIC 3D".into(), size: 150.0, style: "Bold".into(), tracking: 60.0, justify: Justify::Center, ..Default::default() },
+        TextDoc { text: "DEPTH SCENE".into(), size: 150.0, style: "Bold".into(), tracking: 60.0, justify: Justify::Center, ..Default::default() },
         [960.0, 560.0],
     );
     title.switches.three_d = true;
@@ -258,7 +258,7 @@ fn showcase_3d(p: &mut Project, solids: ItemId) -> Comp {
         &c,
         "Caption",
         TextDoc {
-            text: "CAMERAS  ·  LIGHTS  ·  SHADOWS  ·  DEPTH OF FIELD".into(),
+            text: "ORBIT  ·  LIGHT  ·  SHADOW  ·  DEPTH".into(),
             size: 30.0,
             style: "Medium".into(),
             tracking: 220.0,
@@ -278,7 +278,7 @@ fn showcase_3d(p: &mut Project, solids: ItemId) -> Comp {
 pub fn demo_project() -> Project {
     let mut p = Project::default();
     let mut comp = Comp::new(1920, 1080, FrameRate::FPS_29_97, t(10.0));
-    comp.background = [0.03, 0.035, 0.07];
+    comp.background = [0.04, 0.026, 0.014];
     let solids = p.add_item("Solids", Label::Yellow, None, ItemKind::Folder);
     let precomps = p.add_item("Precomps", Label::Yellow, None, ItemKind::Folder);
     let (cw, ch) = (1920.0, 1080.0);
@@ -311,7 +311,7 @@ pub fn demo_project() -> Project {
     let null_id = null.id;
 
     // Orbit rings with trim-path write-on.
-    let mut rings = build::layer(&mut p, &comp, "Orbit Rings", LayerSource::Shape, (1920, 1080), None);
+    let mut rings = build::layer(&mut p, &comp, "Halo Rings", LayerSource::Shape, (1920, 1080), None);
     let mut next = p.next_id;
     {
         let mut ids = Ids(&mut next);
@@ -344,7 +344,7 @@ pub fn demo_project() -> Project {
     anim(&mut rings, "contents/group#2/contents/trim/offset", vec![Keyframe::new(t(0.0), Value::Scalar(0.0)), Keyframe::new(t(10.0), Value::Scalar(-240.0))]);
 
     // Tick burst: a repeater of rounded bars around the centre.
-    let mut burst = build::layer(&mut p, &comp, "Tick Burst", LayerSource::Shape, (1920, 1080), None);
+    let mut burst = build::layer(&mut p, &comp, "Spark Burst", LayerSource::Shape, (1920, 1080), None);
     let mut next = p.next_id;
     {
         let mut ids = Ids(&mut next);
@@ -369,7 +369,7 @@ pub fn demo_project() -> Project {
     burst.blend_mode = BlendMode::Add;
 
     // Accent line under the title.
-    let mut line = build::layer(&mut p, &comp, "Accent Line", LayerSource::Shape, (1920, 1080), None);
+    let mut line = build::layer(&mut p, &comp, "Underline", LayerSource::Shape, (1920, 1080), None);
     let mut next = p.next_id;
     {
         let mut ids = Ids(&mut next);
@@ -395,8 +395,8 @@ pub fn demo_project() -> Project {
     let mut title = text_layer(
         &mut p,
         &comp,
-        "EFFECTCRAFT",
-        TextDoc { text: "EFFECTCRAFT".into(), size: 148.0, style: "Bold".into(), tracking: 120.0, justify: Justify::Center, ..Default::default() },
+        "FRAMEBOT AI",
+        TextDoc { text: "FRAMEBOT AI".into(), size: 148.0, style: "Bold".into(), tracking: 120.0, justify: Justify::Center, ..Default::default() },
         [960.0, 560.0],
     );
     let mut next = p.next_id;
@@ -441,7 +441,7 @@ pub fn demo_project() -> Project {
         &comp,
         "Tagline",
         TextDoc {
-            text: "MOTION GRAPHICS  ·  VISUAL EFFECTS  ·  PURE RUST".into(),
+            text: "TITLES  ·  MOTION  ·  EFFECTS  ·  BUILT FOR CREATORS".into(),
             size: 30.0,
             style: "Medium".into(),
             tracking: 260.0,

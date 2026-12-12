@@ -1074,7 +1074,7 @@ fn labels_ui(app: &mut EffectcraftApp, ui: &mut egui::Ui, cur: &Value, acts: &mu
 pub(crate) const AGENTS_PAGE: &str = "agents";
 
 /// The Agents page: the shared page of the Craft apps over the saved agent settings, shown with the
-/// suite's `AI-MCP` flag (the ArtCraft Launcher's switch decides; the page has no switch of its
+/// suite's `AI-MCP` flag (the FrameBot AI's switch decides; the page has no switch of its
 /// own). A change runs `agents.settings`, which saves it where `effectcraft-cli mcp` reads it.
 #[cfg(not(target_arch = "wasm32"))]
 fn agents_page(app: &mut EffectcraftApp, ui: &mut egui::Ui, t: &Tokens, acts: &mut Vec<Act>) {

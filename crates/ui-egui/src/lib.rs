@@ -390,7 +390,7 @@ pub struct EffectcraftApp {
     /// The viewer scale the last UI pass drew at: playback prefetches without a viewer pass.
     last_viewer_scale: Option<f64>,
     pub(crate) control_rx: Option<Receiver<ControlRequest>>,
-    /// Agents in the open window through the ArtCraft Launcher's switch ([`agents::Agents`]).
+    /// Agents in the open window through the FrameBot AI's switch ([`agents::Agents`]).
     #[cfg(not(target_arch = "wasm32"))]
     pub(crate) agents: Option<agents::Agents>,
     /// The gate and footage wrapper of the agent whose queued input is still being applied: the

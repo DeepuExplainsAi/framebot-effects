@@ -1316,10 +1316,10 @@ Help
   Enable Logging | help.enableLogging
   Reveal Logging File | help.revealLogFile
   ---
-  Join the ArtCraft Discord... | help.discord
+  FrameBot AI Website... | help.discord
   Provide Feedback... | help.reportIssue
   ---
-  ArtCraft Website | help.website
+  FrameBot AI Website | help.website
   FrameBot Effects Home Page | help.appPage
   FrameBot Effects on GitHub | help.github
   Open Demo Project | file.openDemoProject

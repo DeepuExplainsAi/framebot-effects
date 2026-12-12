@@ -139,9 +139,9 @@ impl Tokens {
     pub fn for_kind(kind: ThemeKind) -> Self {
         let dark = Tokens {
             kind,
-            app_bg: Color32::from_rgb(0x12, 0x12, 0x12),
-            header_bg: Color32::from_rgb(0x1f, 0x1f, 0x1f),
-            panel_bg: Color32::from_rgb(0x23, 0x23, 0x23),
+            app_bg: Color32::from_rgb(0x0e, 0x0e, 0x12),
+            header_bg: Color32::from_rgb(0x16, 0x16, 0x18),
+            panel_bg: Color32::from_rgb(0x1c, 0x1c, 0x1e),
             tab_text: Color32::from_rgb(0x9a, 0x9a, 0x9a),
             tab_text_active: Color32::from_rgb(0xe3, 0xe3, 0xe3),
             focus: Color32::from_rgb(0xff, 0x99, 0x33),
