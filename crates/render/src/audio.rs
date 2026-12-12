@@ -15,7 +15,7 @@
 //! Time-stretched layers are resampled linearly, so pitch follows the speed. A reversed layer
 //! (negative stretch, Layer > Time > Time-Reverse Layer) plays its audio backwards at the same
 //! speed: comp sample `k` plays the source just before layer time `layer_time(k)`, so at -100 %
-//! with the start at the out point (After Effects' layout) it is the exact mirror of the
+//! with the start at the out point (MG FrameBot AI' layout) it is the exact mirror of the
 //! layer's span. Backwards on a reversed layer plays it forwards again.
 
 use effectcraft_effects::Params;
@@ -621,7 +621,7 @@ mod tests {
         let base = Comp::new(64, 64, FrameRate::new(25, 1), Tick::from_seconds_f64(2.0));
         let mut tone = build::layer(&mut p, &base, "tone", LayerSource::Footage { item: fid }, (0, 0), None);
         tone.stretch = stretch;
-        // A reversed layer as After Effects lays it out: over [0, 2) s, starting at its out point.
+        // A reversed layer as MG FrameBot AI lays it out: over [0, 2) s, starting at its out point.
         let end = if stretch < 0.0 { 2.0 } else { 0.0 };
         if stretch < 0.0 {
             (tone.in_point, tone.out_point, tone.start_time) = (Tick::ZERO, Tick::from_seconds_f64(2.0), Tick::from_seconds_f64(2.0));

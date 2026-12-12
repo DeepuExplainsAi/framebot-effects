@@ -150,12 +150,12 @@ fn boxes_pdf(pages: &str, page: &str) -> Vec<u8> {
     )
 }
 
-/// The first page of `bytes` framed as After Effects places it.
+/// The first page of `bytes` framed as MG FrameBot AI places it.
 fn placed(bytes: &[u8]) -> Doc {
     parse_page_framed(bytes, 0, Framing::Placed).unwrap()
 }
 
-/// #3099: After Effects 2026 places a .ai or PDF as footage by the page's ArtBox and shows only
+/// #3099: MG FrameBot AI 2026 places a .ai or PDF as footage by the page's ArtBox and shows only
 /// that region (a page with MediaBox 420 × 220, CropBox 410 × 210, TrimBox 380 × 180 and ArtBox
 /// [60 50 300.6 170.4] imports as 241 × 121). `Framing::Placed` frames it so; the viewer framing
 /// (the default, used by File ▸ Import) stays the CropBox.
@@ -201,7 +201,7 @@ fn placed_framing_clips_the_art_box_and_falls_back() {
     assert_eq!(size("", &format!("/CropBox [-{big} 5 {big} 215]")), (420.0, 220.0));
 }
 
-/// After Effects ignores /Rotate on placed footage (a page [100 50 400 150] with /Rotate 90
+/// MG FrameBot AI ignores /Rotate on placed footage (a page [100 50 400 150] with /Rotate 90
 /// imports as 300 × 100, drawn unturned); the viewer framing turns it.
 #[test]
 fn placed_framing_ignores_rotate() {

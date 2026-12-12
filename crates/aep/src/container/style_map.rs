@@ -1,12 +1,12 @@
 //! The layer-style table shared by the importer (`crate::import`) and the exporter
-//! (`crate::export`): the After Effects layer styles (`ADBE Layer Styles`, docs
+//! (`crate::export`): the MG FrameBot AI layer styles (`ADBE Layer Styles`, docs
 //! `aep-format.md` 3.14) and their parameters, the FrameBot Effects style and parameter each maps to,
-//! the unit conversion and After Effects' default as it would be stored.
+//! the unit conversion and MG FrameBot AI' default as it would be stored.
 //!
 //! Layout (950-980): every layer's root group holds `ADBE Layer Styles`; under it `ADBE Blend
 //! Options Group` and one switch group per style (`dropShadow/enabled`, ...), whose `tdsb` is 1
 //! while the style is applied and 2 while it is not. A parameter has a record only when it
-//! differs from its default, in the order of [`StyleMap::params`] (After Effects' property
+//! differs from its default, in the order of [`StyleMap::params`] (MG FrameBot AI' property
 //! order). Scalars are stored in the units shown (opacity in percent, pixels, degrees), colours
 //! as ARGB 0..255, popups 1-based, checkboxes 1.0 when on.
 
@@ -31,7 +31,7 @@ pub const FLAGS_UNUSED: u32 = 2;
 /// The `tdsb` of Layer Styles and Blending Options while no style is applied (950).
 pub const FLAGS_GROUP_UNUSED: u32 = 3;
 /// The switch group of Pattern Overlay, which has no FrameBot Effects counterpart (and no menu
-/// command in After Effects 2026).
+/// command in MG FrameBot AI 2026).
 pub const PATTERN_OVERLAY: &str = "patternFill";
 
 /// How a stored style value becomes an FrameBot Effects value.
@@ -41,7 +41,7 @@ pub enum StyleConv {
     Number,
     /// A colour: ARGB 0..255 (967, 970, 977).
     Color,
-    /// A style blend mode: After Effects' 1-based item of [`STYLE_MODES`] (978).
+    /// A style blend mode: MG FrameBot AI' 1-based item of [`STYLE_MODES`] (978).
     Mode,
     /// Another popup: `map[stored - 1]` is the FrameBot Effects item (0-based).
     Popup(&'static [u32]),
@@ -54,7 +54,7 @@ pub enum StyleConv {
 }
 
 /// One parameter: its match name without the style prefix, the FrameBot Effects parameter id, the
-/// conversion and After Effects' default as stored (MANIFEST 951 read-back).
+/// conversion and MG FrameBot AI' default as stored (MANIFEST 951 read-back).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct StyleParam {
     pub ae: &'static str,
@@ -156,7 +156,7 @@ const fn p(ae: &'static str, ec: &'static str, conv: StyleConv, default: &'stati
 const SAME2: &[u32] = &[0, 1];
 const SAME3: &[u32] = &[0, 1, 2];
 const SAME5: &[u32] = &[0, 1, 2, 3, 4];
-/// Inner Glow Source: After Effects stores Edge as 1 and Center as 2 (955, 979); FrameBot Effects
+/// Inner Glow Source: MG FrameBot AI stores Edge as 1 and Center as 2 (955, 979); FrameBot Effects
 /// lists Center, Edge.
 const GLOW_SOURCE: &[u32] = &[1, 0];
 

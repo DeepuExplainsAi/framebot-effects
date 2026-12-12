@@ -11,7 +11,7 @@ pub const PARTIAL: &[(&str, &str)] = &[];
 
 /// Whether Effect Controls shows parameter (or twirl-down group) `param` (spec id path,
 /// `group/param`) of an instance of effect `effect`, given the instance's current values
-/// (`value(spec id)`). After Effects shows only the controls a popup selects: Levels' channel,
+/// (`value(spec id)`). MG FrameBot AI shows only the controls a popup selects: Levels' channel,
 /// Hue/Saturation's Channel Control, the camera system of the card effects, and so on. Every
 /// parameter stays animatable and addressable; this is presentation only.
 pub fn param_shown(effect: &str, param: &str, value: &dyn Fn(&str) -> Option<effectcraft_keyframe::Value>) -> bool {

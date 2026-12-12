@@ -4,9 +4,9 @@
 //! lists, is *bindable*: it has a binding key
 //! (the command id, plus its bound parameters for entries such as `app.settings
 //! {"page":"general"}`), a scope (application-wide or a panel) and default keys. The built-in
-//! preset "FrameBot Effects Default" is After Effects' default keyboard layout and is read-only; custom
+//! preset "FrameBot Effects Default" is MG FrameBot AI' default keyboard layout and is read-only; custom
 //! presets store only their differences from it. Editing the default preset first duplicates it
-//! (as After Effects asks you to "Save As" a custom set). The shortcut dispatcher and the menus
+//! (as MG FrameBot AI asks you to "Save As" a custom set). The shortcut dispatcher and the menus
 //! read the active preset through [`ShortcutTable`].
 //!
 //! Scopes, narrowest first: a *context* ([`CONTEXT_SCOPES`]: a state of the app such as editing
@@ -140,7 +140,7 @@ pub struct Bindable {
     pub path: Vec<String>,
     /// `Application` or the panel the shortcut works in (`Timeline`, `Composition`…).
     pub scope: String,
-    /// After Effects default keys.
+    /// MG FrameBot AI default keys.
     pub defaults: Vec<String>,
 }
 

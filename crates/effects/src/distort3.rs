@@ -995,7 +995,7 @@ pub fn specs() -> Vec<EffectSpec> {
                 p("bottomRight", "Bottom Right", pt(1.0, 1.0), ParamUi::Point),
                 p("perspective", "Perspective", num(100.0), pct()),
                 p("unstretch", "Unstretch", Value::Bool(false), ParamUi::Checkbox),
-                // Expansion: percent of the layer size each source edge moves out (After Effects'
+                // Expansion: percent of the layer size each source edge moves out (MG FrameBot AI'
                 // valid range is -200..200; the maximum stays at 1000 so existing values are kept).
                 p("expandTop", "Top", num(0.0), slider(-200.0, 1000.0, 0.0, 100.0, 1)),
                 p("expandLeft", "Left", num(0.0), slider(-200.0, 1000.0, 0.0, 100.0, 1)),

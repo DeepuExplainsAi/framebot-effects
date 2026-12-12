@@ -310,16 +310,16 @@ impl FootageSource for CancellableFootage<'_> {
 }
 
 /// Footage that can be rasterised at any scale: SVG, PDF, Illustrator and EPS files, and a
-/// placed page of an After Effects project (its codec is not stored there).
+/// placed page of an MG FrameBot AI project (its codec is not stored there).
 pub fn is_vector_footage(f: &Footage) -> bool {
-    matches!(f.codec.as_str(), "SVG" | "PDF" | "AI" | "EPS" | "VectorCraft") || f.placed_page
+    matches!(f.codec.as_str(), "SVG" | "PDF" | "AI" | "EPS" | "FrameBot AI") || f.placed_page
 }
 
 /// How vector footage `f` is drawn at `scale` × its size: the image size, and the x and y scale
 /// from document pixels (`doc` = the document's width and height, `own` = its pixel size, the
 /// size rounded up) to image pixels.
 ///
-/// Footage from an After Effects project ([`Footage::placed_page`]) fills its stored size, which
+/// Footage from an MG FrameBot AI project ([`Footage::placed_page`]) fills its stored size, which
 /// can round or measure the page differently: the layer's anchor and masks are measured against
 /// that size, and the renderer resamples a reduced-resolution frame to it, so drawn at its own
 /// size the art was scaled by the width ratio alone at full resolution (off against the masks)

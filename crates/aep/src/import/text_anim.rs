@@ -1,10 +1,10 @@
 //! Text animator properties, selectors and grouping settings into FrameBot Effects's text groups.
 //!
-//! Every value is stored as After Effects shows it (579-593): positions, anchor points, stroke
+//! Every value is stored as MG FrameBot AI shows it (579-593): positions, anchor points, stroke
 //! widths and line spacing in pixels, scales, opacity, Start / End / Offset, Amount, Smoothness and
 //! the eases in percent, angles in degrees, tracking in 1/1000 em, colours as ARGB 0..255, popups
 //! 1-based (Units 583, Based On 584, Mode 585, Shape 587, in FrameBot Effects's item order). A property
-//! without a record has After Effects' default. With Units = Index (583) the selector's
+//! without a record has MG FrameBot AI' default. With Units = Index (583) the selector's
 //! `Index Start / End / Offset` hold the range in characters; FrameBot Effects's Start / End / Offset are
 //! characters then too.
 //!
@@ -43,7 +43,7 @@ const PROPS: &[(&str, &str, &str, Kind)] = &[
     ("ADBE Text Line Spacing", "lineSpacing", "lineSpacing", Kind::Vec2),
     ("ADBE Text Line Anchor", "lineAnchor", "lineAnchor", Kind::Number),
     ("ADBE Text Blur", "blur", "blur", Kind::Vec2),
-    // Character Offset (728): After Effects adds Character Range and Character Alignment with it.
+    // Character Offset (728): MG FrameBot AI adds Character Range and Character Alignment with it.
     ("ADBE Text Character Replace", "characterValue", "characterValue", Kind::Number),
     ("ADBE Text Character Offset", "characterOffset", "characterOffset", Kind::Number),
     ("ADBE Text Character Range", "characterOffset", "characterRange", Kind::EffectPopup(2)),
@@ -161,7 +161,7 @@ fn animator(g: &AepGroup<'_, '_>, index: usize, cx: &mut Cx<'_, '_>) -> Option<P
         {
             cx.col.lose(LossCategory::TextLayers, format!("{here}: Tracking Type is not imported, Before & After used"));
         }
-        // Character Alignment: only the value After Effects adds with Character Offset (1, 728) is
+        // Character Alignment: only the value MG FrameBot AI adds with Character Offset (1, 728) is
         // sampled; it stays FrameBot Effects's default.
         if let Some(PropNode::Property(t)) = p.get("ADBE Text Character Change Type")
             && (t.is_animated() || t.static_value().and_then(|v| v.first().copied()).is_some_and(|v| v != 1.0))

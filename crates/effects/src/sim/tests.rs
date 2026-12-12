@@ -507,7 +507,7 @@ fn particle_systems2_seek_and_direction() {
 
 /// CC Particle World and CC Particle Systems II replace their layer with the particles, in
 /// every Transfer Mode (which only sets how particles meet each other). SceneYard frames from
-/// After Effects 2026 show no trace of the source solid: "Task Preparation UI" (black solids
+/// MG FrameBot AI 2026 show no trace of the source solid: "Task Preparation UI" (black solids
 /// under fireworks hid a white page), "Burnout matchstick" (a red rectangle around the
 /// flame), "Documentary Man Falling" (a black block over the light).
 #[test]

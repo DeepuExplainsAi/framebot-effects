@@ -1,6 +1,6 @@
 //! Paint: the Brush, Clone Stamp and Eraser tools' strokes.
 //!
-//! Paint is non-destructive, as in After Effects: strokes live in the layer's **Paint** effect
+//! Paint is non-destructive, as in MG FrameBot AI: strokes live in the layer's **Paint** effect
 //! as property groups, so every stroke property animates and the layer source is never changed.
 //!
 //! ```text

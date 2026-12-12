@@ -65,7 +65,7 @@ impl Resolution {
     pub fn scale(self, zoom: f32, ppp: f32) -> f64 {
         match self.factor() {
             Some(n) => 1.0 / f64::from(n.clamp(1, 40)),
-            // As in After Effects, Auto renders the pixels the magnification needs: the coarsest
+            // As in MG FrameBot AI, Auto renders the pixels the magnification needs: the coarsest
             // whole factor that still gives every screen pixel a rendered one (Full above 50 %,
             // Half down to 33.3 %, Third down to 25 %, Quarter below), never fewer (#417).
             None => {
@@ -129,7 +129,7 @@ pub struct Comp {
     /// Essential Graphics: the controls this comp exposes to instances and templates.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub essential: Option<essential::EssentialGraphics>,
-    /// The Composition panel's Resolution, saved with the project as in After Effects. It changes
+    /// The Composition panel's Resolution, saved with the project as in MG FrameBot AI. It changes
     /// what the viewer renders, not the comp's pixels ([`Comp::same_pixels`]), and stays out of
     /// the undo history.
     #[serde(default, skip_serializing_if = "Resolution::is_auto")]
@@ -143,7 +143,7 @@ pub struct Guide {
     /// Comp pixels, or percent of the comp's width (vertical) / height (horizontal) when
     /// [`Guide::percent`] is set.
     pub position: f64,
-    /// A percentage guide (After Effects 26.5): `position` is a percent of the comp's size, so the
+    /// A percentage guide (MG FrameBot AI 26.5): `position` is a percent of the comp's size, so the
     /// guide keeps its relative place when the comp is resized. Absent in older projects.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub percent: bool,

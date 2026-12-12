@@ -1,5 +1,5 @@
 //! File ▸ Import ▸ FrameBot Effects Project: merge another `.ecproj` (or its XML copy) into the
-//! current project, as After Effects imports an `.aep` into the open project. The imported
+//! current project, as MG FrameBot AI imports an `.aep` into the open project. The imported
 //! items land in a folder named after the file; every id is shifted past the current project's
 //! so nothing collides, and the whole import is one undo step.
 
@@ -61,7 +61,7 @@ fn root_comps(project: &Project) -> Vec<ItemId> {
 fn import_project(s: &mut Session, p: &Value) -> Result<Value> {
     let path = str_p(p, "path").ok_or_else(|| bad(C, "missing `path` (.ecproj)"))?.to_string();
     let (mut sub, saved_by) = read_project(s, &path)?;
-    // (channel selection can't be animated, as in After Effects: said with the import's warnings)
+    // (channel selection can't be animated, as in MG FrameBot AI: said with the import's warnings)
     let lost = crate::upgrade_effects(&mut sub);
     let file = std::path::Path::new(&path);
     // Existing freezes can have been created with the stored path or its resolved form.

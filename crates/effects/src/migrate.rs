@@ -44,7 +44,7 @@ pub const PARAM_ID_ALIASES: &[(&str, &str, &str)] = &[
     ("ec.key.innerouter", "additionalBackground", "additionalBackground/background1"),
     // Generate: Radio Waves' growth speed was called Velocity; Velocity now moves the wave.
     ("ec.generate.radiowaves", "velocity", "waveMotion/expansion"),
-    // Simulation: CC Ball Action's Instability State is treated as the control After Effects
+    // Simulation: CC Ball Action's Instability State is treated as the control MG FrameBot AI
     // 24.2 calls Scatter Motion (#3197; an assumption: 24.2 shows no Instability State).
     ("ec.sim.ccballaction", "instabilityState", "scatterMotion"),
 ];
@@ -388,7 +388,7 @@ pub fn upgrade_instance(spec: &EffectSpec, g: &mut PropGroup, ids: &mut Ids, lay
 }
 
 /// Make the channel-selection parameters of the saved instance `g` of `spec` static
-/// ([`crate::channel3d::selects_channels`]: not animatable, as in After Effects). Keyframes or an
+/// ([`crate::channel3d::selects_channels`]: not animatable, as in MG FrameBot AI). Keyframes or an
 /// expression on one (a project from before, or an import) are dropped: it keeps the value of
 /// its first keyframe (else its static value). Returns the names of the parameters that lost
 /// their animation.
@@ -432,7 +432,7 @@ pub fn current_param_id(spec: &EffectSpec, id: &str) -> Option<&'static str> {
 /// Layers without a source rectangle (shape, text) have comp-sized effect bounds centred on
 /// their origin. Effects used to measure positions from the origin, so the default "layer
 /// centre" sat at the comp's bottom-right corner; they now measure from the bounds' top-left,
-/// as After Effects does. `d` is the bounds' half size: positions the instance holds move by it
+/// as MG FrameBot AI does. `d` is the bounds' half size: positions the instance holds move by it
 /// so they keep their place in the comp (point parameters with their keyframes, Paint stroke
 /// paths and clone positions, Puppet mesh seeds and pin rest points, Liquify and Roto Brush
 /// strokes). A point parameter still at its default (`layer_size`) and not animated stays: it
@@ -833,7 +833,7 @@ mod tests {
         assert_eq!(current_param_id(stab, "other/smoothness"), None);
     }
 
-    /// #3125: a Linear Wipe saved before its feather followed After Effects keeps the old ramp;
+    /// #3125: a Linear Wipe saved before its feather followed MG FrameBot AI keeps the old ramp;
     /// a new one doesn't.
     #[test]
     fn old_linear_wipes_keep_the_legacy_feather() {

@@ -235,7 +235,7 @@ pub struct ProjectSettings {
     /// Working Gamma, 2.2 or 2.4 (`app.project.workingGamma`): with no working space, the curve
     /// Interpret As Linear Light footage is encoded with and Blend Colors Using 1.0 Gamma
     /// linearizes with: the sRGB curve at 2.2, a pure 2.4 power curve at 2.4. Ignored with a
-    /// working space (as in After Effects).
+    /// working space (as in MG FrameBot AI).
     #[serde(default = "gamma_22")]
     pub working_gamma: f64,
 }

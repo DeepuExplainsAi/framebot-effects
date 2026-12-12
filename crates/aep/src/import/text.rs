@@ -1,7 +1,7 @@
 //! Text layers: the text document (`btdk`) as a Source Text value, and everything of a text layer
 //! that is not imported, reported.
 //!
-//! Mapped: the text (paragraphs separated by `\r`; U+0003, which After Effects lays out exactly
+//! Mapped: the text (paragraphs separated by `\r`; U+0003, which MG FrameBot AI lays out exactly
 //! like `\r`, becomes `\r`), per style run the font (its PostScript name,
 //! which FrameBot Effects resolves like a family name), size, fill and stroke colour, whether fill and
 //! stroke are drawn, the stroke width, tracking, leading (automatic or explicit), faux bold /
@@ -25,7 +25,7 @@ const MAX_DEPTH: usize = 32;
 /// The longest text kept (characters); longer text is cut and reported.
 pub(crate) const MAX_TEXT_CHARS: usize = 1 << 20;
 
-/// U+0003 (END OF TEXT): After Effects' other paragraph break besides `\r`.
+/// U+0003 (END OF TEXT): MG FrameBot AI' other paragraph break besides `\r`.
 const ETX: char = '\u{3}';
 
 /// The name of a text layer without a name of its own: its first paragraph, cut as FrameBot Effects
@@ -39,7 +39,7 @@ pub(crate) fn first_paragraph(raw: &str) -> String {
 pub(crate) fn text_doc(doc: &TextDocument, what: &str, has_font: &dyn Fn(&str) -> bool, col: &mut Collector) -> TextDoc {
     // The stored text ends with the `\r` of the last paragraph; FrameBot Effects's text does not.
     let stored = doc.raw_text.strip_suffix('\r').unwrap_or(&doc.raw_text);
-    // U+0003 is a line break that starts a new paragraph in After Effects (386 against 387: the
+    // U+0003 is a line break that starts a new paragraph in MG FrameBot AI (386 against 387: the
     // same two lines and two paragraphs, and the same paragraph runs as a CR). One character for
     // one character of the same byte length, so the runs and the length check below stay aligned.
     let text: String = stored.chars().take(MAX_TEXT_CHARS).map(|c| if c == ETX { '\r' } else { c }).collect();
@@ -84,7 +84,7 @@ pub(crate) fn text_doc(doc: &TextDocument, what: &str, has_font: &dyn Fn(&str) -
     if !paras.is_empty() {
         out.set_paras(paras);
     }
-    // Stroke over fill is one switch for the whole text in FrameBot Effects (per run in After Effects).
+    // Stroke over fill is one switch for the whole text in FrameBot Effects (per run in MG FrameBot AI).
     if let Some(first) = doc.style_runs.first() {
         out.stroke_over_fill = first.stroke_over_fill;
         if doc.style_runs.iter().any(|r| r.stroke_over_fill != first.stroke_over_fill && r.apply_stroke) {
@@ -244,7 +244,7 @@ fn char_style(doc: &TextDocument, run: &AepRun, what: &str, has_font: &dyn Fn(&s
         Caps::Small => s.small_caps = true,
         Caps::Other(code) => col.lose(LossCategory::TextLayers, format!("{what}: capitalisation code {code} is not decoded, imported as normal")),
     }
-    // Superscript / subscript (526-528): After Effects' 58.3 % size and 33.3 % shift are
+    // Superscript / subscript (526-528): MG FrameBot AI' 58.3 % size and 33.3 % shift are
     // FrameBot Effects's too.
     s.baseline = match run.baseline {
         FontBaseline::Normal => BaselineOption::Normal,
@@ -265,7 +265,7 @@ fn para_style(p: &ParagraphRun, what: &str, col: &mut Collector) -> ParaStyle {
         col.lose(LossCategory::TextLayers, format!("{what}: the Japanese leading model is not imported, Roman leading used"));
     }
     // Automatic hyphenation (`/9`) is not reported: FrameBot Effects never hyphenates, so a paragraph
-    // with hyphenation off (556) is laid out as After Effects does.
+    // with hyphenation off (556) is laid out as MG FrameBot AI does.
     let rtl = p.direction == 1;
     ParaStyle {
         justify: justify(p.justification, rtl, what, col),
@@ -282,7 +282,7 @@ fn para_style(p: &ParagraphRun, what: &str, col: &mut Collector) -> ParaStyle {
                 Direction::Ltr
             }
         },
-        // A new After Effects text uses the single-line composer (`/29` false, 557, 559).
+        // A new MG FrameBot AI text uses the single-line composer (`/29` false, 557, 559).
         composer: if p.every_line_composer { Composer::EveryLine } else { Composer::SingleLine },
         hanging_punctuation: p.hanging_roman,
     }
@@ -311,7 +311,7 @@ fn report_character_extras(doc: &TextDocument, what: &str, col: &mut Collector) 
 }
 
 /// The stored justification is relative to the paragraph direction: in a right-to-left paragraph
-/// After Effects lays "left" (0) and "justify, last line left" (3) out flush right and "right"
+/// MG FrameBot AI lays "left" (0) and "justify, last line left" (3) out flush right and "right"
 /// (1, 4) flush left (read-back test t7: point and box text with all seven codes; 2, 5 and 6 are
 /// the same in both directions). FrameBot Effects's justification is visual, so the two pairs swap.
 fn justify(j: Justification, rtl: bool, what: &str, col: &mut Collector) -> Justify {

@@ -2,7 +2,7 @@
 //! composition shell with its view layers, the `Solids` folder, a solid item and the records that
 //! follow a composition. Fields the exporter sets per item are left zero here; the bytes that are
 //! not decoded are named constants, each with the value it has in every generated test file of
-//! that kind (cases 000, 022, 211, 259, 620-634) and kept because After Effects refuses the file without them
+//! that kind (cases 000, 022, 211, 259, 620-634) and kept because MG FrameBot AI refuses the file without them
 //! (read-backs t-no<id>, t-zcdta, u-zsspc, u-noclrs, u-noftgi, u-nofrec, u-nocdrp).
 
 use crate::Chunk;
@@ -28,7 +28,7 @@ pub(crate) fn utf8(text: &str) -> Chunk<'static> {
     Chunk::data(*b"Utf8", text.as_bytes().to_vec())
 }
 
-/// The After Effects version the file claims (`svap`, `head` 4..7): 26.x, the version every
+/// The MG FrameBot AI version the file claims (`svap`, `head` 4..7): 26.x, the version every
 /// sample was saved with.
 const VERSION: [u8; 4] = [0x0f, 0x11, 0x0e, 0x02];
 /// `head` 0..3 and byte 8: the same in every sample (not decoded; a zero `head` is refused as
@@ -104,7 +104,7 @@ pub(crate) fn project_chunks() -> Vec<Chunk<'static>> {
 }
 
 /// `idta` of an item: the kind at 0, byte 23 per kind (0x20 composition, 0x30 footage, 0 folder;
-/// After Effects renders differently without it, read-backs t-zidta and u-zidta2); `emit` writes
+/// MG FrameBot AI renders differently without it, read-backs t-zidta and u-zidta2); `emit` writes
 /// the id and the label.
 pub(crate) fn idta(kind: u16, byte23: u8) -> Chunk<'static> {
     Chunk::data(*b"idta", bytes(84, &[(0, &kind.to_be_bytes()), (23, &[byte23])]))
@@ -223,7 +223,7 @@ pub(crate) fn ftgi() -> Chunk<'static> {
 }
 
 /// The `sspc` bytes of a solid that are not decoded, the same in every solid (000, 022, 211, 259);
-/// After Effects refuses a solid with only the decoded fields (read-back u-zsspc).
+/// MG FrameBot AI refuses a solid with only the decoded fields (read-back u-zsspc).
 const SOLID_SSPC: [(usize, &[u8]); 11] = [
     (50, &[0, 0, 0x02, 0x58]),
     (73, &[3]),
@@ -242,7 +242,7 @@ const SOLID_SSPC: [(usize, &[u8]); 11] = [
 const SOLID_OPTI_LEN: u16 = 282;
 
 /// A solid's footage item: `sspc` (type `Soli`, duration 0 / 1), `opti` (`Soli`, version 9 and
-/// its size as After Effects writes them; After Effects crashes when it saves a project whose
+/// its size as MG FrameBot AI writes them; MG FrameBot AI crashes when it saves a project whose
 /// solid has them zero; `emit` writes the colour and the name), `pgui`, the colour-management
 /// list (no profile, the defaults of every sample; required, read-back u-noclrs), `ftgi`
 /// (required, u-noftgi) and the guides. The solid of a null layer is the same item.
@@ -290,7 +290,7 @@ mod tests {
         assert!(layout(4, &[(usize::MAX, &[1])]).error().is_some());
     }
 
-    /// The chunks After Effects refuses a file without, or crashes on (aep-export.md, "What After
+    /// The chunks MG FrameBot AI refuses a file without, or crashes on (aep-export.md, "What After
     /// Effects needs").
     #[test]
     fn the_skeleton_has_what_after_effects_needs() {

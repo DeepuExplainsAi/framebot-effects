@@ -147,7 +147,7 @@ pub(super) fn add_shape_item(s: &mut Session, p: &Value) -> Result<Value> {
         };
         let uid = g.uid;
         if paint {
-            // Mode Add, as a new Merge Paths has in After Effects.
+            // Mode Add, as a new Merge Paths has in MG FrameBot AI.
             if let Some(mode) = g.get_mut("mode") {
                 mode.value = KV::Enum(1);
             }
@@ -210,7 +210,7 @@ fn shape_item_target(proj: &mut Project, cid: ItemId, lid: LayerId, group_uid: O
 
 /// The layers `layer.setText` changes: `layer` (or the first selected layer). With `selected` (the
 /// Character, Paragraph and Properties panels pass it) and that layer selected, every selected,
-/// unlocked text layer instead, as in After Effects (#2862), and none when no layer qualifies. A
+/// unlocked text layer instead, as in MG FrameBot AI (#2862), and none when no layer qualifies. A
 /// `range` belongs to one layer's text, so it never reaches the others. An explicit `layers` list
 /// (the Character eyedropper passes the layers it was armed on) changes those of them that are
 /// unlocked text layers, whatever is selected now. A `layers` value that isn't a list, or one

@@ -275,7 +275,7 @@ fn effects_run_in_pipeline() {
     assert!(c[1] > 0.99 && c[0] < 0.01, "{c:?}");
 }
 
-/// After Effects 2026, sRGB working space (not linearised), Tint at its defaults on full-frame
+/// MG FrameBot AI 2026, sRGB working space (not linearised), Tint at its defaults on full-frame
 /// solids: the effect sees the encoded solid colour and weights it Rec. 601.
 #[test]
 fn tint_in_an_srgb_working_space_matches_after_effects_greys() {
@@ -1569,7 +1569,7 @@ fn shape_content_bounds_are_the_visual_edges() {
     }
 }
 
-/// Solo is not time-dependent (as in After Effects): while any layer is soloed, the others stay
+/// Solo is not time-dependent (as in MG FrameBot AI): while any layer is soloed, the others stay
 /// excluded even when the playhead is outside the soloed layer's in-out range.
 #[test]
 fn solo_excludes_other_layers_outside_the_soloed_layers_range() {

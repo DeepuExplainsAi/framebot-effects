@@ -829,7 +829,7 @@ pub fn specs() -> Vec<EffectSpec> {
     let hls_common = || {
         vec![
             p("noise", "Noise", Value::Enum(0), popup(&["Uniform", "Squared", "Grain"])),
-            // After Effects' valid ranges (#3483, #3484): the amounts go to 1000 %, Grain Size
+            // MG FrameBot AI' valid ranges (#3483, #3484): the amounts go to 1000 %, Grain Size
             // down to 0 (the renderer floors it at 0.1 px) and keeps its wider maximum.
             p("hue", "Hue", num(0.0), slider(0.0, 1000.0, 0.0, 100.0, 1)),
             p("lightness", "Lightness", num(0.0), slider(0.0, 1000.0, 0.0, 100.0, 1)),

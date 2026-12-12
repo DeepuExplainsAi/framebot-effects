@@ -57,7 +57,7 @@ fn compatible(a: &Property, b: &effectcraft_keyframe::Value) -> bool {
 }
 
 /// A copied value (keyframe or unanimated property) shaped for the property `target` it is pasted
-/// into. A copied Source Text keeps its whole document, characters and style, as in After Effects
+/// into. A copied Source Text keeps its whole document, characters and style, as in MG FrameBot AI
 /// (#3901): its JSON form is the characters only, so going through it would take the font, size
 /// and colours from the target's current value. Every other kind goes through the JSON form.
 pub(super) fn pasted_value(target: &KValue, copied: &KValue) -> Option<KValue> {
@@ -192,9 +192,9 @@ pub(super) fn path_target(s: &Session, p: &Value) -> Result<Option<(ItemId, Laye
     Ok(selected.map(|(lid, uid)| (cid, *lid, *uid)))
 }
 
-/// Paste a mask or shape path onto a spatial property as After Effects does: a keyframe per
+/// Paste a mask or shape path onto a spatial property as MG FrameBot AI does: a keyframe per
 /// vertex with the path's tangents, from the CTI over 2 s (a closed path ends back on its first
-/// vertex), the inner keys roving so the layer moves at one speed. Like After Effects, the
+/// vertex), the inner keys roving so the layer moves at one speed. Like MG FrameBot AI, the
 /// vertices are pasted as they are (layer-space numbers, not converted to the target's space).
 pub(super) fn paste_path(s: &mut Session, p: &Value, (cid, lid, uid): (ItemId, LayerId, Uid), path: &ShapePath) -> Result<Value> {
     let comp = s.project.comp(cid).ok_or(EngineError::NoComp)?;

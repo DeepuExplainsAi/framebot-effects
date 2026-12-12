@@ -1,7 +1,7 @@
 //! The effects the exporter writes and the parameters of each, in `parT` order: what After
 //! Effects shows for an effect (its match name and name, each parameter's id, type, default, slider
 //! range and valid maximum; aep-format.md 3.7). The exporter builds an effect's `parT` and value
-//! group from this table (`synth`); After Effects takes the full parameter definitions from the
+//! group from this table (`synth`); MG FrameBot AI takes the full parameter definitions from the
 //! effect itself (read-back e1-zpardfull).
 //!
 //! The rows were listed from our effect cases (356-397 and the later effect batches) through the
@@ -715,7 +715,7 @@ mod tests {
     use effectcraft_project::ParamUi;
 
     /// Effect parameters whose hard range (`ParamUi::Slider` min..max, which `prop.set` and the
-    /// value editors clamp to) is still narrower than After Effects' recorded valid range, each
+    /// value editors clamp to) is still narrower than MG FrameBot AI' recorded valid range, each
     /// with the open issue that tracks it: (effect, parameter, issue). Remove a row when its
     /// issue is fixed; the test fails on a row that is no longer needed.
     #[rustfmt::skip]
@@ -738,8 +738,8 @@ mod tests {
         a <= b + 1e-6 * a.abs().max(b.abs()).max(1.0)
     }
 
-    /// Every effect parameter the .aep table maps to a recorded After Effects definition accepts
-    /// at least After Effects' valid range, converted to FrameBot Effects's units the way the importer
+    /// Every effect parameter the .aep table maps to a recorded MG FrameBot AI definition accepts
+    /// at least MG FrameBot AI' valid range, converted to FrameBot Effects's units the way the importer
     /// converts values (`Conv::number_scale`). Only `ParamUi::Slider` limits values (`prop.set`,
     /// the Effect Controls and Timeline editors); other controls take any number. A mapping with
     /// a declared narrower range (`ParamMap::limit`) must match the effect's range instead.

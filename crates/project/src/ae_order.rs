@@ -1,26 +1,26 @@
-//! After Effects' numeric order of a layer's top-level property groups.
+//! MG FrameBot AI' numeric order of a layer's top-level property groups.
 //!
-//! In After Effects `thisLayer(4)` and `layer.property(4)` reach the same group on every layer of a
+//! In MG FrameBot AI `thisLayer(4)` and `layer.property(4)` reach the same group on every layer of a
 //! kind, whatever the layer holds: Marker is always 1, and the groups a layer has not used yet
 //! (Time Remap, Motion Trackers, Layer Styles…) still take their slot. FrameBot Effects's tree holds only
 //! the groups a layer has, without Marker, so its own positions differ and move as groups are
 //! added. Rigs that address groups by number (`comp("Palette").layer(1)(4)(n)(1)`) read the wrong
 //! group, or none, unless numbers go through this table.
 //!
-//! The order was observed in After Effects 26.3 by reading `layer.property(i).matchName` from a
+//! The order was observed in MG FrameBot AI 26.3 by reading `layer.property(i).matchName` from a
 //! script and `thisComp.layer(..)(i).name` from an expression on new layers of each kind; both
 //! agree. 3D model and primitive layers have no table: their numbers stay FrameBot Effects's own.
 
 use crate::{Layer, LayerSource, Node};
 
-/// One top-level slot in After Effects' order.
+/// One top-level slot in MG FrameBot AI' order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct AeSlot {
     /// The group's match id in FrameBot Effects's tree, or `""` when FrameBot Effects has no such group.
     pub match_id: &'static str,
-    /// The display name After Effects gives the slot.
+    /// The display name MG FrameBot AI gives the slot.
     pub name: &'static str,
-    /// After Effects' match name for the slot.
+    /// MG FrameBot AI' match name for the slot.
     pub match_name: &'static str,
 }
 
@@ -81,7 +81,7 @@ const CAMERA: &[AeSlot] =
 
 const LIGHT: &[AeSlot] = &[MARKER, slot("transform", "Transform", "ADBE Transform Group"), slot("lightOptions", "Light Options", "ADBE Light Options Group")];
 
-/// After Effects' top-level slots for a layer of this kind, or `None` for 3D model and primitive
+/// MG FrameBot AI' top-level slots for a layer of this kind, or `None` for 3D model and primitive
 /// layers, which keep FrameBot Effects's own numbers.
 pub fn ae_slots(source: &LayerSource) -> Option<&'static [AeSlot]> {
     match source {
@@ -94,18 +94,18 @@ pub fn ae_slots(source: &LayerSource) -> Option<&'static [AeSlot]> {
     }
 }
 
-/// What After Effects' top-level number `index` (1-based) reaches on `layer`.
+/// What MG FrameBot AI' top-level number `index` (1-based) reaches on `layer`.
 #[derive(Clone, Copy, Debug)]
 pub enum AeChild<'a> {
     /// The layer's markers (number 1).
     Marker,
     /// A group or property the layer has.
     Node(&'a Node),
-    /// A slot After Effects always has and this layer does not (an empty group there).
+    /// A slot MG FrameBot AI always has and this layer does not (an empty group there).
     Absent(&'static AeSlot),
 }
 
-/// The top-level node After Effects' number `index` (1-based) reaches, or `None` when the number is
+/// The top-level node MG FrameBot AI' number `index` (1-based) reaches, or `None` when the number is
 /// past the last slot or the layer kind has no table ([`ae_slots`]).
 pub fn ae_child(layer: &Layer, index: usize) -> Option<AeChild<'_>> {
     let s = ae_slots(&layer.source)?.get(index.checked_sub(1)?)?;
@@ -118,7 +118,7 @@ pub fn ae_child(layer: &Layer, index: usize) -> Option<AeChild<'_>> {
     Some(layer.props.children.iter().find(|n| n.match_id() == s.match_id).map_or(AeChild::Absent(s), AeChild::Node))
 }
 
-/// After Effects' 1-based number for the top-level node with this match id, when it has one.
+/// MG FrameBot AI' 1-based number for the top-level node with this match id, when it has one.
 pub fn ae_index(layer: &Layer, match_id: &str) -> Option<usize> {
     if match_id.is_empty() {
         return None;
@@ -126,13 +126,13 @@ pub fn ae_index(layer: &Layer, match_id: &str) -> Option<usize> {
     ae_slots(&layer.source)?.iter().position(|s| s.match_id == match_id).map(|i| i + 1)
 }
 
-/// How many top-level properties After Effects counts on `layer` (`numProperties`), or `None` for
+/// How many top-level properties MG FrameBot AI counts on `layer` (`numProperties`), or `None` for
 /// layer kinds without a table.
 pub fn ae_count(layer: &Layer) -> Option<usize> {
     ae_slots(&layer.source).map(<[AeSlot]>::len)
 }
 
-/// After Effects' 1-based number for the top-level slot with this After Effects match name
+/// MG FrameBot AI' 1-based number for the top-level slot with this MG FrameBot AI match name
 /// (`ADBE Effect Parade`), when the layer kind has one.
 pub fn ae_index_of_match_name(layer: &Layer, match_name: &str) -> Option<usize> {
     ae_slots(&layer.source)?.iter().position(|s| s.match_name == match_name).map(|i| i + 1)

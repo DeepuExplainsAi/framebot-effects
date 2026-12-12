@@ -83,7 +83,7 @@ const INK_COVERAGE: [f64; 4] = [1.0774, 1.0434, 1.0474, 1.1823];
 
 /// DeviceCMYK (each 0 to 1) to RGB, as the Neugebauer equations model halftone printing: the
 /// solid colour of every combination of the inks, weighted by the area that combination
-/// covers. The solids and the coverage curves are fitted to what After Effects shows for a
+/// covers. The solids and the coverage curves are fitted to what MG FrameBot AI shows for a
 /// chart of 1,296 CMYK patches. `(1 - c)(1 - k)` makes every pale pink a bright magenta.
 pub(crate) fn cmyk_to_rgb(c: f64, m: f64, y: f64, k: f64) -> [f64; 3] {
     let area = |i: usize, v: f64| v.clamp(0.0, 1.0).powf(INK_COVERAGE[i]);

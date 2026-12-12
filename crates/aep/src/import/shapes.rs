@@ -3,11 +3,11 @@
 //! offset paths and repeater, with
 //! keyframes and expressions, into FrameBot Effects's shape model.
 //!
-//! Every value of a shape item is stored as After Effects shows it (aep-format.md 3.9): sizes,
+//! Every value of a shape item is stored as MG FrameBot AI shows it (aep-format.md 3.9): sizes,
 //! positions, radii, widths and the group anchor in pixels, the group scale, every opacity, the
 //! trim start and end and the polystar roundness in percent, angles in degrees, colours as ARGB
 //! 0..255, popups 1-based (fill rule 455, trim mode 469, polystar type 331, line cap and join 239).
-//! A property without a record has After Effects' default, read back for every item in 519.
+//! A property without a record has MG FrameBot AI' default, read back for every item in 519.
 //! Contents keep the file order, which is also FrameBot Effects's (the first item is on top, a fill
 //! paints the paths above it in its group).
 //!
@@ -236,7 +236,7 @@ fn item(match_name: &str, g: &AepGroup<'_, '_>, depth: usize, cx: &mut Cx<'_, '_
             m
         }
         // Offset Paths (710, 731): Line Join 1-based (Miter, Round, Bevel); without a record Copy
-        // Offset is 1. After Effects offsets copy i (0-based) by Amount x (i + Copy Offset)
+        // Offset is 1. MG FrameBot AI offsets copy i (0-based) by Amount x (i + Copy Offset)
         // (826-828: Copies 3, Copy Offset 1.5 -> 30, 50, 70 px for Amount 20), FrameBot Effects by
         // Amount x (i + 1 + copyOffset), so copyOffset = Copy Offset - 1 (the default 1 is 0).
         "ADBE Vector Filter - Offset" => {
@@ -402,7 +402,7 @@ fn path(g: &AepGroup<'_, '_>, cx: &mut Cx<'_, '_>) -> Option<PropGroup> {
     };
     let node = oms.child_list(b"tdbs").and_then(AepProp::from_chunk);
     // A static path an expression draws (a text-box rig writes its outline from the text's size):
-    // After Effects stores it empty. The expression is the path, so it is kept, on an empty value.
+    // MG FrameBot AI stores it empty. The expression is the path, so it is kept, on an empty value.
     let drawn_by_expression = node.as_ref().is_some_and(|n| n.expression().is_some() && !n.is_animated());
     let first = match first {
         Ok(p) => p,
@@ -440,8 +440,8 @@ fn set(target: &mut PropGroup, id: &str, g: &AepGroup<'_, '_>, match_name: &str,
     import_expression(&node, prop, cx.col);
 }
 
-/// After Effects' Copy Offset (`i + Copy Offset`, default 1) as FrameBot Effects's (`i + 1 + copyOffset`,
-/// default 0): the value and every key minus 1. An expression gives After Effects' number, so it is
+/// MG FrameBot AI' Copy Offset (`i + Copy Offset`, default 1) as FrameBot Effects's (`i + 1 + copyOffset`,
+/// default 0): the value and every key minus 1. An expression gives MG FrameBot AI' number, so it is
 /// kept but reported.
 fn shift_copy_offset(p: &mut effectcraft_project::Property, cx: &mut Cx<'_, '_>) {
     use effectcraft_keyframe::Value;
@@ -463,7 +463,7 @@ fn shift_copy_offset(p: &mut effectcraft_project::Property, cx: &mut Cx<'_, '_>)
 }
 
 /// Reports a property whose only sampled value is the default 1. A record in the default state
-/// holds After Effects' default (docs/aep-format.md 3.4, state), so it holds nothing to lose.
+/// holds MG FrameBot AI' default (docs/aep-format.md 3.4, state), so it holds nothing to lose.
 fn not_default(g: &AepGroup<'_, '_>, match_name: &str, what: &str, cx: &mut Cx<'_, '_>) {
     if let Some(PropNode::Property(p)) = g.get(match_name)
         && stored(&p)
@@ -528,7 +528,7 @@ mod tests {
     }
 
     /// #3087: a guide rectangle's Shape Direction recorded in the default state (`tdsb` 3, holding
-    /// 2) is After Effects' default and is no loss; written (`tdsb` 1) with 2, it is one.
+    /// 2) is MG FrameBot AI' default and is no loss; written (`tdsb` 1) with 2, it is one.
     #[test]
     fn a_default_state_record_is_no_loss() {
         assert_eq!(reported("ADBE Vector Shape Direction", 3, 2.0, not_default), 0);

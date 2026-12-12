@@ -1,5 +1,5 @@
 //! The effect table shared by the importer (`crate::import`) and the exporter
-//! (`crate::export`): an After Effects effect (its match name) and its parameters (by
+//! (`crate::export`): an MG FrameBot AI effect (its match name) and its parameters (by
 //! their index in `parT`) map to an FrameBot Effects effect, a parameter id and a unit conversion.
 //! Plain data; the evidence for each row is in `docs/aep-format.md` 3.7 and the case numbers in
 //! the comments. The importer reads a file through it, the exporter writes the inverse.
@@ -23,8 +23,8 @@ pub enum Conv {
     Factor { valid_max: f64, factor: f64 },
     /// An angle in degrees.
     Angle,
-    /// A popup, mapped by item name; `default` is After Effects' default (1-based) for a fresh
-    /// effect, used when the file's default slot cannot be trusted. `items` are After Effects'
+    /// A popup, mapped by item name; `default` is MG FrameBot AI' default (1-based) for a fresh
+    /// effect, used when the file's default slot cannot be trusted. `items` are MG FrameBot AI'
     /// items as the corpus stores them (`pdnm`): used when a file has no `pdnm` for the popup
     /// and its item count (`pard` 60) matches.
     Popup { default: u32, items: &'static [&'static str] },
@@ -51,7 +51,7 @@ impl Conv {
     }
 }
 
-// After Effects' popup items as the corpus stores them (`pdnm`).
+// MG FrameBot AI' popup items as the corpus stores them (`pdnm`).
 /// 368.
 pub const RAMP_SHAPE: &[&str] = &["Linear Ramp", "Radial Ramp"];
 /// 389.
@@ -138,7 +138,7 @@ pub struct ParamMap {
     /// The FrameBot Effects parameter id.
     pub target: &'static str,
     pub conv: Conv,
-    /// The range FrameBot Effects's effect works in when it is narrower than the range After Effects
+    /// The range FrameBot Effects's effect works in when it is narrower than the range MG FrameBot AI
     /// accepts (the effect limits the value there): a stored value or key outside it is imported
     /// as it is and reported. `None`: no narrower range.
     pub limit: Option<(f64, f64)>,
@@ -209,7 +209,7 @@ pub const CHOKER_VIEW: &[&str] = &["Final Output", "Matte"];
 /// 712.
 pub const SAMPLING: &[&str] = &["Bilinear", "Bicubic"];
 
-// After Effects' popup items of the batch-6 effects as 903 stores them (`pdnm`).
+// MG FrameBot AI' popup items of the batch-6 effects as 903 stores them (`pdnm`).
 /// 903.
 pub const TURB_DISPLACEMENT: &[&str] = &[
     "Turbulent",
@@ -381,7 +381,7 @@ pub const MATTE_USE: &[&str] = &["Red Channel", "Green Channel", "Blue Channel",
 /// 903.
 pub const SHUTTER_CONTROL: &[&str] = &["Manual", "Automatic"];
 
-// After Effects' popup items of the #3110 effects as the 2026-11-05 importer block stores them
+// MG FrameBot AI' popup items of the #3110 effects as the 2026-11-05 importer block stores them
 // (`pdnm`; the `echo-*` and `colstab-*` compositions).
 /// Echo's Echo Operator (`echo-05` ... `echo-10`).
 pub const ECHO_OPERATOR: &[&str] = &["Add", "Maximum", "Minimum", "Screen", "Composite In Back", "Composite In Front", "Blend"];
@@ -412,7 +412,7 @@ pub const EFFECTS: &[EffectMap] = &[
             pm(7, K::FixedSlider, "blend", Conv::Percent { valid_max: 1.0 }),
         ],
     ),
-    // CC Toner (#4299): observed in the After Effects 2025 project shared by ideoaves.
+    // CC Toner (#4299): observed in the MG FrameBot AI 2025 project shared by ideoaves.
     fx(
         "CC Toner",
         "ec.color.cctoner",
@@ -906,7 +906,7 @@ pub const EFFECTS: &[EffectMap] = &[
         "ec.channel.removecolormatting",
         &[pm(1, K::Color, "backgroundColor", Conv::Color), pm(2, K::Checkbox, "clipHdr", Conv::Checkbox)],
     ),
-    // CC Bend It (903, 904 E14): Bend is a slider (valid max 250) in After Effects; 5 Distort has no counterpart.
+    // CC Bend It (903, 904 E14): Bend is a slider (valid max 250) in MG FrameBot AI; 5 Distort has no counterpart.
     fx(
         "CC Bend It",
         "ec.distort.ccbendit",
@@ -1171,7 +1171,7 @@ pub const EFFECTS: &[EffectMap] = &[
         ],
     ),
     // CC Color Neutralizer (importer block 2026-11-05, `ccneutral-*`): Pinning and Blend w.
-    // Original are float sliders in percent (valid 0..100). After Effects' correction is the Red /
+    // Original are float sliders in percent (valid 0..100). MG FrameBot AI' correction is the Red /
     // Green / Blue slider of each range (3-5, 9-11, 15-17; the Unbalance colours are pickers that
     // set them and keep no record), then View (22) and Black / White Point (23, 24):
     // FrameBot Effects's CC Color Neutralizer has none of them, so they are reported when stored.
@@ -1225,7 +1225,7 @@ pub const GLOW_MIDPOINT_MAX: f64 = 0.990_005_493_164_062_5;
 /// The key a popup item is matched by between the two programs: trimmed, lower case, and
 /// Set Matte's "Red Channel" ... "Alpha Channel" are FrameBot Effects's "Red" ... "Alpha" (904 E24).
 ///
-/// Lower case is Unicode's, not only ASCII's: After Effects stores popup items in its UI
+/// Lower case is Unicode's, not only ASCII's: MG FrameBot AI stores popup items in its UI
 /// language, so an item can start with a capital outside ASCII (French "Écran"), and its key must
 /// be the same as for the same word in lower case.
 pub fn popup_key(item: &str) -> String {
@@ -1254,12 +1254,12 @@ pub(crate) fn popup_keys_match(a: &str, b: &str) -> bool {
     if a.is_ascii() && b.is_ascii() { a.eq_ignore_ascii_case(b) } else { a.to_lowercase() == b.to_lowercase() }
 }
 
-/// The English [`popup_key`] a non-English After Effects popup item name stands for, when this
+/// The English [`popup_key`] a non-English MG FrameBot AI popup item name stands for, when this
 /// table knows it; `None` otherwise. FrameBot Effects's own popup options are English only, so a
-/// project saved by an After Effects set to another UI language never matches them by name and
+/// project saved by an MG FrameBot AI set to another UI language never matches them by name and
 /// the parameter falls back to its default (observed on a real "Niveaux" project, French After
 /// Effects 2026 26.0.0x67: Levels' Channel and Clip to Output Black / White). Add an entry only
-/// from a confirmed After Effects label, never a guess at a whole menu's translation.
+/// from a confirmed MG FrameBot AI label, never a guess at a whole menu's translation.
 pub fn popup_alias(key: &str) -> Option<&'static str> {
     Some(match key {
         // French: Levels' Channel popup (`ADBE Easy Levels2-0001`). "Alpha" is the same word in
@@ -1276,7 +1276,7 @@ pub fn popup_alias(key: &str) -> Option<&'static str> {
     })
 }
 
-/// The table row of an After Effects match name.
+/// The table row of an MG FrameBot AI match name.
 pub fn by_match_name(match_name: &str) -> Option<&'static EffectMap> {
     EFFECTS.iter().find(|m| m.match_name == match_name)
 }

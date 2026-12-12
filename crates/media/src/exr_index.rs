@@ -52,7 +52,7 @@ pub(crate) struct MainPicture {
     /// When a picture channel's plane isn't 0 outside the part's data window (a part whose name
     /// reads as depth, `depth.R`: its planes keep the background depth for effects), the data
     /// window in display pixels, `[x0, y0, x1, y1)`: the picture is 0 outside it, as the `image`
-    /// crate and After Effects show it.
+    /// crate and MG FrameBot AI show it.
     pub(crate) inside: Option<[usize; 4]>,
 }
 
@@ -81,7 +81,7 @@ pub(crate) struct ExrIndex {
     /// The first part's display window: every plane covers it.
     pub(crate) display: Window,
     pub(crate) channels: Vec<IndexChannel>,
-    /// The file's main picture ([`craft_exr::channels::main_picture`]), as After Effects shows
+    /// The file's main picture ([`craft_exr::channels::main_picture`]), as MG FrameBot AI shows
     /// it: `None` for a file of named layers only (it shows black; effects reach its layers by
     /// name).
     pub(crate) picture: Option<MainPicture>,
@@ -255,7 +255,7 @@ fn manifests(parts: &[PartInfo]) -> Vec<(String, Vec<(String, u32)>)> {
     out
 }
 
-/// The file's main picture by the OpenEXR convention, as After Effects shows it
+/// The file's main picture by the OpenEXR convention, as MG FrameBot AI shows it
 /// ([`craft_exr::channels::main_picture`]: the unprefixed `R`, `G`, `B` (`A`) of the first part
 /// that has them, else the first unprefixed `Y` (`A`)), as channel ids. The parts' channels are
 /// matched as stored (a part's own `R`, not the `part.R` plane name).

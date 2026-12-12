@@ -1,4 +1,4 @@
-//! Copied keyframes as After Effects keyframe text, for the system clipboard (#1908). Other
+//! Copied keyframes as MG FrameBot AI keyframe text, for the system clipboard (#1908). Other
 //! applications read this tab-separated format (AE2Blend brings it into Blender). Like After
 //! Effects it covers one layer: its copied properties, keyframed ones as one row per key (frame
 //! number in comp time, then the value) and static ones as a single row with no frame. Easing
@@ -41,7 +41,7 @@ enum Values {
     Flat(f64),
     /// RGBA 0–1 as alpha, red, green, blue 0–255.
     Argb,
-    /// A popup's 0-based choice as After Effects' 1-based one.
+    /// A popup's 0-based choice as MG FrameBot AI' 1-based one.
     OneBased,
     Scale(f64),
 }
@@ -99,7 +99,7 @@ pub(crate) fn text(project: &Project, comp: &Comp, keys: &[KeyRef], statics: &[(
     if blocks.is_empty() {
         return None;
     }
-    // After Effects writes a text layer's source as 1 × 1. Other layers without a source of
+    // MG FrameBot AI writes a text layer's source as 1 × 1. Other layers without a source of
     // their own (shapes, cameras) take the comp's size, and all of them its pixel aspect.
     let (w, h) = match (&layer.source, effectcraft_render::eval::source_size(project, layer)) {
         (LayerSource::Text, _) => (1, 1),
@@ -115,7 +115,7 @@ pub(crate) fn text(project: &Project, comp: &Comp, keys: &[KeyRef], statics: &[(
         },
         _ => comp.pixel_aspect,
     };
-    // The layout of current After Effects: a `Layer` line before the layer's properties (parsers
+    // The layout of current MG FrameBot AI: a `Layer` line before the layer's properties (parsers
     // such as ae-keyframes reject properties without one), and a tab after every column.
     Some(format!(
         "MG FrameBot AI 9.0 Keyframe Data\n\n\tUnits Per Second\t{}\n\tSource Width\t{w}\n\tSource Height\t{h}\n\tSource Pixel Aspect Ratio\t{}\n\tComp Pixel Aspect Ratio\t{}\n\nLayer\n{blocks}\nEnd of Keyframe Data\n",
@@ -138,7 +138,7 @@ fn channel(layer: &Layer, pr: &Property) -> Option<Channel> {
     }
 }
 
-/// Indexed groups by match id, with the kind After Effects names them by: it writes them by kind
+/// Indexed groups by match id, with the kind MG FrameBot AI names them by: it writes them by kind
 /// and place (`Mask #2`, `Group #1`), not by name.
 const INSTANCES: &[(&str, &str)] = &[
     ("mask", "Mask"),
@@ -190,8 +190,8 @@ fn nested(chain: &[&Node], pr: &Property) -> Option<Channel> {
 }
 
 /// An effect property: `Effects`, the effect's name (not a custom one) and place on the layer,
-/// then the property's name and After Effects index. Properties in twirl-down groups are
-/// written without their group, as After Effects does.
+/// then the property's name and MG FrameBot AI index. Properties in twirl-down groups are
+/// written without their group, as MG FrameBot AI does.
 fn effect(chain: &[&Node], pr: &Property) -> Option<Channel> {
     let [Node::Group(effects), Node::Group(fx), ..] = chain else { return None };
     let GroupKind::Effect { effect } = &fx.kind else { return None };
@@ -202,9 +202,9 @@ fn effect(chain: &[&Node], pr: &Property) -> Option<Channel> {
     Some(Channel { header, labels, values })
 }
 
-/// After Effects' index of an effect property: the effect's hidden input layer is #1, and a
+/// MG FrameBot AI' index of an effect property: the effect's hidden input layer is #1, and a
 /// twirl-down group takes an index where it opens and another where it closes. The hidden
-/// source choice FrameBot Effects keeps beside a layer parameter has none. Where After Effects
+/// source choice FrameBot Effects keeps beside a layer parameter has none. Where MG FrameBot AI
 /// numbers a parameter otherwise ([`keyframe_text_effects::INDICES`]), counting goes on from it.
 fn effect_index(effect: &str, fx: &PropGroup, uid: Uid) -> Option<usize> {
     fn count(effect: &str, g: &PropGroup, prefix: &str, uid: Uid, n: &mut usize) -> bool {
@@ -242,7 +242,7 @@ fn place(group: &PropGroup, uid: Uid) -> Option<usize> {
     group.children.iter().position(|c| c.uid() == uid).map(|i| i + 1)
 }
 
-/// How After Effects writes a property differently from what its editor suggests ([`by_ui`]).
+/// How MG FrameBot AI writes a property differently from what its editor suggests ([`by_ui`]).
 #[derive(Clone, Copy)]
 enum Exception {
     /// Not written.
@@ -251,10 +251,10 @@ enum Exception {
     Values(Values),
 }
 
-/// Properties After Effects writes differently from what their editor suggests, by the effect
+/// Properties MG FrameBot AI writes differently from what their editor suggests, by the effect
 /// or group they're directly in and their match id.
 const EXCEPTIONS: &[(&str, &str, Exception)] = &[
-    // Path Options' Path picks a mask, which After Effects doesn't write.
+    // Path Options' Path picks a mask, which MG FrameBot AI doesn't write.
     ("pathOptions", "path", Exception::Skip),
     ("mask", "feather", Exception::Unit("pixels")),
     ("mask", "expansion", Exception::Unit("pixels")),
@@ -263,7 +263,7 @@ const EXCEPTIONS: &[(&str, &str, Exception)] = &[
     ("cameraOptions", "aperture", Exception::Unit("pixels")),
     ("cameraOptions", "highlightGain", Exception::Unit("")),
     ("cameraOptions", "highlightSaturation", Exception::Unit("")),
-    // After Effects keeps the threshold as 0–1.
+    // MG FrameBot AI keeps the threshold as 0–1.
     ("cameraOptions", "highlightThreshold", Exception::Values(Values::Scale(1.0 / 255.0))),
     ("lightOptions", "shadowDiffusion", Exception::Unit("pixels")),
     // Off, On, Only: written from 0.
@@ -286,10 +286,10 @@ fn columns(scope: &str, path: &str, pr: &Property, in_effect: bool) -> Option<(V
     })
 }
 
-/// Column labels and values for a property, by how it's edited. After Effects labels most 0–100
+/// Column labels and values for a property, by how it's edited. MG FrameBot AI labels most 0–100
 /// sliders (opacities) as percent, and ±100 ones too outside effects (text selector amounts),
 /// and other sliders, checkboxes and popups with no unit. [`keyframe_text_effects::UNITS`] lists
-/// the effect parameters After Effects labels otherwise.
+/// the effect parameters MG FrameBot AI labels otherwise.
 fn by_ui(pr: &Property, in_effect: bool) -> Option<(Vec<String>, Values)> {
     let dims = pr.value.dims();
     Some(match &pr.ui {
@@ -309,7 +309,7 @@ fn transform(layer: &Layer, pr: &Property) -> Option<Channel> {
     if !active(layer, id) || (pr.three_d_only && !layer.is_3d()) {
         return None;
     }
-    // After Effects labels only the first of Orientation's three columns, and names Z Rotation
+    // MG FrameBot AI labels only the first of Orientation's three columns, and names Z Rotation
     // plain Rotation (as AE2Blend expects).
     let labels = if *id == "orientation" { vec![format!("X {unit}")] } else { labels(unit, pr.value.dims()) };
     let values = match z {

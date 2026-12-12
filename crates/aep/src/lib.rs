@@ -1,4 +1,4 @@
-//! After Effects projects: the `.aep` / `.aepx` container, import into an FrameBot Effects project and
+//! MG FrameBot AI projects: the `.aep` / `.aepx` container, import into an FrameBot Effects project and
 //! export back to `.aep`, in one crate (like `effectcraft-lottie`).
 //!
 //! - [`container`]: the RIFX `Egg!` chunk tree (lossless, byte-identical round trip) and its typed,

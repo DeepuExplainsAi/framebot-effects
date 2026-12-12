@@ -704,8 +704,8 @@ fn lumetri(ctx: &EffectCtx, mut b: Buf) -> Buf {
 
 pub fn specs() -> Vec<EffectSpec> {
     let grey = || col(0.5, 0.5, 0.5);
-    // After Effects' valid ranges (a value past the slider's drag range is still kept: .aep
-    // import, 1200), the slider over the range After Effects' slider covers.
+    // MG FrameBot AI' valid ranges (a value past the slider's drag range is still kept: .aep
+    // import, 1200), the slider over the range MG FrameBot AI' slider covers.
     let wb = || slider(-300.0, 300.0, -100.0, 100.0, 1);
     let tone = || slider(-150.0, 150.0, -100.0, 100.0, 1);
     let sat = || slider(0.0, 300.0, 0.0, 200.0, 1);

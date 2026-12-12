@@ -4,15 +4,15 @@
 //! Every layer block already holds the `ADBE Layer Styles` group with Blending Options
 //! and the ten switch groups at rest (950). A style is applied by setting its switch group's
 //! `tdsb` to 1 and Layer Styles and Blending Options to 1 (951-960); a parameter that differs
-//! from After Effects' default gets a record, built from the table of the record
-//! After Effects writes for that parameter (`style_defs`, from 977) with the value, in After Effects'
+//! from MG FrameBot AI' default gets a record, built from the table of the record
+//! MG FrameBot AI writes for that parameter (`style_defs`, from 977) with the value, in MG FrameBot AI'
 //! property order (970). Keys on a scalar take the keyed form of 976 (`tdb4` bytes 5, 68 and 79
 //! from it, plain 48-byte key records); an expression is stored as on an effect parameter
 //! (`tdb4@120` 1, `@119` the disabled switch, the text before `tdum`).
 //!
 //! A style switched off keeps its records with its switch group's `tdsb` 0 (988). Not written,
 //! reported: the whole Layer Styles group switched off (not sampled), gradients that differ from the default (`GCst` is not decoded), keys on
-//! colours, points, popups and checkboxes (not sampled), Knockout (After Effects has none).
+//! colours, points, popups and checkboxes (not sampled), Knockout (MG FrameBot AI has none).
 
 use std::collections::HashMap;
 
@@ -74,10 +74,10 @@ pub(crate) fn stored(conv: StyleConv, v: &Value) -> Option<Vec<f64>> {
     Some(out)
 }
 
-/// Whether an expression on a style popup would mean something else in After Effects. Both
+/// Whether an expression on a style popup would mean something else in MG FrameBot AI. Both
 /// programs count popup items from 1 in expressions, so only a popup whose stored item numbers are
 /// not FrameBot Effects's items in the same order (Inner Glow Source is stored reversed) or a blend
-/// mode whose After Effects item number differs from its place in FrameBot Effects's list is reported.
+/// mode whose MG FrameBot AI item number differs from its place in FrameBot Effects's list is reported.
 fn popup_expression_differs(conv: StyleConv) -> bool {
     match conv {
         StyleConv::Popup(map) => map.iter().enumerate().any(|(i, m)| usize::try_from(*m).ok() != Some(i)),
@@ -90,7 +90,7 @@ fn same(a: &[f64], b: &[f64]) -> bool {
     a.len() == b.len() && a.iter().zip(b).all(|(x, y)| (x - y).abs() <= 1e-9 * x.abs().max(1.0))
 }
 
-/// The record of one parameter, `None` when it stays at After Effects' default (no record).
+/// The record of one parameter, `None` when it stays at MG FrameBot AI' default (no record).
 fn plan_record(spec: &StyleParam, full: String, prop: &Property, cp: &CompPlan, what: &str, col: &mut Collector) -> Option<Record> {
     let here = format!("{what}: {full}");
     let expr = prop.expr.as_ref().filter(|e| !e.text.is_empty()).map(|e| (e.text.clone(), e.enabled));

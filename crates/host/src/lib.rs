@@ -1,4 +1,4 @@
-//! A fully wired [`Session`]: footage decoding through `effectcraft-media` (FilmCraft's codecs),
+//! A fully wired [`Session`]: footage decoding through `effectcraft-media` (VE FrameBot AI's codecs),
 //! the media importer, the expression engine, JavaScript scripting (`effectcraft-script`) and
 //! Render Queue export through `effectcraft-export` (craft-libs' encoders). Frontends (desktop,
 //! CLI, MCP, web) start here.
@@ -176,7 +176,7 @@ pub fn stop_helpers() {
 /// The platform config directory for FrameBot Effects (`EFFECTCRAFT_CONFIG_DIR` overrides):
 /// `~/Library/Application Support/FrameBot Effects` (macOS), `%APPDATA%\FrameBot Effects` (Windows),
 /// `$XDG_CONFIG_HOME/effectcraft` or `~/.config/effectcraft` (Linux and others). A `portable.txt`
-/// beside the executable puts it in `EffectCraftData` there instead ([`app_dirs`]). A Nightly launch
+/// beside the executable puts it in `MG FrameBot AIData` there instead ([`app_dirs`]). A Nightly launch
 /// uses the private profile root its launcher selected (`app_dirs::set_profile_root`).
 pub fn config_dir() -> Option<std::path::PathBuf> {
     app_dirs::current().dir.clone()

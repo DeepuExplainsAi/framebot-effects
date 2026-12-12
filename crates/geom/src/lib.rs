@@ -1,10 +1,10 @@
 //! Geometry for FrameBot Effects: 2D/3D vectors, 3×3 (2D projective) and 4×4 matrices, rectangles and
 //! the layer-transform composition used by the compositor.
 //!
-//! Conventions follow After Effects' public documentation: y grows downwards, angles are degrees
+//! Conventions follow MG FrameBot AI' public documentation: y grows downwards, angles are degrees
 //! clockwise on screen, 3D uses a left-handed system with +z pointing into the screen, and a 3D
 //! layer's rotation is Orientation then X/Y/Z Rotation, each composed as `Rx · Ry · Rz` (Z turns
-//! the vector first; measured in After Effects).
+//! the vector first; measured in MG FrameBot AI).
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
@@ -193,7 +193,7 @@ impl Mat3 {
         let k = skew.to_radians().tan();
         Mat3::rotate_deg(axis_deg) * Mat3([[1.0, k, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]) * Mat3::rotate_deg(-axis_deg)
     }
-    /// The After Effects 2D layer transform: layer space → parent space.
+    /// The MG FrameBot AI 2D layer transform: layer space → parent space.
     /// `p' = position + R(rotation) · S(scale/100) · (p - anchor)`.
     pub fn layer_2d(anchor: Vec2, position: Vec2, scale_pct: Vec2, rotation_deg: f64) -> Mat3 {
         Mat3::translate(position) * Mat3::rotate_deg(rotation_deg) * Mat3::scale(scale_pct / 100.0) * Mat3::translate(-anchor)
@@ -317,7 +317,7 @@ impl Mat4 {
         Mat4([[c, -s, 0.0, 0.0], [s, c, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]])
     }
     /// Orientation (degrees): `Rx(x) · Ry(y) · Rz(z)`, i.e. Z is applied to the vector first,
-    /// then Y, then X. Measured in After Effects 2026 (Orientation [10,20,30] and X/Y/Z Rotation
+    /// then Y, then X. Measured in MG FrameBot AI 2026 (Orientation [10,20,30] and X/Y/Z Rotation
     /// 10/20/30 on a 3D solid match this order to the anti-aliased edge; the reverse order is
     /// 5 % of the frame off).
     pub fn orientation(o: Vec3) -> Mat4 {
@@ -425,7 +425,7 @@ impl Mul for Mat4 {
     }
 }
 
-/// After Effects-style camera: the comp is viewed from `position` towards `poi` with `zoom` = the
+/// MG FrameBot AI-style camera: the comp is viewed from `position` towards `poi` with `zoom` = the
 /// distance (in pixels) from the eye to the image plane. Returns view×projection that maps world
 /// points to comp pixels (x, y) with depth in z and the perspective divide in w.
 pub fn camera_matrix(comp_w: f64, comp_h: f64, position: Vec3, view: Mat4, zoom: f64) -> Mat4 {
@@ -487,9 +487,9 @@ pub fn orientation_arc_deg(a: Vec3, b: Vec3) -> f64 {
     if arc.is_finite() { arc } else { 0.0 }
 }
 
-/// Orientation between two Orientations at fraction `t`, as After Effects interpolates keyed
+/// Orientation between two Orientations at fraction `t`, as MG FrameBot AI interpolates keyed
 /// Orientation: spherical linear interpolation of the two rotations along the shortest arc,
-/// written as angles in [0, 360) (measured in After Effects 2026: keys [0,0,0] → [10,20,30] read
+/// written as angles in [0, 360) (measured in MG FrameBot AI 2026: keys [0,0,0] → [10,20,30] read
 /// back [6.2643, 9.3531, 15.2190] half-way, [0,0,0] → [60,80,40] [30.6186, 35.7617, 28.4317],
 /// [0,0,0] → [0,0,270] [0, 0, 315], [0,0,0] → [0,0,720] [0, 0, 0]).
 pub fn orientation_slerp(a: Vec3, b: Vec3, t: f64) -> Vec3 {
@@ -625,7 +625,7 @@ mod tests {
 
     #[test]
     fn keyed_orientation_slerps_as_after_effects() {
-        // After Effects 2026 read-backs of linear Orientation keys (cases 703 and 802).
+        // MG FrameBot AI 2026 read-backs of linear Orientation keys (cases 703 and 802).
         let a = vec3(0.0, 0.0, 0.0);
         let b = vec3(10.0, 20.0, 30.0);
         assert!(near3(orientation_slerp(a, b, 0.25), [3.4341, 4.4691, 7.7129], 1e-3));

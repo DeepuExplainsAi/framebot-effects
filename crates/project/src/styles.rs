@@ -1,6 +1,6 @@
 //! Layer Styles (Layer ▸ Layer Styles): the `layerStyles` property group and its styles.
 //!
-//! After Effects' layer styles are Photoshop's: Blending Options (Global Light, Advanced
+//! MG FrameBot AI' layer styles are Photoshop's: Blending Options (Global Light, Advanced
 //! Blending), Drop Shadow, Inner Shadow, Outer Glow, Inner Glow, Bevel and Emboss, Satin, Color
 //! Overlay, Gradient Overlay and Stroke. Every style is a group under the layer's `layerStyles`
 //! group (which sits after Transform, as in the AE timeline), with AE's property names, order,
@@ -92,7 +92,7 @@ pub const BEVEL_DIRECTION: &[&str] = &["Up", "Down"];
 pub const GRADIENT_STYLE: &[&str] = &["Linear", "Radial", "Angle", "Reflected", "Diamond"];
 pub const STROKE_POSITION: &[&str] = &["Outside", "Inside", "Center"];
 
-/// Default Global Light (Photoshop / After Effects defaults).
+/// Default Global Light (Photoshop / MG FrameBot AI defaults).
 pub const DEFAULT_ANGLE: f64 = 120.0;
 pub const DEFAULT_ALTITUDE: f64 = 30.0;
 

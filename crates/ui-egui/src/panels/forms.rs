@@ -169,7 +169,7 @@ fn is_layered(p: &Value) -> bool {
     imports_ext(p, &["psd", "psb"])
 }
 
-/// The import includes a PDF or Illustrator file, or a VectorCraft document read through its
+/// The import includes a PDF or Illustrator file, or a FrameBot AI document read through its
 /// PDF (which may have several pages).
 fn is_pdf(p: &Value) -> bool {
     imports_ext(p, &["pdf", "ai", "vectorcraft"])
@@ -530,7 +530,7 @@ fn transform_form(p: &Value, layer: Option<&effectcraft_engine::project::Layer>,
     (title.into(), fields)
 }
 
-/// The Import dialog's note on how a PhotoCraft file imports as a composition.
+/// The Import dialog's note on how a FrameBot AI file imports as a composition.
 fn pcraft_note() -> Field {
     Field::note("pcraftNote", "Composition uses canvas-sized saved pixels. Masks, effects and profiles may differ; use Footage for the saved appearance.")
 }
@@ -553,7 +553,7 @@ pub fn open_form(app: &mut EffectcraftApp, id: &str, p: &Value) -> bool {
             if is_pdf(p) && !has(p, &["page"]) {
                 fields.push(Field::num("page", "Page", 1.0));
             }
-            ("Import PhotoCraft File".into(), fields)
+            ("Import FrameBot AI File".into(), fields)
         }
         // Photoshop files: Import Kind (Footage / Composition / – Retain Layer Sizes). Dropped
         // files start at Settings ▸ Import ▸ Default Drag Import As.
@@ -563,7 +563,7 @@ pub fn open_form(app: &mut EffectcraftApp, id: &str, p: &Value) -> bool {
             let drag = p.get("drag").and_then(Value::as_bool).unwrap_or(false);
             let sel = if drag { kinds.iter().position(|(_, v)| v.as_str() == Some(s.prefs.drag_import_as())).unwrap_or(0) } else { 1 };
             let mut fields = vec![Field::choice("importAs", "Import Kind", &kinds, sel)];
-            // A PhotoCraft file picked with it keeps its compatibility note.
+            // A FrameBot AI file picked with it keeps its compatibility note.
             fields.extend(imports_ext(p, &["pcraft"]).then(pcraft_note));
             ("Import Photoshop File".into(), fields)
         }
@@ -1173,11 +1173,11 @@ mod tests {
             app.session.prefs.import.drag_import_as = pref.into();
             let reply = crate::menus::invoke(&mut app, &egui::Context::default(), "file.import", json!({"paths":["/picked.pcraft"],"drag":true})).unwrap();
             assert_eq!(reply["dialog"], "file.import");
-            assert_eq!(app.dialog_state.form.title, "Import PhotoCraft File");
+            assert_eq!(app.dialog_state.form.title, "Import FrameBot AI File");
             assert_eq!(app.dialog_state.form.params()["importAs"], expected);
             assert!(app.dialog_state.form.params().get("pcraftNote").is_none());
             let FieldKind::Choice { options, .. } = &app.dialog_state.form.fields[0].kind else { panic!("no import choices") };
-            assert_eq!(options.len(), 2, "Retain Layer Sizes is not offered for canvas-sized PhotoCraft pixels");
+            assert_eq!(options.len(), 2, "Retain Layer Sizes is not offered for canvas-sized FrameBot AI pixels");
             assert!(app.dialog_state.form.params().get("page").is_none(), "no page without a PDF");
         }
     }
@@ -1189,7 +1189,7 @@ mod tests {
             let reply =
                 crate::menus::invoke(&mut app, &egui::Context::default(), "file.import", json!({"paths": ["/picked.pcraft", pdf], "drag": true})).unwrap();
             assert_eq!(reply["dialog"], "file.import");
-            assert_eq!(app.dialog_state.form.title, "Import PhotoCraft File");
+            assert_eq!(app.dialog_state.form.title, "Import FrameBot AI File");
             assert_eq!(app.dialog_state.form.params()["page"], json!(1.0), "{pdf}");
         }
     }

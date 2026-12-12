@@ -1,4 +1,4 @@
-//! Layer Styles rendering (Photoshop-style layer effects, as After Effects renders them).
+//! Layer Styles rendering (Photoshop-style layer effects, as MG FrameBot AI renders them).
 //!
 //! Styles run in layer space after masks and effects and before the transform. The layer's
 //! processed pixels (the *content*) become:

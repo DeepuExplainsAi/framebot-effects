@@ -474,7 +474,7 @@ fn transform(e: &mut Enc, ctx: &EffectCtx, mut b: GBuf) -> Option<GBuf> {
         return None;
     }
     let opacity = ctx.params.f("opacity") as f32 / 100.0;
-    // As distort::transform: After Effects' matrix, drawn outside the layer's bounds.
+    // As distort::transform: MG FrameBot AI' matrix, drawn outside the layer's bounds.
     if !ctx.adjustment {
         let m = effectcraft_effects::transform_matrix_px(ctx.params, |p| b.to_px(p));
         let sides = effectcraft_effects::transform_grow(&[m], b.img.width, b.img.height);

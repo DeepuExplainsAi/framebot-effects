@@ -53,7 +53,7 @@ pub(crate) fn plan(s: &ProjectSettings, col: &mut Collector) -> SettingsPlan {
     if s.hdr != HdrMode::Clip {
         col.lose(LossCategory::ProjectSettings, "the HDR handling is not written".to_string());
     }
-    // After Effects renders in the working space (902): an output space equal to the working
+    // MG FrameBot AI renders in the working space (902): an output space equal to the working
     // space is its normal case (the importer sets it so for Rec.709 Gamma 2.4); another one has
     // no place in the file.
     if s.output_space.is_some_and(|o| Some(o) != s.working_space) {

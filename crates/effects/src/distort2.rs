@@ -1149,7 +1149,7 @@ mod tests {
         assert!(max_diff(&run("ec.distort.turbulentdisplace", &[], img.clone()).img, &img) > 1e-3);
     }
 
-    /// #3469: Amount's hard range is After Effects' recorded valid range, -10000..10000; the
+    /// #3469: Amount's hard range is MG FrameBot AI' recorded valid range, -10000..10000; the
     /// slider keeps its -200..200 scrub range.
     #[test]
     fn turbulent_displace_amount_takes_the_after_effects_range() {

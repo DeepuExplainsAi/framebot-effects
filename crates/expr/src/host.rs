@@ -275,7 +275,7 @@ fn node_resp(path: String, n: &Node, index: usize) -> Resp {
 }
 
 /// A top-level slot the layer has no node for, as group data: `@marker` (the markers, built by the
-/// prelude) or `@absent` (an empty group, as After Effects shows an unused slot).
+/// prelude) or `@absent` (an empty group, as MG FrameBot AI shows an unused slot).
 fn slot_resp(path: &str, s: &ae_order::AeSlot, index: usize) -> Resp {
     Resp::List(vec![
         Resp::Str(path.into()),
@@ -298,7 +298,7 @@ fn find_child<'g>(g: &'g PropGroup, key: &Key) -> Option<&'g Node> {
                 .find(|n| n.match_id() == m)
                 .or_else(|| g.children.iter().find(|n| n.name().eq_ignore_ascii_case(name)))
                 .or_else(|| g.children.iter().find(|n| compact(n.name()) == c || compact(n.match_id()) == c))
-                // An effect by its After Effects match name, an imported placeholder's effect id
+                // An effect by its MG FrameBot AI match name, an imported placeholder's effect id
                 // (`effect("Pseudo/0.25")`; its match id is one path segment, `Pseudo_0_25`).
                 .or_else(|| g.children.iter().find(|n| matches!(n.as_group().map(|g| &g.kind), Some(GroupKind::Effect { effect }) if effect == name)))
                 // Last, so a legacy name never shadows a current one.
@@ -380,7 +380,7 @@ impl<'a> Resolver<'a> {
         let uid = segs.get(keep - 1)?.strip_prefix('@')?.parse::<u64>().ok()?;
         let index = parent.children.iter().position(|c| c.uid() == uid)?;
         let n = parent.children.get(index)?;
-        // A top-level group's number is After Effects' (see `ae_order`).
+        // A top-level group's number is MG FrameBot AI' (see `ae_order`).
         let number = if keep == 1 { ae_order::ae_index(l, n.match_id()) } else { None }.unwrap_or(index + 1);
         Some(node_resp(group_path, n, number))
     }
@@ -388,7 +388,7 @@ impl<'a> Resolver<'a> {
     /// A child of a layer (`group` empty) or of one of its groups, by name or 1-based number.
     fn child(&self, comp: u64, layer: u64, group: &str, key: &Key) -> Option<Resp> {
         let l = self.layer(comp, layer)?;
-        // A layer's numbers are After Effects' (Marker is 1, unused groups keep their slot), and so
+        // A layer's numbers are MG FrameBot AI' (Marker is 1, unused groups keep their slot), and so
         // are its match names (`thisLayer("ADBE Effect Parade")`, as scripts such as Karton write).
         let slot = match key {
             Key::Index(i) => usize::try_from(*i).ok(),
@@ -480,7 +480,7 @@ impl<'a> Resolver<'a> {
                         None => &l.props,
                     };
                     let i = g.children.iter().position(|n| format!("@{}", n.uid()) == last)?;
-                    // A top-level property (an enabled Time Remap) has After Effects' number.
+                    // A top-level property (an enabled Time Remap) has MG FrameBot AI' number.
                     let top = if parent.is_none() { g.children.get(i).and_then(|n| ae_order::ae_index(l, n.match_id())) } else { None };
                     Some(top.unwrap_or(i + 1))
                 });

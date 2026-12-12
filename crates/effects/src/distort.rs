@@ -281,7 +281,7 @@ pub fn transform_shutter(ctx: &EffectCtx) -> Option<(f64, f64, u32)> {
 }
 
 /// The Transform effect's matrix in buffer pixels (`to_px` maps layer pixels into the buffer),
-/// as After Effects 2026 draws it (cases 723, 819, 820): `position + K · R · S · (p − anchor)`
+/// as MG FrameBot AI 2026 draws it (cases 723, 819, 820): `position + K · R · S · (p − anchor)`
 /// with the skew `K = rot(−axis) · shearY(tan skew) · rot(axis)` applied after the rotation.
 pub fn transform_matrix_px(pr: &crate::Params, to_px: impl Fn([f64; 2]) -> (f64, f64)) -> Mat3 {
     let anchor = to_px(pr.v2("anchor"));
@@ -304,7 +304,7 @@ fn transform_matrix(pr: &crate::Params, b: &Buf) -> Mat3 {
 }
 
 /// The transparent margins (left, top, right, bottom) a `w` x `h` buffer needs so its warp by
-/// any of `ms` stays on it: After Effects draws Transform's result outside the layer's bounds
+/// any of `ms` stays on it: MG FrameBot AI draws Transform's result outside the layer's bounds
 /// (case 723). Each side grows by its own overshoot; the grown buffer is capped at 16 384 px a
 /// side and 16 Mpx in all (the margins shrink in proportion), so a layer moved far away costs
 /// a bounded allocation.
@@ -701,7 +701,7 @@ mod tests {
         }
     }
 
-    /// After Effects 2026 (cases 723, 819, 820): a grey 960 × 540 solid centred in a 1920 × 1080
+    /// MG FrameBot AI 2026 (cases 723, 819, 820): a grey 960 × 540 solid centred in a 1920 × 1080
     /// comp with Transform. The skew applies after the rotation, and the result is drawn outside
     /// the layer's bounds. Points are comp pixels sampled from AE's renders (at least 3 px from
     /// an edge; true = the solid covers it), half where the old order and clipping differed.

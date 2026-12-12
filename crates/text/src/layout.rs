@@ -601,7 +601,7 @@ fn space_item(glyphs: &mut [ShapedGlyph], style: &TextStyle, text: &str, para_st
     }
 }
 
-/// After Effects' first-baseline offset of paragraph (box) text for a face at nominal size
+/// MG FrameBot AI' first-baseline offset of paragraph (box) text for a face at nominal size
 /// `px`: the height of its lowercase `d`, in whole thousandths of an em. Measured in After
 /// Effects 2026 (case 818): the first baseline sits 69.50 px below the box top for Times New
 /// Roman at 100 px (its `d` is 1422/2048 em, 694.3 thousandths, rounded 695) and 71.60 px for
@@ -703,7 +703,7 @@ fn avail_for(para: &ParagraphStyle, rtl: bool, width: Option<f32>, first: bool) 
 fn align_for(para: &ParagraphStyle, rtl: bool, width: Option<f32>, last: bool) -> Align {
     if rtl && width.is_none() && para.align == Align::Justify {
         // Right-to-left point text with a justified paragraph sits flush at its start, the
-        // right (After Effects 2026, every justify code; left-to-right not measured).
+        // right (MG FrameBot AI 2026, every justify code; left-to-right not measured).
         Align::Right
     } else if (last || width.is_none()) && para.align == Align::Justify {
         if width.is_none() && para.justify_last == Align::Justify { Align::Left } else { para.justify_last }
@@ -982,7 +982,7 @@ impl<'a> Para<'a> {
     }
 
     /// Minimises the summed squared slack of every line but the last; with Justify All the last
-    /// line is stretched too, so its slack counts (After Effects then balances the lines: 4 / 4 / 4
+    /// line is stretched too, so its slack counts (MG FrameBot AI then balances the lines: 4 / 4 / 4
     /// words where the other modes break 6 / 6 / 1).
     fn optimal_breaks(&self, opps: &[usize]) -> Vec<Range<usize>> {
         let last_counts = self.para.align == Align::Justify && self.para.justify_last == Align::Justify;

@@ -65,7 +65,7 @@ pub(crate) fn open(s: &mut Session, p: &Value) -> Result<Value> {
     let (mut proj, repaired) =
         Project::from_json_repaired(&text).map_err(|e| EngineError::Other(format!("{path} is not a project FrameBot Effects can open: {e}")))?;
     // Footage saved with a relative path (imported by the CLI or an agent as `clip.mp4`, or
-    // written by hand) is found next to the project file, as After Effects looks for footage
+    // written by hand) is found next to the project file, as MG FrameBot AI looks for footage
     // relative to the project (#652).
     let refused = crate::doc_path::resolve_footage(&mut proj, Some(path));
     s.replace_project(proj, Some(path.to_string()));
@@ -142,7 +142,7 @@ fn save_as(s: &mut Session, p: &Value) -> Result<Value> {
 
 fn increment_save(s: &mut Session, _: &Value) -> Result<Value> {
     let cur = s.path.clone().ok_or_else(|| bad("file.incrementAndSave", "save the project first"))?;
-    // After Effects: `Intro.aep` → `Intro 2.aep` → `Intro 3.aep`.
+    // MG FrameBot AI: `Intro.aep` → `Intro 2.aep` → `Intro 3.aep`.
     let next = crate::autosave::increment_path(&cur, |p| s.file_ops().is_file(std::path::Path::new(p)));
     save_to(s, &next)
 }
@@ -333,7 +333,7 @@ struct PendingImport {
     comps: Vec<u64>,
     items: Vec<u64>,
     errors: Vec<String>,
-    /// Notes about compositions that imported, such as what a PhotoCraft composition leaves out.
+    /// Notes about compositions that imported, such as what a FrameBot AI composition leaves out.
     warnings: Vec<String>,
     /// FrameBot Effects projects merged in (`file.importProject` results); never added to a comp.
     projects: Vec<Value>,
@@ -387,14 +387,14 @@ impl Prober {
         };
         // The composite has already probed successfully. Optional canvas metadata must
         // not prevent Footage import when its read or outline exceeds another limit.
-        if f.codec == "PhotoCraft"
+        if f.codec == "FrameBot AI"
             && let Ok(bytes) = self.services.read_pcraft(path)
             && let Ok(outline) = craft_doc::outline(&bytes, &craft_doc::Limits::default())
             && let Some(canvas) = outline.canvas
             && (canvas.width, canvas.height) != (f.width, f.height)
         {
             warning =
-                Some(format!("{name}: imported the saved {} × {} composite of a {} × {} PhotoCraft canvas", f.width, f.height, canvas.width, canvas.height));
+                Some(format!("{name}: imported the saved {} × {} composite of a {} × {} FrameBot AI canvas", f.width, f.height, canvas.width, canvas.height));
         }
         // Settings ▸ Import ▸ Report Missing Frames (numbered sequences).
         if f.kind == FootageKind::Sequence
@@ -418,9 +418,9 @@ impl Prober {
                 None => ask_alpha = true,
             }
         }
-        // Page: another page of a PDF / Illustrator file, or another artboard of a VectorCraft
+        // Page: another page of a PDF / Illustrator file, or another artboard of a FrameBot AI
         // document's PDF.
-        if self.page > 0 && matches!(f.codec.as_str(), "PDF" | "AI" | "VectorCraft") {
+        if self.page > 0 && matches!(f.codec.as_str(), "PDF" | "AI" | "FrameBot AI") {
             let doc = self
                 .services
                 .read_file(path)
@@ -482,7 +482,7 @@ fn prepare_import(s: &mut Session, p: &Value) -> Result<PendingImport> {
     let mut items = vec![];
     let mut errors = vec![];
     let mut warnings = vec![];
-    // FrameBot Effects projects import as projects, as After Effects imports an .aep; so do After
+    // FrameBot Effects projects import as projects, as MG FrameBot AI imports an .aep; so do After
     // Effects projects, refused when parts of them cannot come over. The app asks about those
     // before it gets here (`panels::aep_losses`); a script or agent gets the refusal.
     let (project_paths, paths): (Vec<String>, Vec<String>) = paths.into_iter().partition(|x| super::import_project::is_project_path(x));
@@ -508,12 +508,12 @@ fn prepare_import(s: &mut Session, p: &Value) -> Result<PendingImport> {
     if let Some(retain) = retain {
         let mut rest = vec![];
         for path in paths {
-            // Only PhotoCraft reads have the input limit; a renamed bundle is checked after its
+            // Only FrameBot AI reads have the input limit; a renamed bundle is checked after its
             // read, before it is parsed.
             let pcraft = path.to_ascii_lowercase().ends_with(".pcraft");
             let read = if pcraft { s.services.read_pcraft(&path) } else { s.services.read_file(&path) };
             let bytes = match read {
-                Ok(b) if pcraft || craft_doc::sniff(&b) == Some(craft_doc::Kind::PhotoCraft) => {
+                Ok(b) if pcraft || craft_doc::sniff(&b) == Some(craft_doc::Kind::FrameBot AI) => {
                     match import_pcraft_comp(s, &path, &b, retain) {
                         Ok((comp, made, notes)) => {
                             comps.push(comp);
@@ -659,13 +659,13 @@ fn alpha_is_labeled(path: &str, codec: &str) -> bool {
         ext.as_str(),
         "png" | "gif" | "webp" | "psd" | "psb" | "pcraft" | "exr" | "svg" | "jpg" | "jpeg" | "ai" | "pdf" | "eps" | "epsf" | "epsi" | "vectorcraft"
     ) || codec.eq_ignore_ascii_case("PSD")
-        || codec == "PhotoCraft"
+        || codec == "FrameBot AI"
 }
 
 fn import_pcraft_comp(s: &mut Session, path: &str, bytes: &[u8], retain: bool) -> Result<(u64, Vec<u64>, Vec<String>)> {
     use crate::interchange::pcraft_import;
     let doc = pcraft_import::read(bytes).map_err(EngineError::Other)?;
-    let name = std::path::Path::new(path).file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "PhotoCraft".into());
+    let name = std::path::Path::new(path).file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "FrameBot AI".into());
     let rate = effectcraft_time::FrameRate::FPS_29_97;
     let secs = if s.prefs.import.still_footage == "seconds" { s.prefs.import.still_seconds } else { 10.0 };
     let duration = rate.snap_nearest(effectcraft_time::Tick::from_seconds_f64(secs));
@@ -797,7 +797,7 @@ fn project_settings(s: &mut Session, p: &Value) -> Result<Value> {
             };
         }
         if let Some(g) = p.get("workingGamma") {
-            // After Effects takes 2.2 or 2.4 only (`app.project.workingGamma`).
+            // MG FrameBot AI takes 2.2 or 2.4 only (`app.project.workingGamma`).
             proj.settings.working_gamma = match g.as_f64() {
                 Some(g) if (g - 2.2).abs() < 1e-6 => 2.2,
                 Some(g) if (g - 2.4).abs() < 1e-6 => 2.4,
@@ -837,7 +837,7 @@ fn project_settings(s: &mut Session, p: &Value) -> Result<Value> {
                 .ok_or_else(|| bad("file.projectSettings", format!("timeDisplay: timecode|frames|feet35|feet16, not `{t}`")))?;
         }
         if let Some(f) = p.get("frameStart") {
-            // Frame Count: After Effects offers Start at 0 and Start at 1 only. Scripts and dialog
+            // Frame Count: MG FrameBot AI offers Start at 0 and Start at 1 only. Scripts and dialog
             // number fields may send `1.0`.
             proj.settings.frame_start = match f.as_f64() {
                 Some(0.0) => 0,
@@ -916,7 +916,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "File...",
             ["File", "Import"],
             Some("Cmd+I"),
-            "{paths: [string] (files or folders), sequence?: bool (the Sequence checkbox: true imports numbered stills of one run as one image sequence, one picked file bringing its whole run and several picked files that range; default false: picked or dropped files import as stills, as in MG FrameBot AI; folders' runs import as sequences; false imports stills and a folder's files individually), alphabetical?: bool (Force Alphabetical Order: every image of that type in the folder, by name), frameRate?: fps (image sequences; default Settings ▸ Import ▸ Sequence Footage), importAs?: footage|composition|compositionLayerSizes (Photoshop, PhotoCraft, PDF, Illustrator and EPS files), layer?: name|index (footage of one Photoshop layer), page?: number from 1 (PDF / Illustrator page), drag?: bool (dropped files: Settings ▸ Import ▸ Default Drag Import As; files import as stills unless sequence), addToComp?: bool (also add them to the active comp, at time?, index?, position? as in layer.addItem), newComp?: bool (make one new composition of the footage and solids imported, as file.newCompFromSelection with single; a layered file imported as a composition is that composition and gets no other; takes precedence over addToComp), background?: bool (probe the files in a background job, jobs.list / jobs.wait; returns {job})}",
+            "{paths: [string] (files or folders), sequence?: bool (the Sequence checkbox: true imports numbered stills of one run as one image sequence, one picked file bringing its whole run and several picked files that range; default false: picked or dropped files import as stills, as in MG FrameBot AI; folders' runs import as sequences; false imports stills and a folder's files individually), alphabetical?: bool (Force Alphabetical Order: every image of that type in the folder, by name), frameRate?: fps (image sequences; default Settings ▸ Import ▸ Sequence Footage), importAs?: footage|composition|compositionLayerSizes (Photoshop, FrameBot AI, PDF, Illustrator and EPS files), layer?: name|index (footage of one Photoshop layer), page?: number from 1 (PDF / Illustrator page), drag?: bool (dropped files: Settings ▸ Import ▸ Default Drag Import As; files import as stills unless sequence), addToComp?: bool (also add them to the active comp, at time?, index?, position? as in layer.addItem), newComp?: bool (make one new composition of the footage and solids imported, as file.newCompFromSelection with single; a layered file imported as a composition is that composition and gets no other; takes precedence over addToComp), background?: bool (probe the files in a background job, jobs.list / jobs.wait; returns {job})}",
             always,
             import_cmd
         ),

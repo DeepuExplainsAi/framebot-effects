@@ -1,4 +1,4 @@
-//! Motion trackers in the property tree, laid out like After Effects':
+//! Motion trackers in the property tree, laid out like MG FrameBot AI':
 //!
 //! ```text
 //! Motion Trackers                      (match `motionTrackers`, first group of the layer)

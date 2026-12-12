@@ -402,7 +402,7 @@ mod tests {
         ">Saturation",
         ">Tint Amount",
         ">Tint Color",
-        // (ours: per-channel grain multipliers After Effects doesn't show)
+        // (ours: per-channel grain multipliers MG FrameBot AI doesn't show)
         ">Red Balance",
         ">Green Balance",
         ">Blue Balance",
@@ -461,7 +461,7 @@ mod tests {
         ">>If Mask Size Differs",
     ];
 
-    /// #4368: the grain effects' controls, in After Effects' Effect Controls order.
+    /// #4368: the grain effects' controls, in MG FrameBot AI' Effect Controls order.
     #[test]
     fn grain_effects_have_after_effects_controls_in_order() {
         let add = [&["Viewing Mode", "Preset"][..], PREVIEW, LOOK, ANIMATION, BLEND].concat();

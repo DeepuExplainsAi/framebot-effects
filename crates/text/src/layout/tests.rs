@@ -440,7 +440,7 @@ fn named_instance_sets_the_base_variations() {
     assert!(inter.glyphs.iter().all(|g| g.variations == 0));
 }
 
-/// After Effects 2026 (case 818): box text's first baseline is the `d` height (in whole
+/// MG FrameBot AI 2026 (case 818): box text's first baseline is the `d` height (in whole
 /// thousandths of an em) below the box top, at the nominal size also for superscript, whose
 /// glyphs are then raised. FrameBot Effects used the font ascent of the drawn size (plus the
 /// superscript rise): 89.1 px instead of 69.5 for Times New Roman at 100 px, and the
@@ -459,7 +459,7 @@ fn box_text_first_baseline_is_the_d_height_as_after_effects() {
         assert!((l.lines[0].baseline - em * size).abs() < 1e-3, "{family}: {} vs {}", l.lines[0].baseline, em * size);
         assert!(l.lines[0].baseline < l.lines[0].ascent, "{family}: below the full ascent");
     }
-    // After Effects' numbers, where the real fonts are installed.
+    // MG FrameBot AI' numbers, where the real fonts are installed.
     for (family, ae_normal) in [("Times New Roman", 69.5008f32), ("Arial", 71.5988)] {
         let r = fonts::resolve(family, "Regular");
         if fonts::face(r.face).info.family != family {
@@ -499,7 +499,7 @@ fn a_short_d_falls_back_to_the_font_ascent() {
     }
 }
 
-/// After Effects 2026 (EXPORTER t6): with Justify All and the every-line composer, a box that
+/// MG FrameBot AI 2026 (EXPORTER t6): with Justify All and the every-line composer, a box that
 /// the other justifications break into lines of 6, 6 and 1 words breaks 4 / 4 / 4, so the
 /// stretched last line is not a lone word; word positions then match AE to 1 px.
 #[test]
@@ -516,7 +516,7 @@ fn justify_all_balances_the_lines_with_the_every_line_composer() {
     assert!(hi - lo <= 1, "Justify All balances the lines: {wa:?} (left-justified: {wl:?})");
 }
 
-/// After Effects 2026 (EXPORTER read-back t7): right-to-left point text with any justified
+/// MG FrameBot AI 2026 (EXPORTER read-back t7): right-to-left point text with any justified
 /// code (justify last left / centre / right, justify all) sits flush right at its anchor, as
 /// right-aligned text does.
 #[test]

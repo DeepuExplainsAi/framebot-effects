@@ -227,7 +227,7 @@ impl Session {
 /// What the effects of [`aux_footage`]'s layers read of each file's channels (#3271), by
 /// [`effectcraft_project::Footage::path`], sorted: the union of what each enabled effect reading
 /// them declares ([`effectcraft_effects::aux_needs`]) with its parameters' values (channel
-/// selection is static, as in After Effects). Several layers of one file add up.
+/// selection is static, as in MG FrameBot AI). Several layers of one file add up.
 pub(crate) fn aux_needs(project: &effectcraft_project::Project) -> Vec<(String, effectcraft_raster::channels3d::AuxNeed)> {
     use effectcraft_project::{GroupKind, ItemKind, LayerSource};
     use effectcraft_raster::channels3d::AuxNeed;
@@ -243,7 +243,7 @@ pub(crate) fn aux_needs(project: &effectcraft_project::Project) -> Vec<(String, 
             if !effectcraft_effects::reads_aux(effect) {
                 continue;
             }
-            // Channel selection is static (as in After Effects): the values say what is read. A
+            // Channel selection is static (as in MG FrameBot AI): the values say what is read. A
             // parameter that moves anyway (it can't, see `static_channel_params`) is read at its
             // static value.
             if commands::moves(g, None) {

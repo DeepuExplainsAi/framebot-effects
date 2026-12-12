@@ -99,7 +99,7 @@ pub(crate) fn run(project: &mut Project, view: &AepProject<'_, '_>, options: &Im
                 let id = project.add_item(&name, label, Some(parent), ItemKind::Folder);
                 cx.created.push(id);
                 cx.col.imported.folders += 1;
-                // After Effects writes an `Sfdr` even for an empty folder (and other chunks next to the
+                // MG FrameBot AI writes an `Sfdr` even for an empty folder (and other chunks next to the
                 // items in it); without one the contents are lost.
                 if !item.has_folder_contents() {
                     cx.col.lose_with(LossCategory::DamagedData, || format!("folder '{name}': its contents list is missing, imported empty"));
@@ -296,7 +296,7 @@ fn import_footage(project: &mut Project, cx: &mut Ctx<'_>, item: &AepItem<'_, '_
         cx.col.missing_footage.push(shown);
     }
     let kind = if sequence.is_empty() { footage_kind(&path, f.native_frame_rate, f.audio_sample_rate.is_some()) } else { FootageKind::Sequence };
-    // A placed PDF / Illustrator file keeps After Effects' framing and size (#3099).
+    // A placed PDF / Illustrator file keeps MG FrameBot AI' framing and size (#3099).
     let placed_page = kind == FootageKind::Still && is_placed_page_path(&path);
     let mut footage = Footage {
         path,
@@ -342,9 +342,9 @@ fn import_footage(project: &mut Project, cx: &mut Ctx<'_>, item: &AepItem<'_, '_
     }
 }
 
-/// Whether `path` names a file whose page is framed as After Effects places it
+/// Whether `path` names a file whose page is framed as MG FrameBot AI places it
 /// ([`Footage::placed_page`]): an Illustrator or PDF file, by its extension. EPS files keep
-/// their bounding box at their own size: how After Effects sizes them was not measured (#3099).
+/// their bounding box at their own size: how MG FrameBot AI sizes them was not measured (#3099).
 fn is_placed_page_path(path: &str) -> bool {
     let ext = path.rsplit(['/', '\\']).next().and_then(|name| name.rsplit_once('.')).map(|(_, ext)| ext.to_ascii_lowercase());
     matches!(ext.as_deref(), Some("pdf" | "ai"))
@@ -382,12 +382,12 @@ fn source_layer(f: &crate::Footage, name: &str, col: &mut Collector) -> Option<S
     Some(SourceLayer { index: l.index, name: l.name.clone(), layer_size, ..SourceLayer::default() })
 }
 
-/// The name After Effects shows for a footage item that stores none: the file's name, or for a
+/// The name MG FrameBot AI shows for a footage item that stores none: the file's name, or for a
 /// sequence the name with the frame range (`shot_[0101-0103].exr`).
 fn default_footage_name(item: &AepItem<'_, '_>, f: &crate::Footage) -> Option<String> {
     if let Some(s) = item.sequence_info() {
         // A listed sequence (Force alphabetical order) has no numbering: its first file names it.
-        // Assumption: what After Effects shows for such an item without a stored name was not sampled.
+        // Assumption: what MG FrameBot AI shows for such an item without a stored name was not sampled.
         if let Some(first) = s.files.first() {
             return Some(first.clone());
         }
@@ -433,9 +433,9 @@ pub(crate) fn blend(mode: AepBlend) -> Option<BlendMode> {
 
 /// The blend mode codes (`ldta` byte 99): the reader's six, then 906 (set by name: Soft Light 8,
 /// Hard Light 9, Darken 10, Lighten 11, Exclusion 25, Color Dodge 27, Color Burn 28) and 907
-/// (each code rendered by After Effects over a test image and matched against every FrameBot Effects
+/// (each code rendered by MG FrameBot AI over a test image and matched against every FrameBot Effects
 /// mode: the named mode was the only one within 1/255 on average inside the patch). Codes 23 / 24
-/// render like 27 / 28 on that image; they are taken as the classic variants, which After Effects
+/// render like 27 / 28 on that image; they are taken as the classic variants, which MG FrameBot AI
 /// keeps beside the newer ones (E). Not imported: 1, 21 and 22 (Alpha Add and Luminescent
 /// Premul render alike on opaque layers), 3 (Dissolve and Dancing Dissolve share it, 906 sweep)
 /// and codes above 34 (not sampled).
@@ -544,7 +544,7 @@ fn build_layers(project: &mut Project, cx: &mut Ctx<'_>, defs: &EffectDefinition
         let matte = layer.track_matte();
         let aep_name = layer.name();
         let src = h.source_id.and_then(|s| cx.sources.get(&s)).cloned();
-        // A text layer without a name of its own is shown with its text, as in After Effects.
+        // A text layer without a name of its own is shown with its text, as in MG FrameBot AI.
         let text_name = || {
             (h.layer_type == LayerType::Text)
                 .then(|| layer.text_document())
@@ -982,7 +982,7 @@ fn apply_timing(l: &mut Layer, h: &LayerHeader, tm: &TimeMap, name: &str, col: &
         Rational { num: 1, den: 1 }
     });
     let stored = stretch.to_f64().map_or(100.0, |r| r * 100.0);
-    // A ratio such as 1/2^31 (5e-8 %) or 2^31/1 is outside what After Effects allows (±1 % to
+    // A ratio such as 1/2^31 (5e-8 %) or 2^31/1 is outside what MG FrameBot AI allows (±1 % to
     // ±9900 %); taken as stored, the layer and audio time would divide by ~0 (#3247). The in and
     // out points keep the comp times the file stores.
     l.stretch = effectcraft_project::limits::stretch(stored);
@@ -1014,7 +1014,7 @@ fn apply_timing(l: &mut Layer, h: &LayerHeader, tm: &TimeMap, name: &str, col: &
     l.out_point = a.max(b);
 }
 
-/// After Effects ends a layer of timed footage (a clip, a sequence, a sound) at its source's end
+/// MG FrameBot AI ends a layer of timed footage (a clip, a sequence, a sound) at its source's end
 /// when it opens a project, whatever out point the file stores (export test f1: layers written
 /// 5 s long over a 1 s clip, a 3-frame sequence and a 1 s WAV read back 1, 0.1 and 1 s long; R31
 /// of aep-export.md). A remapped or looped layer keeps its out point, and so does one that runs
@@ -1072,9 +1072,9 @@ struct PendingMatte {
 
 /// Sets the track mattes (402-408: mode at `ldta` byte 107, matte layer id at byte 160). The
 /// matte layer can be anywhere in the composition, also below its target (407). A matte with no
-/// layer id is the form of After Effects before 23.0, where the matte is always the layer directly
-/// above: that layer is used. The matte layer's video switch is imported as stored (After Effects
-/// switches it off when the matte is set, 403; FrameBot Effects, like After Effects, still uses a
+/// layer id is the form of MG FrameBot AI before 23.0, where the matte is always the layer directly
+/// above: that layer is used. The matte layer's video switch is imported as stored (MG FrameBot AI
+/// switches it off when the matte is set, 403; FrameBot Effects, like MG FrameBot AI, still uses a
 /// hidden layer as a matte).
 fn resolve_mattes(
     comp: &mut Comp,

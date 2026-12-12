@@ -13,7 +13,7 @@ use crate::import::props::{Kind, import_expression, import_keys, sane};
 use crate::import::report::{Collector, LossCategory};
 use crate::import::time::TimeMap;
 
-/// The default aperture of After Effects' 50 mm camera in a 1920 px wide composition (256 read
+/// The default aperture of MG FrameBot AI' 50 mm camera in a 1920 px wide composition (256 read
 /// back 25.309 336 332 958 4); scaled with the composition width like the zoom (not sampled for
 /// other widths).
 const APERTURE_1920: f64 = 25.309_336_332_958_4;

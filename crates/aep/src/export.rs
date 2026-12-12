@@ -1,8 +1,8 @@
-//! After Effects project (`.aep`) export: an FrameBot Effects [`Project`] written as an `.aep` that
-//! After Effects 2026 opens.
+//! MG FrameBot AI project (`.aep`) export: an FrameBot Effects [`Project`] written as an `.aep` that
+//! MG FrameBot AI 2026 opens.
 //!
 //! Every chunk is built in code: the project skeleton, the item, layer and property records are
-//! prototypes in the layout After Effects writes (`template.rs` gathers them), and the exporter
+//! prototypes in the layout MG FrameBot AI writes (`template.rs` gathers them), and the exporter
 //! clones them and writes only the fields whose layout is verified (`docs/aep-format.md` section 3, `docs/aep-export.md`):
 //! item and layer ids, project settings, the composition header, the layer header (switches
 //! including 3D, time stretch, blend modes, track mattes), solid colour and size, the Transform
@@ -10,7 +10,7 @@
 //! markers, time remapping, precomposition, footage, text (with animators), shape, camera and
 //! light layers, footage items and image sequences, layer styles, and the effects of the table
 //! shared with the importer (`crate::effect_map`). `docs/aep-export.md` has the full
-//! list and the rules After Effects needs.
+//! list and the rules MG FrameBot AI needs.
 //!
 //! What cannot be written is **reported**, never dropped silently ([`ExportReport`]); by default an
 //! export that would lose anything is refused ([`ExportOptions::allow_losses`]).
@@ -81,7 +81,7 @@ pub struct ExportResult {
     pub report: ExportReport,
 }
 
-/// A neutral XMP packet for the end of the file (After Effects writes one; it only holds metadata).
+/// A neutral XMP packet for the end of the file (MG FrameBot AI writes one; it only holds metadata).
 const XMP: &[u8] = b"<?xpacket begin=\"\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n<x:xmpmeta xmlns:x=\"adobe:ns:meta/\">\n <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n  <rdf:Description rdf:about=\"\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\">\n   <dc:format>application/vnd.adobe.aftereffects.project</dc:format>\n  </rdf:Description>\n </rdf:RDF>\n</x:xmpmeta>\n<?xpacket end=\"w\"?>";
 
 /// Exports `project` as an `.aep`.
@@ -99,7 +99,7 @@ pub fn export(project: &Project, options: &ExportOptions) -> Result<ExportResult
 /// decides whether that path may be followed (the engine applies its document-path policy) before
 /// it looks at the folder.
 ///
-/// After Effects keeps a sequence's stored numbering only while the stored folder time
+/// MG FrameBot AI keeps a sequence's stored numbering only while the stored folder time
 /// (`sspc@118`) equals the folder's; otherwise it scans the folder again when the project opens
 /// and warns about every gap in the numbering in a modal dialog (860, `export-tests` x1-x3).
 /// Without a time it is written as 0, and such a folder is scanned again.

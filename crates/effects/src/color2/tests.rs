@@ -60,7 +60,7 @@ fn curves_midpoint_brightens() {
     assert!((red.data[0][0] - 1.0).abs() < 1e-4 && (red.data[0][1] - 0.5).abs() < 1e-6);
 }
 
-/// After Effects 2026, 32 bpc project, Levels (Individual Controls) with RGB Input Black 0.1,
+/// MG FrameBot AI 2026, 32 bpc project, Levels (Individual Controls) with RGB Input Black 0.1,
 /// Input White 0.9, Gamma 1.5, Output Black 0.05, Output White 0.95, Red Gamma 0.8, Green
 /// Input White 0.8, Blue Output Black 0.2, both clips "Off for 32 bpc Color", on grey steps:
 /// the channel controls run first, nothing clips (8-bit captures clamp the results).
@@ -117,7 +117,7 @@ fn levels_ic_matches_after_effects_in_32_bpc() {
     assert!((clipped.get(0, 0)[0] - 0.05).abs() < 1e-5, "{:?}", clipped.get(0, 0));
 }
 
-/// After Effects 2026 (cases 962 / 963): Curves through RGB (0,0) (125,199)
+/// MG FrameBot AI 2026 (cases 962 / 963): Curves through RGB (0,0) (125,199)
 /// (255,255) and Red (0,0) (128,44) (255,255) on grey steps 0..255, 8-bit results.
 #[test]
 fn curves_follow_a_natural_spline_as_in_after_effects() {
@@ -270,7 +270,7 @@ fn levels_ic_clip_popups() {
     assert!(run("ec.color.levelsic", &img, &off).data[0][0] > 1.5);
 }
 
-/// #3487-#3491: over After Effects' valid ranges (levels ±10000, gamma from 0) the output stays
+/// #3487-#3491: over MG FrameBot AI' valid ranges (levels ±10000, gamma from 0) the output stays
 /// finite: gamma 0 renders as 0.01, whose curve on an HDR value overflows `f32` unbounded.
 #[test]
 fn levels_ic_stays_finite_over_the_whole_range() {

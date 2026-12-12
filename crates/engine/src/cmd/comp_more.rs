@@ -142,7 +142,7 @@ fn scale_prop_z(pr: &mut effectcraft_project::Property, f: f64) {
     }
 }
 
-/// Scale Composition (After Effects ships it as File ▸ Scripts ▸ Scale Composition.jsx): the comp
+/// Scale Composition (MG FrameBot AI ships it as File ▸ Scripts ▸ Scale Composition.jsx): the comp
 /// and its contents grow or shrink by one factor, keys included, in one undo step. Layers whose
 /// parent has a Scale follow that parent; everything else scales its Position (and Point of
 /// Interest) and Scale. Anchor Point, masks, shapes and effects live in layer space and follow the
@@ -289,7 +289,7 @@ fn save_frame(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(json!({"path": path, "width": img.width, "height": img.height, "time": t.seconds()}))
 }
 
-/// Composition ▸ Copy Frame to Clipboard (After Effects 26.3): render the frame as Save Frame As
+/// Composition ▸ Copy Frame to Clipboard (MG FrameBot AI 26.3): render the frame as Save Frame As
 /// ▸ File does and hand it to the frontend, which puts it on the system clipboard.
 fn copy_frame(s: &mut Session, p: &Value) -> Result<Value> {
     let cid = comp_id(s, p)?;

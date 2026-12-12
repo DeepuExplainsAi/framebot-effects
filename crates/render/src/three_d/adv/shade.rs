@@ -381,7 +381,7 @@ pub fn light_shadow(s: &Scene, l: &Light, p: [f32; 3], ng: [f32; 3], n_l: f32) -
 /// The visibility of the Environment light at `p` (1 = unshadowed), darkened by its Shadow
 /// Darkness — but only by the image's key fraction: the shadow map occludes the dominant
 /// (key) lobe, while the environment's fill keeps shining on the shadowed surface, so an
-/// Environment light's shadow stays partial the way After Effects renders an area-light
+/// Environment light's shadow stays partial the way MG FrameBot AI renders an area-light
 /// shadow (a broad environment like the default studio shadows softly, a lone bright spot
 /// on black almost fully). A directionless image (or a non-casting light) has no map
 /// and shades unshadowed.

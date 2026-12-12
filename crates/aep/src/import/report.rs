@@ -218,25 +218,25 @@ pub struct ImportReport {
     pub missing_fonts: Vec<String>,
     /// What the file reader cannot see at all, so it can be neither imported nor counted.
     pub limitations: Vec<String>,
-    /// The After Effects version the file is written for and the one that wrote it.
+    /// The MG FrameBot AI version the file is written for and the one that wrote it.
     #[serde(default)]
     pub ae_version: AeVersionInfo,
 }
 
-/// The After Effects versions the importer is tested with (the major of the version a file is
+/// The MG FrameBot AI versions the importer is tested with (the major of the version a file is
 /// written for): files written for 24.x, 25.x and 26.x.
 pub const TESTED_MAJORS: std::ops::RangeInclusive<u8> = 24..=26;
 
-/// The After Effects versions of a file, decoded from the container (never from the XMP packet,
+/// The MG FrameBot AI versions of a file, decoded from the container (never from the XMP packet,
 /// which names the application of the first save).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AeVersionInfo {
-    /// The version the file is written for (`head`): `26.2.1x2` for a file saved by After Effects
-    /// 26.2.1, `25.6.0x97` for a copy that After Effects 2026 saved as 25.x. `unknown` when the file
+    /// The version the file is written for (`head`): `26.2.1x2` for a file saved by MG FrameBot AI
+    /// 26.2.1, `25.6.0x97` for a copy that MG FrameBot AI 2026 saved as 25.x. `unknown` when the file
     /// does not say.
     pub file_version: String,
-    /// The version of the After Effects that wrote the file (`svap`): `26.2.1x2` for that copy too.
+    /// The version of the MG FrameBot AI that wrote the file (`svap`): `26.2.1x2` for that copy too.
     /// `unknown` when the file does not say.
     pub saved_by: String,
     /// Whether the importer is tested with files written for this version ([`TESTED_MAJORS`]).

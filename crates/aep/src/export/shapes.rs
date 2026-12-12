@@ -4,13 +4,13 @@
 //! group transform, with keys and expressions on their properties.
 //!
 //! The layer block is the shape layer of 519 with its contents removed; every item is the item
-//! of 519 or 731 (all at After Effects' defaults, no value records) or the path item of 240, and
-//! every property that differs from After Effects' default (or carries keys or an expression)
-//! gets a value record, in After Effects' order (a record only for a non-default value, P.5):
+//! of 519 or 731 (all at MG FrameBot AI' defaults, no value records) or the path item of 240, and
+//! every property that differs from MG FrameBot AI' default (or carries keys or an expression)
+//! gets a value record, in MG FrameBot AI' order (a record only for a non-default value, P.5):
 //! sizes and positions in pixels relative to the layer, colours `[A, R, G, B]` 0..255,
 //! opacities, percentages and the group scale in percent, popups 1-based (fill rule 455, line
 //! cap / join 239, trim type 469, polystar type 331, merge type 707, offset line join 710),
-//! angles in degrees. A record is the record After Effects wrote for the property in a
+//! angles in degrees. A record is the record MG FrameBot AI wrote for the property in a
 //! one-change case, else the record of its property's type (R46): over the corpus every shape
 //! value record of a type has the same bytes but for its match name, the time scale and, for
 //! sliders, the slider range in `tdum` / `tduM` (0..100 for every slider but Skew -85..85 and
@@ -111,7 +111,7 @@ const POINT: RecKind = RecKind { proto: "ADBE Vector Ellipse Position", range: N
 const SIZE: RecKind = RecKind { proto: "ADBE Vector Scale", range: Some((-32_000.0, 32_000.0)), layout: Layout::Size };
 const COLOR: RecKind = RecKind { proto: "ADBE Vector Fill Color", range: None, layout: Layout::Color };
 
-/// Every property the exporter writes, in After Effects' order within an item (455, 464, 239,
+/// Every property the exporter writes, in MG FrameBot AI' order within an item (455, 464, 239,
 /// 331, 332, 828, 709), with its record type (sampled: 451-471, 238-242, 331, 332, 468, 469,
 /// 473-477, 707-710, 828; Offset Paths' Miter Limit, the Repeater's Offset, Composite, Anchor and
 /// Start Opacity are not sampled and take the type of their kind, E).
@@ -182,7 +182,7 @@ impl ShapeProtos {
         self.items.iter().find(|(n, _)| n == name).map(|(_, c)| c.clone()).ok_or_else(|| tpl("shape item prototype missing"))
     }
 
-    /// The static value record of `name`: the one After Effects wrote for it in a one-change
+    /// The static value record of `name`: the one MG FrameBot AI wrote for it in a one-change
     /// case, else the record of its type (R46).
     fn record(&self, name: &'static str) -> R<[Chunk<'static>; 2]> {
         if let Some((_, c)) = self.records.iter().find(|(n, _)| n == name) {
@@ -246,14 +246,14 @@ fn colour_beyond(p: &Property, keyed: bool) -> bool {
     if keyed { p.keys.iter().any(|k| beyond(&k.value)) } else { beyond(&p.value) }
 }
 
-/// Whether a colour that is written has an alpha other than 1 (a colour property of After Effects
+/// Whether a colour that is written has an alpha other than 1 (a colour property of MG FrameBot AI
 /// has no alpha): the keys of an animated property, else the static value.
 fn colour_alpha(p: &Property, keyed: bool) -> bool {
     let alpha = |v: &Value| matches!(v, Value::Color(c) if c[3].is_finite() && (c[3] - 1.0).abs() > 1e-9);
     if keyed { p.keys.iter().any(|k| alpha(&k.value)) } else { alpha(&p.value) }
 }
 
-/// A popup stored 1-based (FrameBot Effects's items in After Effects' order).
+/// A popup stored 1-based (FrameBot Effects's items in MG FrameBot AI' order).
 pub(crate) fn c_popup(v: &Value) -> Option<Vec<f64>> {
     match v {
         Value::Enum(e) => Some(vec![f64::from(*e) + 1.0]),
@@ -418,7 +418,7 @@ fn stroke_common(r: &mut Records, g: &PropGroup, w: &str, cx: &mut ShCx<'_>) {
     rec(r, g, ("ADBE Vector Stroke Line Cap", "cap"), c_popup, &[1.0], w, cx);
     rec(r, g, ("ADBE Vector Stroke Line Join", "join"), c_popup, &[1.0], w, cx);
     rec(r, g, ("ADBE Vector Stroke Miter Limit", "miter"), c_scalar, &[4.0], w, cx);
-    // Dashes, a taper or a wave change the stroke (After Effects' defaults: no dash, no taper
+    // Dashes, a taper or a wave change the stroke (MG FrameBot AI' defaults: no dash, no taper
     // length, no wave amount).
     let nonzero = |sub: &str, ids: &[&str]| {
         g.sub(sub).is_some_and(|s| s.props().any(|p| ids.iter().any(|i| p.match_id.starts_with(i)) && matches!(p.value, Value::Scalar(v) if v != 0.0)))
@@ -509,7 +509,7 @@ pub(crate) fn plan_contents(contents: &PropGroup, what: &str, depth: usize, cx: 
                 rec(&mut r, g, ("ADBE Vector Ellipse Position", "position"), c_point, &[0.0, 0.0], &w, cx);
                 "ADBE Vector Shape - Ellipse"
             }
-            // Polystar (104, 331, 473-477): After Effects' defaults are a 5-point star with radii
+            // Polystar (104, 331, 473-477): MG FrameBot AI' defaults are a 5-point star with radii
             // 100 / 50 (519).
             "star" => {
                 rec(&mut r, g, ("ADBE Vector Star Type", "type"), c_popup, &[1.0], &w, cx);
@@ -568,7 +568,7 @@ pub(crate) fn plan_contents(contents: &PropGroup, what: &str, depth: usize, cx: 
                 rec(&mut r, g, ("ADBE Vector Offset Line Join", "join"), c_popup, &[1.0], &w, cx);
                 rec(&mut r, g, ("ADBE Vector Offset Miter Limit", "miter"), c_scalar, &[4.0], &w, cx);
                 rec(&mut r, g, ("ADBE Vector Offset Copies", "copies"), c_scalar, &[1.0], &w, cx);
-                // FrameBot Effects offsets copy i by Amount x (i + 1 + copyOffset), After Effects by
+                // FrameBot Effects offsets copy i by Amount x (i + 1 + copyOffset), MG FrameBot AI by
                 // Amount x (i + Copy Offset) (826-828): Copy Offset = copyOffset + 1, the
                 // importer's inverse.
                 rec(&mut r, g, ("ADBE Vector Offset Copy Offset", "copyOffset"), c_copy_offset, &[1.0], &w, cx);

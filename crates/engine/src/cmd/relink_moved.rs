@@ -1,4 +1,4 @@
-//! Relinking footage that moved together (gaps.md G4; After Effects' Replace Footage on a missing
+//! Relinking footage that moved together (gaps.md G4; MG FrameBot AI' Replace Footage on a missing
 //! file, which then finds the other missing files in the same place). Searching a folder for
 //! compatible files is `file.relinkFootage` ([`super::relink`]).
 //!

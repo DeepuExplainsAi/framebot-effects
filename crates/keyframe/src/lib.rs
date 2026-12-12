@@ -1,4 +1,4 @@
-//! Animated values with After Effects keyframe semantics.
+//! Animated values with MG FrameBot AI keyframe semantics.
 //!
 //! * **Temporal** interpolation between two keys is linear, Bezier or hold. Bezier eases are given
 //!   per dimension as *speed* (value units per second) and *influence* (fraction of the segment's
@@ -58,7 +58,7 @@ impl Ease {
 }
 
 /// Influence of a linear key side in a segment whose other side is eased: the side keeps the
-/// segment's average speed with a 16.67 % influence, as After Effects shows it in the Keyframe
+/// segment's average speed with a 16.67 % influence, as MG FrameBot AI shows it in the Keyframe
 /// Velocity dialog and evaluates it (time-remap read-backs: a bezier-out (speed 0, 50 %) into a
 /// linear-in from 3.5 to 0.5 over 2 s gives 3.290 at a quarter and 2.657 at half of the segment).
 pub const LINEAR_SIDE_INFLUENCE: f64 = 1.0 / 6.0;
@@ -344,7 +344,7 @@ fn v3(v: &Value) -> [f64; 3] {
     v.as_vec3()
 }
 
-/// Auto-Bezier spatial tangents for key `i`, as After Effects computes them (Catmull-Rom): the out
+/// Auto-Bezier spatial tangents for key `i`, as MG FrameBot AI computes them (Catmull-Rom): the out
 /// tangent is a sixth of the way from the previous key to the next, the in tangent its mirror, and
 /// key times play no part. An end key uses its one neighbour, so the path leaves the first key
 /// and enters the last one toward the neighbouring key instead of with no tangent.
@@ -377,7 +377,7 @@ fn tangents_of<K: Borrow<Keyframe>>(keys: &[K], i: usize) -> ([f64; 3], [f64; 3]
 /// Spatial tangents of key `i` as motion-path handles: [`spatial_tangents`], with a side that
 /// has none but a neighbour (a key whose stored tangents are zero, as on a straight path) pointing
 /// where the path leaves the key, toward the segment's next control point, a third of the way to
-/// the neighbouring key. After Effects shows Bezier handles there to drag the path into a curve.
+/// the neighbouring key. MG FrameBot AI shows Bezier handles there to drag the path into a curve.
 pub fn spatial_handles(keys: &[Keyframe], i: usize) -> ([f64; 3], [f64; 3]) {
     let (mut tin, mut tout) = spatial_tangents(keys, i);
     let Some(p) = keys.get(i).map(|k| v3(&k.value)) else { return (tin, tout) };
@@ -466,7 +466,7 @@ pub fn spatial_segment_length(keys: &[Keyframe], i: usize) -> f64 {
 
 /// Re-time roving keyframes: each run of roving keys between two fixed (non-roving) keys gets
 /// times proportional to the motion-path length, so the layer moves through them at one
-/// constant speed (After Effects' "Rove Across Time"). The first and last keys never rove.
+/// constant speed (MG FrameBot AI' "Rove Across Time"). The first and last keys never rove.
 /// Returns true when any key time changed. Key order is preserved.
 pub fn retime_roving(keys: &mut [Keyframe], spatial: bool) -> bool {
     let n = keys.len();
@@ -593,7 +593,7 @@ fn evaluate_active<K: Borrow<Keyframe>>(keys: &[K], t: Tick, spatial: bool) -> O
     Some(segment_value_of(keys, i, t, spatial))
 }
 
-/// Evaluate keyed 3D Orientation at `t` as After Effects does: the temporal ease gives the
+/// Evaluate keyed 3D Orientation at `t` as MG FrameBot AI does: the temporal ease gives the
 /// progress through each segment, and the rotation moves along the shortest arc between the two
 /// keys ([`effectcraft_geom::orientation_slerp`]) instead of blending each angle. Speeds are
 /// degrees per second along that arc. Values other than 3D vectors evaluate as [`evaluate`].

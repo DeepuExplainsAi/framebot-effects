@@ -2,7 +2,7 @@
 //! group, through the shared table [`crate::style_map`].
 //!
 //! A style is imported when its switch group is applied (`tdsb` 1). Every parameter starts at
-//! After Effects' default (not FrameBot Effects's: Use Global Light is off there), then the stored
+//! MG FrameBot AI' default (not FrameBot Effects's: Use Global Light is off there), then the stored
 //! records, keys and expressions are applied. Global Light Angle / Altitude are one setting per
 //! composition in FrameBot Effects: they land on the layer's Blending Options and the composition
 //! adopts them afterwards ([`effectcraft_project::styles::sync_comp`]). Not imported, reported:
@@ -50,7 +50,7 @@ fn key_kind(conv: StyleConv) -> Option<Kind> {
     }
 }
 
-/// One parameter: the default (After Effects'), then the record if there is one.
+/// One parameter: the default (MG FrameBot AI'), then the record if there is one.
 fn import_param(spec: &StyleParam, full: &str, node: Option<PropNode<'_, '_>>, prop: &mut EcProp, tm: &TimeMap, what: &str, col: &mut Collector) {
     if spec.conv == StyleConv::Gradient {
         if node.is_some() {
@@ -171,7 +171,7 @@ enum Held {
 
 /// Whether `g` or a group below it (to a bounded depth) stores a property. A non-empty group at
 /// the depth limit is not looked into: it counts as [`Held::TooDeep`] (reported), not as empty;
-/// After Effects nests Blending Options two levels deep.
+/// MG FrameBot AI nests Blending Options two levels deep.
 fn holds_values(g: &AepGroup<'_, '_>, depth: usize) -> Held {
     if depth >= MAX_HELD_DEPTH {
         return if g.entries().is_empty() { Held::Nothing } else { Held::TooDeep };

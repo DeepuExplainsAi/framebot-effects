@@ -77,7 +77,7 @@ fn select_all(s: &mut Session, _: &Value) -> Result<Value> {
 fn deselect_all(s: &mut Session, _: &Value) -> Result<Value> {
     // A deselected layer never keeps an open text edit: commit it first, exactly as `text.endEdit`,
     // so every route — menu, shortcut, script, MCP — leaves one final state. An empty Type-tool
-    // layer survives, as it does in After Effects.
+    // layer survives, as it does in MG FrameBot AI.
     super::text_edit::end_edit(s, &Value::Null)?;
     s.state.selected_layers.clear();
     s.state.selected_props.clear();
@@ -206,7 +206,7 @@ fn delete_selection(s: &mut Session, p: &Value) -> Result<Option<Value>> {
         return Ok(Some(s.execute("text.delete", json!({}))?));
     }
     // Time Remap selected (its name, which selects all its keys) → time remapping off, not the
-    // layer (After Effects).
+    // layer (MG FrameBot AI).
     if no_layers {
         let remapped = super::layer_time::selected_time_remap(s);
         if !remapped.is_empty() {
@@ -242,7 +242,7 @@ fn delete_selection(s: &mut Session, p: &Value) -> Result<Option<Value>> {
 
 /// Removes layers `ids` from comp `cid` in one undoable step, and clears what referred to them.
 fn clear_layers(s: &mut Session, cid: ItemId, ids: &[LayerId]) -> Result<()> {
-    // Children of deleted layers are unparented where they are (like After Effects).
+    // Children of deleted layers are unparented where they are (like MG FrameBot AI).
     let comp = s.project.comp(cid).ok_or(crate::EngineError::NoComp)?;
     let orphans: Vec<LayerId> = comp.layers.iter().filter(|l| !ids.contains(&l.id) && l.parent.is_some_and(|p| ids.contains(&p))).map(|l| l.id).collect();
     let fixes = super::layer::parent_fixes(s, cid, &orphans, None);
@@ -337,7 +337,7 @@ fn copy(s: &mut Session, p: &Value) -> Result<Value> {
     let (cid, ids) = layers_p(s, p)?;
     s.state.clip_is_keys = false;
     let comp = s.project.comp(cid).ok_or(crate::EngineError::NoComp)?;
-    // In selection order, not stack order: After Effects pastes the first layer selected on top.
+    // In selection order, not stack order: MG FrameBot AI pastes the first layer selected on top.
     let mut layers: Vec<Layer> = vec![];
     for id in &ids {
         if !layers.iter().any(|l| l.id == *id)
@@ -629,7 +629,7 @@ fn paste(s: &mut Session, p: &Value) -> Result<Value> {
         let mut next = proj.next_id;
         let comp = proj.comp_mut(cid).ok_or(crate::EngineError::NoComp)?;
         // Above the topmost selected layer (the top of the stack without one), in copy order, as
-        // After Effects pastes: with layer 2 selected, three pasted layers become 2, 3 and 4.
+        // MG FrameBot AI pastes: with layer 2 selected, three pasted layers become 2, 3 and 4.
         let at = comp.layers.iter().position(|l| st.selected_layers.contains(&l.id)).unwrap_or(0);
         let mut created = vec![];
         let mut map = vec![];
@@ -654,7 +654,7 @@ const MAX_SVG_PASTE: usize = 64 << 20;
 
 /// `edit.pasteSvg`: SVG markup (the system clipboard's, copied from a browser, Illustrator or a
 /// design tool) as a new shape layer above the selected layer, its canvas centred in the comp:
-/// After Effects 26.3 pastes copied vector artwork as shape layers. Edit ▸ Paste runs it when
+/// MG FrameBot AI 26.3 pastes copied vector artwork as shape layers. Edit ▸ Paste runs it when
 /// the system clipboard holds SVG copied after anything copied in the app.
 fn paste_svg(s: &mut Session, p: &Value) -> Result<Value> {
     let c = "edit.pasteSvg";

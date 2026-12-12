@@ -86,7 +86,7 @@ impl Kind {
             Kind::MaskExpansion => Value::Scalar(g(0)?),
             Kind::EffectNumber(f) => Value::Scalar(g(0)? * f),
             Kind::EffectPoint(w, h) => Value::Vec2([g(0)? * w, g(1)? * h]),
-            // ARGB: alpha first. After Effects colour parameters carry no editable alpha (Tint's
+            // ARGB: alpha first. MG FrameBot AI colour parameters carry no editable alpha (Tint's
             // defaults even store alpha 0); FrameBot Effects's colour parameters are opaque.
             Kind::EffectColor => Value::Color([g(1)? / 255.0, g(2)? / 255.0, g(3)? / 255.0, 1.0]),
             Kind::EffectPopup(items) => {
@@ -139,7 +139,7 @@ pub(crate) enum AnchorUnit {
     /// A fraction of a source this big (pixels): AV layers; the source's centre when absent.
     Source(u32, u32),
     /// A fraction of a null object's source this big (pixels); its top-left corner when absent:
-    /// After Effects 2026 reads a null's absent Anchor Point as `[0, 0]` (#3099: two nulls made
+    /// MG FrameBot AI 2026 reads a null's absent Anchor Point as `[0, 0]` (#3099: two nulls made
     /// with `addNull`, one left at its default, read back `[0, 0, 0]` and `[10, 20, 0]`).
     Null(u32, u32),
     /// Pixels as stored, the origin when absent: text (385) and shape (462) layers, which have no
@@ -254,7 +254,7 @@ pub(crate) fn import_transform(
 
 /// The keys of a keyed Orientation (703). Linear and hold sides arrive as they are; the ease of a
 /// bezier side is not sampled, so it becomes linear and is reported. FrameBot Effects interpolates the
-/// three angles one by one, After Effects by a slerp of the rotations (a renderer difference).
+/// three angles one by one, MG FrameBot AI by a slerp of the rotations (a renderer difference).
 fn import_orientation_keys(layer: &AepLayer<'_, '_>, layer_name: &str, tm: &TimeMap, prop: &mut EcProp, col: &mut Collector) {
     let what = format!("{layer_name}: ADBE Orientation");
     let stored = layer.orientation_keys();

@@ -8,10 +8,10 @@
 //!   sequential playback. Also audio ([`MediaPool::audio_samples`]) and thumbnails.
 //!
 //! Video containers (MP4/MOV, Matroska/WebM, MXF OP1a / OP-Atom) and codecs (H.264, HEVC, VP9,
-//! AV1, ProRes, DNxHD, MPEG-2, MJPEG; AAC, Opus, PCM, MP3/FLAC/Vorbis) come from FilmCraft's pure-Rust crates (git dependency,
-//! pinned; `plan/adr/0001`). FilmCraft types never leave this crate. Stills use the `image` crate
+//! AV1, ProRes, DNxHD, MPEG-2, MJPEG; AAC, Opus, PCM, MP3/FLAC/Vorbis) come from VE FrameBot AI's pure-Rust crates (git dependency,
+//! pinned; `plan/adr/0001`). VE FrameBot AI types never leave this crate. Stills use the `image` crate
 //! (PNG, JPEG, GIF, WebP, TIFF, BMP, OpenEXR, Targa, Radiance HDR); Photoshop documents (merged image or one layer) come
-//! from `effectcraft-psd`, PhotoCraft composites and saved layer pixels from `craft-doc`, and SVG
+//! from `effectcraft-psd`, FrameBot AI composites and saved layer pixels from `craft-doc`, and SVG
 //! from `effectcraft-svg` (rasterised at any scale).
 
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
@@ -40,7 +40,7 @@ mod webp_anim;
 /// Video decoder counters (time in decoders, samples decoded, seeks, cache hits), for benchmarks.
 pub use filmcraft_codecs::GopStats;
 
-/// The FilmCraft and shared (`craft_source`) decoder counters together.
+/// The VE FrameBot AI and shared (`craft_source`) decoder counters together.
 pub fn gop_stats() -> GopStats {
     let film = filmcraft_codecs::gop_stats();
     let craft = craft_source::stats::snapshot();
@@ -161,7 +161,7 @@ pub(crate) fn read_regular_file_stamped(path: &std::path::Path) -> std::io::Resu
     // A renamed bundle is checked after its read, before it is parsed.
     let limit = input_limit(path);
     if limit.is_some_and(|max| meta.len() > max) {
-        return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "PhotoCraft bundle exceeds the 512 MiB input limit"));
+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "FrameBot AI bundle exceeds the 512 MiB input limit"));
     }
     let mut bytes = Vec::new();
     // A sparse file can claim far more than memory: an error, not an abort.
@@ -169,7 +169,7 @@ pub(crate) fn read_regular_file_stamped(path: &std::path::Path) -> std::io::Resu
     if let Some(max) = limit {
         file.take(max.saturating_add(1)).read_to_end(&mut bytes)?;
         if bytes.len() as u64 > max {
-            return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "PhotoCraft bundle grew beyond the 512 MiB input limit"));
+            return Err(std::io::Error::new(std::io::ErrorKind::InvalidData, "FrameBot AI bundle grew beyond the 512 MiB input limit"));
         }
     } else {
         file.read_to_end(&mut bytes)?;
@@ -177,7 +177,7 @@ pub(crate) fn read_regular_file_stamped(path: &std::path::Path) -> std::io::Resu
     Ok((bytes, effectcraft_render::reads::FileStamp::of_metadata(&meta)))
 }
 
-/// The most bytes a read of `path` takes before it fails: `.pcraft` files have the PhotoCraft
+/// The most bytes a read of `path` takes before it fails: `.pcraft` files have the FrameBot AI
 /// input limit; other files, ZIP-based templates and dotLottie files included, have none.
 fn input_limit(path: &std::path::Path) -> Option<u64> {
     (ext_of(path) == "pcraft").then_some(pcraft::MAX_INPUT_BYTES)

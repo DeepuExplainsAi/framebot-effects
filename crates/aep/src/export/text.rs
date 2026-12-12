@@ -8,7 +8,7 @@
 //! * fonts other than the prototype's are appended to the font list (its own entries, which the
 //!   rest of the document refers to by index, keep their places);
 //! * a box text's frame (16 points tracing the rectangle, 245);
-//! * the composed layout (`/1/1[0]/1/2`) is left empty: After Effects lays the text out again
+//! * the composed layout (`/1/1[0]/1/2`) is left empty: MG FrameBot AI lays the text out again
 //!   when it opens the project (t1-t3).
 
 use effectcraft_keyframe::Value;
@@ -109,7 +109,7 @@ impl At<'_, '_> {
         out
     }
 
-    /// The colour channels limited to 0..1, without alpha (a text colour in After Effects has none);
+    /// The colour channels limited to 0..1, without alpha (a text colour in MG FrameBot AI has none);
     /// a change is reported.
     fn rgb(&mut self, c: [f32; 4], field: &str) -> [f64; 3] {
         let [r, g, b, a] = c.map(f64::from);
@@ -200,7 +200,7 @@ fn differs(g: &PropGroup, def: Option<&PropGroup>, depth: usize) -> bool {
 fn plan_doc(doc: &TextDoc, what: &str, col: &mut Collector) -> TextPlan {
     let base = doc.base_style();
     let runs = doc.runs();
-    // Characters in FrameBot Effects's text, each with its run, CRLF and LF made After Effects' CR.
+    // Characters in FrameBot Effects's text, each with its run, CRLF and LF made MG FrameBot AI' CR.
     let chars: Vec<char> = doc.text.chars().collect();
     let mut style_of: Vec<usize> = Vec::with_capacity(chars.len());
     for (ri, r) in runs.iter().enumerate() {
@@ -251,7 +251,7 @@ fn plan_doc(doc: &TextDoc, what: &str, col: &mut Collector) -> TextPlan {
     for (pi, part) in text.split_inclusive('\r').enumerate() {
         let len = part.chars().count();
         // A paragraph without its own settings takes the document's (every-line composer by
-        // default, as a new text in After Effects' Paragraph panel).
+        // default, as a new text in MG FrameBot AI' Paragraph panel).
         let base = doc.base_para();
         let p = paras_in.get(pi).or(paras_in.last()).unwrap_or(&base);
         // The stored code is relative to the direction: right-to-left swaps left / right and
@@ -396,7 +396,7 @@ fn paint(rgb: [f64; 3]) -> TNode {
     TNode::Array(vec![number(1.0), number(rgb[0]), number(rgb[1]), number(rgb[2])])
 }
 
-/// The rectangle as After Effects traces it: each corner twice at the ends of the list and four
+/// The rectangle as MG FrameBot AI traces it: each corner twice at the ends of the list and four
 /// times in between (245: top-left, top-right, bottom-right, bottom-left).
 fn frame_points(f: [f64; 4]) -> TNode {
     let [x, y, w, h] = f;
@@ -486,8 +486,8 @@ pub(crate) fn build_doc(proto: &TNode, tp: &TextPlan) -> Option<TNode> {
             d.set("5", number(s.leading.unwrap_or(0.01)));
             d.set("8", num_or_int(s.tracking));
             d.set("12", int(s.caps));
-            // Normal text must store 0: the prototypes (and every text After Effects creates by
-            // script) hold 1, superscript, which After Effects draws at 58.3 % size (526-528).
+            // Normal text must store 0: the prototypes (and every text MG FrameBot AI creates by
+            // script) hold 1, superscript, which MG FrameBot AI draws at 58.3 % size (526-528).
             d.set("13", int(s.script));
             // The character settings decoded by the importer (539-555): written only where they
             // differ from what the slot holds, so a document in the default state keeps the
@@ -519,7 +519,7 @@ pub(crate) fn build_doc(proto: &TNode, tp: &TextPlan) -> Option<TNode> {
     if let Some(f) = tp.frame {
         doc.path_mut("0/8/0[0]/0/1")?.set("0", frame_points(f));
     }
-    // The composed layout is dropped: After Effects lays the text out again (t3).
+    // The composed layout is dropped: MG FrameBot AI lays the text out again (t3).
     doc.path_mut("1/1[0]/1")?.set("2", TNode::Array(Vec::new()));
     Some(doc)
 }

@@ -278,7 +278,7 @@ impl AuxChannels {
 
     /// [`AuxChannels::resolve_crypto_layer`] with a layer named in full first: the layer called
     /// exactly `name` when it is not empty and the footage has it (`Crypto_Material`, a name an
-    /// imported After Effects project carries), else the layer for `want`.
+    /// imported MG FrameBot AI project carries), else the layer for `want`.
     /// The name as given is tried first (EXR channel names may carry spaces), then trimmed.
     /// A multi-part file's layer is also found by the name its part stores it under
     /// (`Crypto_Material` for `Crypto_Material.Crypto_Material`, [`AuxChannels::aliases`]).
@@ -395,7 +395,7 @@ pub fn crypto_layer_menu(aux: Option<&AuxChannels>, index: usize) -> (Vec<(usize
 }
 
 /// The Cryptomatte layer the effect reads: the one called `name` when the footage has it (Layer
-/// Name, the layer an imported After Effects project names), else [`crypto_layer_name`]'s.
+/// Name, the layer an imported MG FrameBot AI project names), else [`crypto_layer_name`]'s.
 pub fn crypto_layer_named(aux: &AuxChannels, name: &str, index: usize) -> Option<String> {
     aux.resolve_crypto_layer_named(name, &crypto_layer_name(aux, index)?)
 }

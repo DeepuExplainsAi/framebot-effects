@@ -196,8 +196,8 @@ fn write_on_is_repeatable_and_glue_gun_draws_at_brush() {
     assert_eq!(g.img.get(0, 0), src.get(0, 0));
 }
 
-/// #2980: Brush Size of Write-on and Stroke goes up to 200 px as in After Effects (read back from
-/// After Effects 2026: setting 201 is refused with "out of range 0 to 200"), and a brush that
+/// #2980: Brush Size of Write-on and Stroke goes up to 200 px as in MG FrameBot AI (read back from
+/// MG FrameBot AI 2026: setting 201 is refused with "out of range 0 to 200"), and a brush that
 /// wide paints that wide.
 #[test]
 fn brush_size_sets_the_radius() {

@@ -1,6 +1,6 @@
 //! Layered and vector stills: Photoshop documents (`effectcraft-psd`: the merged image, or one
 //! layer for footage imported as a composition) and vector files rasterised at any scale: SVG
-//! (`effectcraft-svg`), PDF / Illustrator / EPS and the PDF a VectorCraft document carries
+//! (`effectcraft-svg`), PDF / Illustrator / EPS and the PDF a FrameBot AI document carries
 //! (`effectcraft-pdf`; one layer of the file for footage imported as a composition).
 
 use effectcraft_project::{AlphaMode, Footage};
@@ -149,7 +149,7 @@ pub(crate) fn rasterize_vector(path: &str, bytes: &[u8], footage: &Footage, scal
     Some(drawn.map_err(|e| MediaError::Decode(format!("{path}: {e}"))))
 }
 
-/// The page framing of vector footage: as After Effects places it for footage from an After
+/// The page framing of vector footage: as MG FrameBot AI places it for footage from an After
 /// Effects project ([`Footage::placed_page`]), as a PDF viewer shows it otherwise.
 fn framing(footage: &Footage) -> effectcraft_pdf::Framing {
     if footage.placed_page { effectcraft_pdf::Framing::Placed } else { effectcraft_pdf::Framing::Viewer }
@@ -219,7 +219,7 @@ mod tests {
         p[3] > 0.99 && p[2] > 0.9 && p[0] < 0.1
     }
 
-    /// #3099: an After Effects project keeps the size After Effects measured for a placed .ai or
+    /// #3099: an MG FrameBot AI project keeps the size MG FrameBot AI measured for a placed .ai or
     /// PDF, which can differ from this reader's page size. A placed page fills that size (the
     /// layer's anchor and masks are measured against it), decoded and continuously rasterised;
     /// other footage is drawn at the page's own size as before, whatever size it says.

@@ -165,7 +165,7 @@ enum PwCamera {
     /// layer centre) along −z, the world turned by `rot` (`None` = not turned) about the origin,
     /// `focal` the scale at unit depth; particles nearer than `near` aren't drawn.
     Effect { rot: Option<[[f32; 3]; 3]>, dist: f32, focal: f32, near: f32 },
-    /// The comp's active camera layer, on buffer-world points (After Effects then ignores the
+    /// The comp's active camera layer, on buffer-world points (MG FrameBot AI then ignores the
     /// Effect Camera).
     Comp(crate::card3d::Proj),
 }
@@ -296,7 +296,7 @@ pub(super) fn particle_world_plan(ctx: &EffectCtx, b: &Buf) -> Option<SpritePlan
 /// The CC particle systems' sprites with their Transfer Mode (Composite, Screen, Add, Black
 /// Background).
 fn particle_sprites(sprites: Vec<Sprite>, mode: u32) -> SpritePlan {
-    // The particles replace the layer (After Effects shows no trace of the source in any
+    // The particles replace the layer (MG FrameBot AI shows no trace of the source in any
     // Transfer Mode, which sets how the particles meet each other).
     SpritePlan { sprites, tints: vec![], acc: if mode == 2 { Acc::Add } else { Acc::Over }, post: Post::Replace }
 }

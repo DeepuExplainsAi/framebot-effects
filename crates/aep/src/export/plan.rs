@@ -16,9 +16,9 @@ use crate::import::build::{closes_loop, components};
 /// No sensible coordinate, angle or percentage comes near this; larger numbers (and NaN
 /// or infinity) are written as the default.
 pub(crate) const LIMIT: f64 = 1e9;
-/// The largest composition or solid side After Effects accepts.
+/// The largest composition or solid side MG FrameBot AI accepts.
 pub(crate) const MAX_SIDE: u32 = 30_000;
-/// The longest composition After Effects accepts (3 hours).
+/// The longest composition MG FrameBot AI accepts (3 hours).
 const MAX_SECONDS: i64 = 3 * 3600;
 /// Deepest folder nesting that is exported.
 const MAX_FOLDER_DEPTH: usize = 64;
@@ -287,7 +287,7 @@ fn blend_code(mode: BlendMode) -> Option<u8> {
     crate::import::build::BLEND_CODES.iter().find(|(_, m)| *m == mode).map(|(c, _)| *c)
 }
 
-/// Natural, case-insensitive order of names (digit runs compare as numbers), as After Effects
+/// Natural, case-insensitive order of names (digit runs compare as numbers), as MG FrameBot AI
 /// sorts the project panel and stores the items.
 pub(crate) fn natural_key(name: &str) -> Vec<(bool, String, u128)> {
     let mut out: Vec<(bool, String, u128)> = Vec::new();
@@ -562,7 +562,7 @@ fn plan_comp(cx: &PlanCx<'_>, comp_id: ItemId, name: &str, comp: &Comp, col: &mu
         col.lose(LossCategory::CompositionOptions, format!("'{name}': Essential Graphics"));
     }
     // Advanced settings that change rendered frames, which the base does not decode: written at
-    // After Effects' defaults (the samples per frame and adaptive limit are the 16 and 128 every
+    // MG FrameBot AI' defaults (the samples per frame and adaptive limit are the 16 and 128 every
     // sample holds at cdta 200 and 196, base.rs), so any other value is reported. Viewer state
     // (Hide Shy, Draft 3D, the viewer resolution, the poster time) is a listed limitation.
     let unwritten = [
@@ -623,7 +623,7 @@ fn plan_comp(cx: &PlanCx<'_>, comp_id: ItemId, name: &str, comp: &Comp, col: &mu
 }
 
 /// An effect's layer parameter that names a layer that is not exported falls back to the owning
-/// layer (After Effects' default) and is reported.
+/// layer (MG FrameBot AI' default) and is reported.
 fn resolve_effect_layers(cp: &mut CompPlan, exported: &HashSet<LayerId>, comp_name: &str, col: &mut Collector) {
     for l in &mut cp.layers {
         for fx in &mut l.fx {
@@ -803,7 +803,7 @@ fn plan_source(
         }
         LayerSource::Footage { item } => match cx.project.item(*item).filter(|_| cx.ok.contains(item)).map(|i| (&i.name, &i.kind)) {
             Some((name, ItemKind::Footage(f))) if let Some(fp) = crate::export::footage::plan_footage(name, f, &mut Collector::default()) => {
-                // After Effects ends a layer of timed footage at the source's end (f1: an mp4,
+                // MG FrameBot AI ends a layer of timed footage at the source's end (f1: an mp4,
                 // two sequences and a WAV written 5 s long read back 1, 0.1, 0.1 and 1 s long).
                 // Source time the layer reaches: its span divided by the stretch (a reversed layer reaches
                 // it at its in point).
@@ -885,7 +885,7 @@ fn plan_transform(layer: &Layer, src: &LayerSrc, comp: &Comp, source_size: (u32,
     let at = PropAt { comp, comp_name, layer: &layer.name, source: source_size, text: is_text || cam_light || is_shape, null: matches!(src, LayerSrc::Null) };
     if let Some(tr) = layer.transform() {
         for kind in PropKind::ALL {
-            // A camera's or light's point of interest is After Effects' Anchor Point.
+            // A camera's or light's point of interest is MG FrameBot AI' Anchor Point.
             let id = if cam_light && kind == PropKind::Anchor { "poi" } else { kind.id() };
             let Some(p) = tr.get(id) else { continue };
             if let Some(pp) = plan_prop(kind, None, p, at, cp, col) {
@@ -893,7 +893,7 @@ fn plan_transform(layer: &Layer, src: &LayerSrc, comp: &Comp, source_size: (u32,
                 props.push(pp);
             }
         }
-        // A camera's or light's block holds After Effects' own Position and point of interest:
+        // A camera's or light's block holds MG FrameBot AI' own Position and point of interest:
         // a value at FrameBot Effects's default is written too.
         if cam_light {
             for (kind, id) in [(PropKind::Position, "position"), (PropKind::Anchor, "poi")] {
@@ -950,7 +950,7 @@ fn unstretch(rel: i64, stretch: (i32, u32), what: &str, col: &mut Collector) -> 
 
 /// The ease written for slot `i` of a key side: the slot's, else the last one. A side without an
 /// ease is the first key's incoming or the last key's outgoing side, which no interpolation uses
-/// (the importer clears them); After Effects' 33.33 % is written there.
+/// (the importer clears them); MG FrameBot AI' 33.33 % is written there.
 pub(crate) fn key_ease(eases: &[Ease], i: usize) -> Ease {
     eases.get(i).or(eases.last()).copied().unwrap_or(Ease { speed: 0.0, influence: 1.0 / 3.0 })
 }
@@ -981,7 +981,7 @@ fn plan_layer(cx: &PlanCx<'_>, at: CompAt<'_>, cp: &CompPlan, layer: &Layer, col
     let CompAt { id: comp_id, name: comp_name, comp, ids } = at;
     let what = |s: &str| format!("{comp_name}: {s} '{}'", layer.name);
     // An enabled Time Remap (the importer's `timeRemap` property) is written on precomposition
-    // and footage layers, the layers After Effects can remap (319, 354; a solid cannot).
+    // and footage layers, the layers MG FrameBot AI can remap (319, 354; a solid cannot).
     let remap_prop = layer.props.prop("timeRemap");
     let remappable = matches!(layer.source, LayerSource::Comp { .. } | LayerSource::Footage { .. });
     if remap_prop.is_some() && !remappable {
@@ -1015,7 +1015,7 @@ fn plan_layer(cx: &PlanCx<'_>, at: CompAt<'_>, cp: &CompPlan, layer: &Layer, col
     // 51 200 / 25 600; 643: the same with the layer starting at 1 s), which is FrameBot Effects's layer
     // time in the layer's time scale.
     let (stretch, time_scale) = plan_stretch(layer, cp.tb.timescale, comp_name, col);
-    // In and out points relative to the start, in source time (reversed, 981: After Effects' in
+    // In and out points relative to the start, in source time (reversed, 981: MG FrameBot AI' in
     // point is the later end, source 0 at the start).
     let (first, last) = if stretch.0 < 0 { (out_abs, in_abs) } else { (in_abs, out_abs) };
     let in_rel = unstretch(i64::from(first) - i64::from(start), stretch, &what("in point; layer"), col);
@@ -1062,7 +1062,7 @@ fn plan_layer(cx: &PlanCx<'_>, at: CompAt<'_>, cp: &CompPlan, layer: &Layer, col
         col.lose(LossCategory::ThreeD, what("per-character 3D of the text layer is not written; 3D layer"));
     }
     // Material Options change how a 3D layer takes lights and shadows; they are not written, so a
-    // value other than After Effects' default, a key or an expression is reported (review
+    // value other than MG FrameBot AI' default, a key or an expression is reported (review
     // finding). On a 2D layer they have no effect.
     if layer.switches.three_d {
         for name in changed_material_options(layer) {
@@ -1112,7 +1112,7 @@ fn plan_layer(cx: &PlanCx<'_>, at: CompAt<'_>, cp: &CompPlan, layer: &Layer, col
     let props = plan_transform(layer, &src, comp, source_size, cp, comp_name, col);
     let remap = remap_prop.filter(|_| remapped).map(|p| plan_remap(p, comp, cp, &layer.name, comp_name, col));
     let mut name = cut_name(&layer.name, 255, &what("layer"), col);
-    // A text layer named after its text stores no name (110, 113: After Effects shows the text):
+    // A text layer named after its text stores no name (110, 113: MG FrameBot AI shows the text):
     // the layer's own rule decides (#3233).
     if let LayerSrc::Text(tp) = &src
         && layer.name_follows_text(&effectcraft_project::text_layer_name(&tp.text))
@@ -1243,7 +1243,7 @@ struct PropAt<'a> {
 }
 
 /// What is written for transform property `p` (`kind`) of a layer: its value or keys in the
-/// stored unit and its expression; `None` when it is at After Effects' default and has neither.
+/// stored unit and its expression; `None` when it is at MG FrameBot AI' default and has neither.
 fn plan_prop(kind: PropKind, label: Option<&str>, p: &Property, at: PropAt<'_>, cp: &CompPlan, col: &mut Collector) -> Option<PropPlan> {
     let PropAt { comp, comp_name, layer, source, text, null } = at;
     // A text layer's anchor is stored in pixels, with the origin as its default (385).
@@ -1251,7 +1251,7 @@ fn plan_prop(kind: PropKind, label: Option<&str>, p: &Property, at: PropAt<'_>, 
     let what = format!("{comp_name}: '{layer}' {}", label.unwrap_or(kind.match_name()));
     let dims = kind.dims();
     let default: Vec<f64> = match kind {
-        // After Effects 2026 reads a null's absent Anchor Point as `[0, 0]` (#3099).
+        // MG FrameBot AI 2026 reads a null's absent Anchor Point as `[0, 0]` (#3099).
         PropKind::Anchor if text || null => vec![0.0, 0.0, 0.0],
         PropKind::Anchor => vec![0.5, 0.5, 0.0],
         PropKind::Position => vec![f64::from(comp.width) / 2.0, f64::from(comp.height) / 2.0, 0.0],
@@ -1385,7 +1385,7 @@ fn plan_prop(kind: PropKind, label: Option<&str>, p: &Property, at: PropAt<'_>, 
 
 /// The Time Remap in the file's terms: a one-component value in seconds, keys in layer time
 /// with the plain 48-byte records of a one-dimensional property (319, 354). An enabled remap
-/// without keys is written as one key at layer time 0 holding its value: After Effects reads a
+/// without keys is written as one key at layer time 0 holding its value: MG FrameBot AI reads a
 /// remap record without keys as switched off (r1, "Freeze": `tdsb` 1 with a static value came
 /// back disabled).
 fn plan_remap(p: &Property, comp: &Comp, cp: &CompPlan, layer: &str, comp_name: &str, col: &mut Collector) -> PropPlan {
@@ -1417,7 +1417,7 @@ fn plan_remap(p: &Property, comp: &Comp, cp: &CompPlan, layer: &str, comp_name: 
 mod tests {
     use super::*;
 
-    /// The `ldta` blend codes After Effects saves (906, 907; docs/aep-import.md, Layers), written
+    /// The `ldta` blend codes MG FrameBot AI saves (906, 907; docs/aep-import.md, Layers), written
     /// out here so the round trip is checked against a list other than `BLEND_CODES`.
     const SPEC_BLEND_CODES: [(u8, BlendMode); 30] = [
         (2, BlendMode::Normal),

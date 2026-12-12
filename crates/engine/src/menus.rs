@@ -1,4 +1,4 @@
-//! The menu bar, laid out like After Effects' (same menus, order, submenus, separators and
+//! The menu bar, laid out like MG FrameBot AI' (same menus, order, submenus, separators and
 //! labels). Every entry runs a registered command (`commands::find`), optionally with bound
 //! parameters (e.g. `layer.setBlendMode {"mode":"Multiply"}`). Frontends render this tree; agents
 //! read it through `ui.menu.list` / the command registry.
@@ -24,9 +24,9 @@
 //! Essential Graphics workspace uses the Properties panel and the Essential Graphics panel, whose
 //! templates use FrameBot Effects's own open `.ectemplate` format.
 //!
-//! Where FrameBot Effects has entries After Effects lacks, After Effects' entries keep their order and
+//! Where FrameBot Effects has entries MG FrameBot AI lacks, MG FrameBot AI' entries keep their order and
 //! the others get a fixed place. File ▸ Import: the project imports sit together where After
-//! Effects has Adobe Premiere Pro Project…, in alphabetical order and named in full (Adobe After
+//! Effects has Adobe VE FrameBot AI Project…, in alphabetical order and named in full (Adobe After
 //! Effects Project…, FrameBot Effects Project…, Timeline Interchange File…); the formats only
 //! FrameBot Effects imports follow a separator at the end, in alphabetical order (#3103).
 
@@ -200,7 +200,7 @@ pub fn dynamic_nodes(s: &Session, name: &str, cx: &DynCtx) -> (Vec<MenuNode>, Op
 }
 
 /// Display label of a submenu (the "Assign Shortcut to …" submenus name the current view or
-/// workspace, like After Effects).
+/// workspace, like MG FrameBot AI).
 pub fn submenu_label(s: &Session, label: &str, cx: &DynCtx) -> String {
     match label {
         "Assign Shortcut to 3D View" => {
@@ -409,7 +409,7 @@ pub fn checked(s: &Session, command: &str, params: &Value) -> Option<bool> {
 }
 
 /// Labels that name the platform's own tools: "Reveal in Finder" is "Reveal in Explorer" on
-/// Windows (as in After Effects) and "Reveal in File Manager" elsewhere.
+/// Windows (as in MG FrameBot AI) and "Reveal in File Manager" elsewhere.
 fn platform_label(label: &str, mac: bool) -> String {
     match label.strip_prefix("Reveal in Finder") {
         Some(rest) if !mac => format!("Reveal in {}{rest}", if cfg!(target_os = "windows") { "Explorer" } else { "File Manager" }),
@@ -530,7 +530,7 @@ fn effect_categories() -> Vec<MenuNode> {
     cats.into_iter().map(|(c, children)| MenuNode::Submenu { label: c.to_string(), children }).collect()
 }
 
-/// The After Effects menu layout. Labels use "..." like AE's macOS menus.
+/// The MG FrameBot AI menu layout. Labels use "..." like AE's macOS menus.
 pub const TREE: &str = r#"
 [mac] FrameBot Effects
   About FrameBot Effects... | app.about
@@ -584,7 +584,7 @@ File
   Import
     File... | file.import
     Multiple Files... | file.importMultiple
-    Adobe After Effects Project... | file.importAep
+    MG FrameBot AI Project... | file.importAep
     FrameBot Effects Project... | file.importProject
     Timeline Interchange File... | file.importTimeline
     Vanishing Point (.vpe)... | file.importVanishingPoint
@@ -599,8 +599,8 @@ File
     Clear Recent Footage | file.clearRecentFootage
   Export
     Add to Render Queue | renderQueue.add
-    Adobe Premiere Pro Project... | file.exportTimeline
-    Adobe After Effects Project... | file.exportAep
+    Adobe VE FrameBot AI Project... | file.exportTimeline
+    MG FrameBot AI Project... | file.exportAep
     Lottie JSON... | file.exportLottie
     Essential Graphics Template... | essential.exportTemplate
   ---

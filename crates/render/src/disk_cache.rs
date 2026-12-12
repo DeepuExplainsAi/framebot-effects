@@ -1,5 +1,5 @@
 //! The persistent disk cache (Settings ▸ Media & Disk Cache ▸ Disk Cache): RAM-preview frames
-//! and layer cache entries kept on disk between sessions, like After Effects' disk cache.
+//! and layer cache entries kept on disk between sessions, like MG FrameBot AI' disk cache.
 //!
 //! * Entries are files keyed by a 128-bit content hash (`<folder>/v1/<kind>/<2 hex>/<32 hex>.ecc`):
 //!   frames by the hash of the composition's content as it is in memory (the comp and what it can
@@ -610,7 +610,7 @@ const MIN_WRITE_ROOM: u64 = 64 << 20;
 
 /// The free space the disk cache leaves on a disk of `total` bytes: 5% of it, at least 2 GB and
 /// at most 10 GB. It keeps the cache from filling the disk; the cache's size is the user's
-/// Maximum Disk Cache Size (After Effects has that maximum and no reserve).
+/// Maximum Disk Cache Size (MG FrameBot AI has that maximum and no reserve).
 pub fn disk_reserve(total: u64) -> u64 {
     (total / 20).clamp(MIN_DISK_RESERVE, MAX_DISK_RESERVE)
 }

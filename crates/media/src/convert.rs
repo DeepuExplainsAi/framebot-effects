@@ -3,7 +3,7 @@
 //! Y'CbCr is converted with the matrix and range the stream signals (BT.601 / BT.709 / BT.2020,
 //! limited or full), upsampling chroma bilinearly with centred siting (like ffmpeg's swscale,
 //! which is also how most tools subsample when encoding).
-//! Values stay gamma-encoded: like After Effects, footage pixels enter the working space as they
+//! Values stay gamma-encoded: like MG FrameBot AI, footage pixels enter the working space as they
 //! are encoded in the file. Alpha follows the footage's [`AlphaMode`] interpretation.
 
 use effectcraft_project::{AlphaMode, Footage};
@@ -156,7 +156,7 @@ impl<'a> From<&'a crate::stream::DecodedFrame> for FrameView<'a> {
     }
 }
 
-/// Convert a FilmCraft frame to an [`Image`].
+/// Convert a VE FrameBot AI frame to an [`Image`].
 #[cfg(test)]
 pub(crate) fn frame_to_image<'a>(f: impl Into<FrameView<'a>>, op: AlphaOp) -> Image {
     frame_to_image_in(f, op, Vec::new())
@@ -258,7 +258,7 @@ pub(crate) fn turned(img: Image, turn: image::metadata::Orientation) -> Image {
     Image { width: tw as u32, height: th as u32, data }
 }
 
-/// A FilmCraft frame for a render that shows it at `w` × `h`, at most half its size each way:
+/// A VE FrameBot AI frame for a render that shows it at `w` × `h`, at most half its size each way:
 /// what `resample(&frame_to_image(f, op), w, h)` makes, converting a quarter of the pixels.
 /// Opaque 4:2:0 Y'CbCr is box-filtered to half size before conversion (each 2×2 block of luma,
 /// and the [1 6 1]/8 neighbourhood of its chroma sample: the mean of the upsampled chroma its

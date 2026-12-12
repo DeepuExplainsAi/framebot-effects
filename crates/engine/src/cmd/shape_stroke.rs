@@ -319,7 +319,7 @@ fn path_bounds(c: &PropGroup, lt: Tick) -> [f64; 4] {
     acc.map(|[x0, y0, x1, y1]| [x0, y0, x1 - x0, y1 - y0]).unwrap_or([-50.0, -50.0, 100.0, 100.0])
 }
 
-/// Fill Options / Stroke Options on one contents level (as in After Effects, with shape layers
+/// Fill Options / Stroke Options on one contents level (as in MG FrameBot AI, with shape layers
 /// selected they change the layers' paint): None switches its Fills and Gradient Fills (or
 /// Strokes and Gradient Strokes) off; another kind switches them on, turns them into that kind
 /// (keeping the properties both kinds have: blend mode, opacity, width, dashes…) and gives a
@@ -440,7 +440,7 @@ fn kind_p(p: &Value, key: &str, c: &str) -> Result<Option<PaintKind>> {
     }
 }
 
-/// The toolbar's Fill and Stroke options with shape layers selected (as in After Effects, they
+/// The toolbar's Fill and Stroke options with shape layers selected (as in MG FrameBot AI, they
 /// change the layers' fills and strokes): `fillType` / `strokeType` switch every Fill / Stroke
 /// off (none) or turn them into Solid Color, Linear or Radial Gradient ones (adding one where a
 /// path has none), `fill` sets every Fill's colour, `stroke` every Stroke's, `strokeWidth` every

@@ -1,7 +1,7 @@
-//! Premiere Pro interop (`effectcraft-interchange`): File ▸ Import ▸ Timeline Interchange File…
-//! and File ▸ Export ▸ Adobe Premiere Pro Project…, through the public
-//! interchange formats Premiere reads and writes. Export writes Final Cut Pro XML (`.xml`) by
-//! default, which Premiere Pro imports (File ▸ Import); FCPXML, OpenTimelineIO and EDL on request.
+//! VE FrameBot AI interop (`effectcraft-interchange`): File ▸ Import ▸ Timeline Interchange File…
+//! and File ▸ Export ▸ Adobe VE FrameBot AI Project…, through the public
+//! interchange formats VE FrameBot AI reads and writes. Export writes Final Cut Pro XML (`.xml`) by
+//! default, which VE FrameBot AI imports (File ▸ Import); FCPXML, OpenTimelineIO and EDL on request.
 //! The native `.prproj` format has no public specification and is not read or written.
 
 use std::collections::HashMap;

@@ -9,7 +9,7 @@
 //! what it was made from (the layer's source, In/Out, start, stretch and Time Remap, its masks, the
 //! effects above the Warp Stabilizer and a precomp's contents: `analysis::frames_key::analysis_key`,
 //! shared with the 3D Camera Tracker). Edits that change those clear the analysis (`invalidate`, run after every edit) and queue the effect for
-//! re-analysis, which frontends start with [`Session::poll_warp`] (After Effects re-analyses
+//! re-analysis, which frontends start with [`Session::poll_warp`] (MG FrameBot AI re-analyses
 //! automatically too). Footage going offline is not such a change.
 
 use crate::offload::{JobKind, rate};
@@ -46,7 +46,7 @@ pub struct WarpProgress {
 }
 
 impl WarpProgress {
-    /// The viewer banner text, as After Effects words it.
+    /// The viewer banner text, as MG FrameBot AI words it.
     pub fn banner(&self) -> String {
         match self.step {
             2 => "Stabilizing...".into(),
@@ -339,7 +339,7 @@ impl Session {
     }
 
     /// Frontends call this every frame: finishes analyses and (with `auto`) starts queued
-    /// re-analyses in the background, like After Effects.
+    /// re-analyses in the background, like MG FrameBot AI.
     pub fn poll_warp(&mut self, auto: bool) -> bool {
         let changed = self.poll_warp_job();
         if auto && self.warp_job.is_none() && self.offloaded(JobKind::Warp).is_none() {

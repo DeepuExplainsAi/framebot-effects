@@ -37,7 +37,7 @@ pub type Stamp = (u64, u128);
 pub type Stamps = Vec<(String, Option<Stamp>)>;
 
 /// The files footage items read: each item's file and every frame of an image sequence. Image
-/// sequences count only with Automatically Reload Footage set to All Footage (After Effects'
+/// sequences count only with Automatically Reload Footage set to All Footage (MG FrameBot AI'
 /// default, Non-Sequence Footage, leaves them alone: thousands of frames on a share add up).
 /// Items with a stored path that is not followed ([`crate::doc_path`]) are not watched.
 fn reload_paths(s: &Session) -> BTreeSet<String> {
@@ -231,7 +231,7 @@ fn refreshed(s: &Session, f: &Footage, probed: Footage) -> Footage {
             // The layer is gone from the file: keep the item as it was.
             None => (w, h) = (f.width, f.height),
         },
-        // A placed page of an After Effects project keeps the size After Effects stored: the
+        // A placed page of an MG FrameBot AI project keeps the size MG FrameBot AI stored: the
         // layers' anchors and masks are measured against it, and the page is drawn to fill it
         // (the probe would measure the page as a viewer frames it, #3099).
         None if f.placed_page => (w, h) = (f.width, f.height),

@@ -1,4 +1,4 @@
-//! After Effects project (`.aep`) import: the typed view of [`effectcraft_aep`] mapped into an
+//! MG FrameBot AI project (`.aep`) import: the typed view of [`effectcraft_aep`] mapped into an
 //! FrameBot Effects [`Project`]. The XML form (`.aepx`) is accepted as well: both are read into the same
 //! flat chunk index (an `.aep` in place, an `.aepx` decoded into one buffer first).
 //!
@@ -54,7 +54,7 @@ pub use report::{AeVersionInfo, ImportReport, Imported, LIMITATIONS, Loss, LossC
 /// Why an `.aep` was not imported.
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum AepImportError {
-    /// The file is not a readable After Effects project container.
+    /// The file is not a readable MG FrameBot AI project container.
     #[error("{0}")]
     Container(#[from] crate::AepError),
     /// The container has no project (no `Fold` list).
@@ -76,7 +76,7 @@ pub struct ImportOptions<'a> {
     /// Whether a font (a PostScript name such as `TimesNewRomanPSMT`) is installed; fonts it
     /// rejects are listed in [`ImportReport::missing_fonts`]. Text keeps the font name either way.
     pub has_font: &'a dyn Fn(&str) -> bool,
-    /// The folder every imported item goes into (After Effects names it after the file).
+    /// The folder every imported item goes into (MG FrameBot AI names it after the file).
     pub folder_name: &'a str,
     /// Whether the caller takes over the file's project settings ([`ImportResult::settings`]).
     /// When not, a setting FrameBot Effects has no counterpart for is no loss (nothing is changed), so it
@@ -85,7 +85,7 @@ pub struct ImportOptions<'a> {
 }
 
 impl<'a> ImportOptions<'a> {
-    /// Losses refused, every font taken as installed, folder `After Effects Project`, the file's
+    /// Losses refused, every font taken as installed, folder `MG FrameBot AI Project`, the file's
     /// settings taken over.
     pub fn new(exists: &'a dyn Fn(&str) -> bool) -> Self {
         Self { allow_losses: false, exists, has_font: &any_font, folder_name: "MG FrameBot AI Project", settings: true }

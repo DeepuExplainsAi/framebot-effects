@@ -1,5 +1,5 @@
 //! Controls added for #4368 (the smaller effects' missing properties): each is present in the
-//! After Effects order, changes the render when moved off its default, and (for the ones that
+//! MG FrameBot AI order, changes the render when moved off its default, and (for the ones that
 //! extend an older effect) leaves old projects' output unchanged at its default.
 
 use crate::{Buf, EffectCtx, Params, Value};

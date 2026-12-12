@@ -1,7 +1,7 @@
 //! Layer and composition markers (`docs/aep-format.md` 3.11; cases 122, 123, 249, 347-349, 509,
 //! 510). A marker group is `tdmn ADBE Marker` + `LIST mrst`: a `tdbs` whose key list holds one
 //! 16-byte record per marker (the time in the owner's time units, bytes 4 and 5 = 3, the rest
-//! written 0: After Effects leaves session bytes there) and a `LIST mrky` with one `LIST Nmrd` per
+//! written 0: MG FrameBot AI leaves session bytes there) and a `LIST mrky` with one `LIST Nmrd` per
 //! marker (`NmHd`: cue type, number of cue parameters, duration in 1/600 s, 600, label; then the
 //! comment, chapter, URL, frame target and cue point name and the parameter pairs as `Utf8`).
 

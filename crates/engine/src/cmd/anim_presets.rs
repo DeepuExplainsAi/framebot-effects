@@ -5,7 +5,7 @@
 //!
 //! Each preset adds effects (with values and keyframes) and/or keys layer properties, starting
 //! at the current time, on every selected layer. The library is data
-//! (`presets/*.json`), written from scratch; nothing comes from After Effects' `.ffx` presets.
+//! (`presets/*.json`), written from scratch; nothing comes from MG FrameBot AI' `.ffx` presets.
 //!
 //! A preset effect or layer block has `set` (static values), `keys` (`[[seconds, value], …]`
 //! from the current time), `expr` (an expression text per property) and `ease`. Values of

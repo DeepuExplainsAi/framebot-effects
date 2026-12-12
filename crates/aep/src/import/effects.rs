@@ -1,4 +1,4 @@
-//! Effects: a table maps an After Effects effect (its match name) and its parameters (by their
+//! Effects: a table maps an MG FrameBot AI effect (its match name) and its parameters (by their
 //! index in `parT`) to an FrameBot Effects effect, a parameter id and a unit conversion. Parameters
 //! outside the table are reported in [`LossCategory::Effects`] by match name, never dropped
 //! silently. An effect outside it arrives as a placeholder holding its parameters (`placeholder.rs`)
@@ -7,9 +7,9 @@
 //! Every conversion is backed by the corpus (`docs/aep-format.md` 3.7, cases 356-450, 511-516):
 //!
 //! * colour: ARGB 0..255 in the file (alpha first), straight RGBA 0..1 here. Both are values in the
-//!   project's working-space encoding (After Effects stores what its colour picker shows; FrameBot Effects
+//!   project's working-space encoding (MG FrameBot AI stores what its colour picker shows; FrameBot Effects
 //!   hands parameter colours to the effect as stored, `effectcraft-render`'s colour pipeline), so
-//!   the conversion is `/ 255` with no transfer curve. After Effects colour parameters
+//!   the conversion is `/ 255` with no transfer curve. MG FrameBot AI colour parameters
 //!   have no editable alpha and Tint's defaults store alpha 0 (356); FrameBot Effects's colour
 //!   parameters are opaque, so alpha is 1.
 //! * point: a fraction of the layer (source) size in the file, layer pixels here (369, 374, 383).
@@ -20,7 +20,7 @@
 //!   expects; a file with another maximum is reported instead of guessed.
 //! * popup: 1-based in the file over all items, separators `(-` included (410); mapped to
 //!   FrameBot Effects's item **by name**, since the orders differ (Levels' clip popups are On, Off, ... in
-//!   After Effects and Off, On, ... here). An item FrameBot Effects does not have is reported.
+//!   MG FrameBot AI and Off, On, ... here). An item FrameBot Effects does not have is reported.
 //! * float and integer sliders, angles: the stored number as it is (Exposure, Gaussian Blur 216,
 //!   Fast Box Blur's Iterations 414, Drop Shadow's Direction 423).
 //! * checkbox: stored 1.0 when on, 0.0 when off; without a record it has the `pard` default, which
@@ -28,7 +28,7 @@
 //!
 //! A parameter without a value record has its default: the one in `pard` (sliders, points,
 //! colours, checkboxes, popups), or for a popup whose definitions were borrowed from the project
-//! copy (its default slot holds that copy's selection) the default After Effects reads back for a
+//! copy (its default slot holds that copy's selection) the default MG FrameBot AI reads back for a
 //! fresh effect (Glow's Composite Original is Behind, 427). Keyframes (layer time) are converted
 //! with the same units (363, 364, 382, 397). The implicit input-layer parameter, buttons (Swap
 //! Colors), twirl-down group markers (Exposure) and the closing built-in entry carry nothing to
@@ -141,8 +141,8 @@ pub(crate) fn import_effects<'f, 'a>(
                 import_param(&fx, map, p, cx, &shown, ParamOut { group: &mut group, refs: &mut *refs, col: &mut *col });
             }
         }
-        // Channel selection is static, as in After Effects (which can't animate it either): a
-        // key or an expression there can't come from After Effects; defensively, the first
+        // Channel selection is static, as in MG FrameBot AI (which can't animate it either): a
+        // key or an expression there can't come from MG FrameBot AI; defensively, the first
         // value is kept and the rest reported.
         for name in effectcraft_effects::migrate::static_channel_params(spec, &mut group) {
             col.lose(
@@ -271,14 +271,14 @@ pub(crate) fn import_mapped(p: &EffectParam<'_, '_>, m: &ParamMap, cx: &LayerCtx
         // was verified with is not guessed at.
         let found = p.valid_max();
         // Within 1e-4 of it: older files store Glow's A & B Midpoint maximum 0.99 as 0.98999 where
-        // After Effects 2026 writes 0.990005 (the 16.16 rounding differs); the scale is the same.
+        // MG FrameBot AI 2026 writes 0.990005 (the 16.16 rounding differs); the scale is the same.
         let ok = found.is_some_and(|v| (v - valid_max).abs() <= valid_max.abs() * 1e-4);
         if !ok {
             col.lose_with(LossCategory::Effects, || format!("{here}: parameter {label} has the valid maximum {found:?}, expected {valid_max}; not imported"));
         }
         ok
     };
-    // The popup's items: the file's, else After Effects' when the item count agrees.
+    // The popup's items: the file's, else MG FrameBot AI' when the item count agrees.
     let items: Vec<String> = match (m.conv, &p.items) {
         (Conv::Popup { .. }, Some(items)) => items.clone(),
         (Conv::Popup { items, .. }, None) => {
@@ -326,7 +326,7 @@ pub(crate) fn import_mapped(p: &EffectParam<'_, '_>, m: &ParamMap, cx: &LayerCtx
     };
     // The expression of an effect parameter is stored as on any property (534).
     if let Some(stored) = p.stored() {
-        // The expression evaluates in the units After Effects shows (a Glow midpoint 0.25, a popup's
+        // The expression evaluates in the units MG FrameBot AI shows (a Glow midpoint 0.25, a popup's
         // 1-based item), the property here holds the converted value (25, a 0-based item): with a
         // conversion the expression would read and write the wrong scale, so it is reported instead.
         let converted = match kind {
@@ -359,7 +359,7 @@ pub(crate) fn import_mapped(p: &EffectParam<'_, '_>, m: &ParamMap, cx: &LayerCtx
         }
         return;
     }
-    // A record in the default state (`tdsb` 3) still holds the value After Effects uses (1200,
+    // A record in the default state (`tdsb` 3) still holds the value MG FrameBot AI uses (1200,
     // 1400: every such record reads back as recorded).
     let value = match (p.stored(), p.recorded_value()) {
         (Some(_), Some(v)) => Some(v),
@@ -368,9 +368,9 @@ pub(crate) fn import_mapped(p: &EffectParam<'_, '_>, m: &ParamMap, cx: &LayerCtx
             return;
         }
         // Absent = default. A borrowed popup's default slot is not reliable (a selection writes
-        // into it): After Effects' default for a fresh effect is used.
+        // into it): MG FrameBot AI' default for a fresh effect is used.
         (None, _) => match (p.kind, m.conv) {
-            // After Effects' save of a project it opened can leave 0 in the slot (e2 re-save,
+            // MG FrameBot AI' save of a project it opened can leave 0 in the slot (e2 re-save,
             // Luma Key's Key Type at its default): no selection, the fresh default.
             (ParamKind::Popup, Conv::Popup { default, .. }) => p.pard_default().filter(|v| *v != ParamValue::Index(0)).or(Some(ParamValue::Index(default))),
             _ => p.pard_default(),
@@ -398,7 +398,7 @@ pub(crate) fn import_mapped(p: &EffectParam<'_, '_>, m: &ParamMap, cx: &LayerCtx
     }
 }
 
-/// Reports a value After Effects accepts but FrameBot Effects's effect limits (`ParamMap::limit`): it is
+/// Reports a value MG FrameBot AI accepts but FrameBot Effects's effect limits (`ParamMap::limit`): it is
 /// imported as it is, and the effect renders it as the nearest end of its range.
 fn report_beyond_limit<'v>(limit: Option<(f64, f64)>, values: impl Iterator<Item = &'v Value>, here: &str, label: &str, col: &mut Collector) {
     let Some((lo, hi)) = limit else { return };
@@ -416,7 +416,7 @@ fn report_beyond_limit<'v>(limit: Option<(f64, f64)>, values: impl Iterator<Item
 pub(crate) fn import_layer_ref(p: &EffectParam<'_, '_>, target: &str, own: bool, cx: &LayerCtx<'_>, names: (&str, &str), out: ParamOut<'_>) {
     let (here, label) = names;
     let ParamOut { group, refs, col } = out;
-    // After Effects hands the named layer's source to the effect, without its masks and effects
+    // MG FrameBot AI hands the named layer's source to the effect, without its masks and effects
     // (904 E24: Set Matte's luminance from a grey solid that carries a Gradient Ramp is the grey's,
     // 0.5 everywhere); FrameBot Effects's companion choice defaults to Effects & Masks. Where After
     // Effects stores another choice is not sampled.
@@ -433,7 +433,7 @@ pub(crate) fn import_layer_ref(p: &EffectParam<'_, '_>, target: &str, own: bool,
     // No record: the default, the owning layer (320).
     match p.layer_ref(cx.aep_id).unwrap_or(LayerRef::This) {
         // None: unset where unset means None (Layer Control), else the explicit None (fx27
-        // `layer-none`: After Effects renders Set Matte None and self differently).
+        // `layer-none`: MG FrameBot AI renders Set Matte None and self differently).
         LayerRef::Nothing => prop.value = Value::Layer(if own { None } else { Some(effectcraft_project::NO_LAYER) }),
         LayerRef::This => prop.value = Value::Layer(own.then_some(cx.ec_id.0)),
         LayerRef::Layer(id) => {
@@ -518,7 +518,7 @@ fn import_extra(fx: &AepEffect<'_, '_>, extra: Extra, p: &EffectParam<'_, '_>, h
     let Some(data) = fx.arbitrary_data(&p.match_name) else {
         // No record: every value is at its default. A Channel Info value record without its
         // aRbs/aRbp payload (every sampled record has it) is damaged: the payload may have chosen
-        // other channels (`Z`), so the defaults are not what After Effects renders.
+        // other channels (`Z`), so the defaults are not what MG FrameBot AI renders.
         if p.stored().is_some() && matches!(extra, Extra::Extractor | Extra::Identifier) {
             col.lose_with(LossCategory::DamagedData, || {
                 format!("{here}: the Channel Info data is missing (a value record without its data), the default channels used")
@@ -560,7 +560,7 @@ fn import_extra(fx: &AepEffect<'_, '_>, extra: Extra, p: &EffectParam<'_, '_>, h
             Some(d) => {
                 // FrameBot Effects's curves are `x,y` points in 0..1 (the stored inputs and outputs /
                 // 255); FrameBot Effects interpolates them its own way (a renderer difference, the
-                // stored tables are After Effects' natural spline).
+                // stored tables are MG FrameBot AI' natural spline).
                 for (id, pts) in CURVE_IDS.iter().zip(&d.curves) {
                     if let Some(prop) = group.prop_mut(id) {
                         let s: Vec<String> = pts.iter().map(|(x, y)| format!("{},{}", fraction(*x), fraction(*y))).collect();
@@ -576,7 +576,7 @@ fn import_extra(fx: &AepEffect<'_, '_>, extra: Extra, p: &EffectParam<'_, '_>, h
         },
         Extra::Extractor => match ExtractorChannels::parse(data).map(|c| (c.sources(effectcraft_effects::EXTRACTOR_COPY), c)) {
             // Each output channel reads the footage's channel of the stored name, which
-            // FrameBot Effects's EXtractoR finds by the same name (`Z`); After Effects' `(copy)` is the
+            // FrameBot Effects's EXtractoR finds by the same name (`Z`); MG FrameBot AI' `(copy)` is the
             // input's own channel, FrameBot Effects's `(copy)` (not `A`, which FrameBot Effects reads from an
             // OpenEXR footage's alpha plane, losing what earlier effects did to it).
             Some((Ok(names), _)) => {
@@ -600,7 +600,7 @@ fn import_extra(fx: &AepEffect<'_, '_>, extra: Extra, p: &EffectParam<'_, '_>, h
             None => col.lose_with(LossCategory::Effects, || format!("{here}: the Channel Info data is not in the sampled layout, R, G, B, A used")),
         },
         Extra::Identifier => match crate::identifier_channel_type(data) {
-            // No channel chosen (the type's label): After Effects lists only the footage's integer
+            // No channel chosen (the type's label): MG FrameBot AI lists only the footage's integer
             // (UINT) channels and, with none chosen, leaves the layer unchanged, where FrameBot Effects
             // draws the footage's object ID channel.
             Some("Object ID") => {
@@ -614,7 +614,7 @@ fn import_extra(fx: &AepEffect<'_, '_>, extra: Extra, p: &EffectParam<'_, '_>, h
             }
             // A chosen channel, by name. FrameBot Effects's IDentifier has no channel of its own: it
             // reads the footage's first `ObjectID` (`MaterialID`) channel, names compared without
-            // regard to case, so a channel of that name is the one After Effects reads.
+            // regard to case, so a channel of that name is the one MG FrameBot AI reads.
             Some(name) => match IDENTIFIER_OWN.iter().position(|own| own.eq_ignore_ascii_case(name.trim())) {
                 Some(kind) => {
                     if let Some(prop) = group.prop_mut("channelType") {
@@ -710,7 +710,7 @@ fn import_cryptomatte(fx: &AepEffect<'_, '_>, params: &[EffectParam<'_, '_>], cx
 const CRYPTO_COLORS: (u32, bool) = (0, false);
 
 /// Is Selection Mode on? The plug-in writes it, when on, as a record in the default state
-/// (`tdsb` 3) holding 1.0, which [`EffectParam::stored_value`] does not read; After Effects
+/// (`tdsb` 3) holding 1.0, which [`EffectParam::stored_value`] does not read; MG FrameBot AI
 /// reads it back as on and renders it (1400 `crypto-01-set-all`, `crypto-02-chk-toggled`). So
 /// the record's value counts whatever its state; no record is off (the `pard` default). `None`
 /// when a record is there but its value cannot be read (never the definition's default then).
@@ -784,7 +784,7 @@ fn fraction(v: u8) -> String {
 }
 
 /// The Distortion Mesh as FrameBot Effects's per-vertex offsets in layer pixels (row-major `dx,dy`).
-/// The grid size comes from the data (rows first, `export-tests\mesh`); After Effects'
+/// The grid size comes from the data (rows first, `export-tests\mesh`); MG FrameBot AI'
 /// Bezier handles are reported when they are not the default ones (FrameBot Effects's mesh is
 /// bilinear).
 fn import_mesh(m: &MeshData, here: &str, size: (u32, u32), group: &mut PropGroup, col: &mut Collector) {

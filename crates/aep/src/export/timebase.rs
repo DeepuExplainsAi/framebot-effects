@@ -1,7 +1,7 @@
-//! The composition time base: the pair (frame duration, time scale) After Effects stores for a
+//! The composition time base: the pair (frame duration, time scale) MG FrameBot AI stores for a
 //! frame rate, and conversions between [`Tick`]s and time units.
 //!
-//! Evidence (generated compositions saved by After Effects, see `docs/aep-export.md`): the time
+//! Evidence (generated compositions saved by MG FrameBot AI, see `docs/aep-export.md`): the time
 //! scale is 23 976 for the NTSC rates (frame duration 1000, 800, 400, 200 for 23.976, 29.97,
 //! 59.94, 119.88); for every other rate the frame duration is the smallest power of two for which
 //! `rate x frame duration >= 24 576` (25 fps: 1024 and 25 600; 12 fps: 2048 and 24 576; 1 fps:
@@ -18,20 +18,20 @@ pub(crate) struct TimeBase {
     pub timescale: u32,
 }
 
-/// The 16.16 fixed-point rate After Effects stores next to the time base (a float32 rate).
+/// The 16.16 fixed-point rate MG FrameBot AI stores next to the time base (a float32 rate).
 pub(crate) fn fixed_rate(rate: FrameRate) -> u32 {
     let fps = ntsc_typed(rate).unwrap_or(rate.as_f64() as f32);
     let v = (f64::from(fps) * 65536.0).round();
     if v.is_finite() && v >= 0.0 && v <= f64::from(u32::MAX) { v as u32 } else { 0 }
 }
 
-/// The typed value of an NTSC rate (23.976, 29.97, 59.94, 119.88), which After Effects stores as
+/// The typed value of an NTSC rate (23.976, 29.97, 59.94, 119.88), which MG FrameBot AI stores as
 /// a float32 of exactly these decimals.
 pub(crate) fn ntsc_typed(rate: FrameRate) -> Option<f32> {
     ContainerTimeBase::NTSC.into_iter().find(|((num, den), _)| FrameRate::new(i64::from(*num), i64::from(*den)) == rate).map(|(_, v)| v)
 }
 
-/// The time base for `rate`, or `None` for a rate After Effects cannot hold (non-positive, or not
+/// The time base for `rate`, or `None` for a rate MG FrameBot AI cannot hold (non-positive, or not
 /// representable with a frame duration that is a power of two).
 pub(crate) fn time_base(rate: FrameRate) -> Option<TimeBase> {
     if rate.num <= 0 || rate.den <= 0 {

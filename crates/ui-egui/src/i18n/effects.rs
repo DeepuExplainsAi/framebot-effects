@@ -1182,7 +1182,7 @@ const JAPANESE_CATEGORIES: &[(&str, &str)] = &[
 ];
 
 /// Georgian (`ka`): one row per effect, ids from [`SIMPLIFIED_CHINESE`]. Written from the meaning
-/// of the English names, with the terms the Georgian menus and panels use (FilmCraft's Georgian
+/// of the English names, with the terms the Georgian menus and panels use (VE FrameBot AI's Georgian
 /// for the effects the two apps share). The brand names (`Cryptomatte`, `EXtractoR`, `IDentifier`,
 /// `Key Light`, `Unmult`) stay in English; `VR` and `OCIO` keep their prefix. The renamed effects
 /// are translated from their new descriptive names.

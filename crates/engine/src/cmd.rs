@@ -1,4 +1,4 @@
-//! The command registry. Ids follow After Effects' menu structure; every menu item, panel button,
+//! The command registry. Ids follow MG FrameBot AI' menu structure; every menu item, panel button,
 //! shortcut and viewer/timeline gesture maps to one of these.
 
 mod aep;

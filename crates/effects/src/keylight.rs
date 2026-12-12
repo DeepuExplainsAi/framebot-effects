@@ -1,4 +1,4 @@
-//! Screen Color Key — a full screen-colour keyer with the controls of After Effects' bundled
+//! Screen Color Key — a full screen-colour keyer with the controls of MG FrameBot AI' bundled
 //! "Keylight (1.2)" (that name is a trademark of its vendor, so the effect is registered as
 //! **Screen Color Key**; `lookup("Keylight (1.2)")` finds it through [`KEYLIGHT_ALIASES`]).
 //!

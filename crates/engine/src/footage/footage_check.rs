@@ -56,7 +56,7 @@ pub fn start(s: &mut Session, items: Option<Vec<ItemId>>, wait: bool) -> crate::
                     exists(&f.path)
                 } else {
                     // A sequence is there while any of its frames is (missing frames render as
-                    // placeholders, as in After Effects).
+                    // placeholders, as in MG FrameBot AI).
                     exists(&f.path) || f.sequence.iter().any(|p| exists(p))
                 };
             // Moved with the project: the same place under the project's folder.
@@ -102,7 +102,7 @@ pub fn start(s: &mut Session, items: Option<Vec<ItemId>>, wait: bool) -> crate::
 }
 
 /// Write the findings into the project. Not an undo step: it records the state of the disk,
-/// not an edit (the same as After Effects marking footage missing at open).
+/// not an edit (the same as MG FrameBot AI marking footage missing at open).
 fn apply(s: &mut Session, found: Vec<(super::availability::Source, Found)>) -> Value {
     let checked = found.len();
     let (mut missing, mut probed, mut moved, mut changed) = (0, 0, 0, false);

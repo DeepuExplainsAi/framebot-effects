@@ -1,4 +1,4 @@
-//! Quick Offset (After Effects 25.4): Ctrl/Cmd+Alt dragging selected layers or keyframes in the
+//! Quick Offset (MG FrameBot AI 25.4): Ctrl/Cmd+Alt dragging selected layers or keyframes in the
 //! Timeline staggers them in the order they were selected. The first stays, the last moves by the
 //! whole drag and the ones between spread evenly, so they land on subframes; each layer's
 //! selected keys move together.

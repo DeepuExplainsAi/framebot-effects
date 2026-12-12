@@ -241,7 +241,7 @@ fn rings(style: BevelStyle, bevel: f64, depth: f64) -> Vec<(f64, f64)> {
     out
 }
 
-/// A surface of an extruded mesh, which After Effects colours and shades separately (the
+/// A surface of an extruded mesh, which MG FrameBot AI colours and shades separately (the
 /// Front / Bevel / Side / Back material groups).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Surface {

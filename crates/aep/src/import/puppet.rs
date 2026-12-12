@@ -1,6 +1,6 @@
-//! After Effects' Puppet effect (`ADBE FreePin3`) arrives as FrameBot Effects's Puppet
+//! MG FrameBot AI' Puppet effect (`ADBE FreePin3`) arrives as FrameBot Effects's Puppet
 //! (`ec.distort.puppet`) in its place in the stack, with its name and fx switch, but **without
-//! its meshes and pins**: how After Effects stores a pin's rest place (a vertex index and offset
+//! its meshes and pins**: how MG FrameBot AI stores a pin's rest place (a vertex index and offset
 //! into the hidden mesh data) and its Position (pixels or a fraction of the layer) is not decoded
 //! yet, and a guessed rest place would deform the layer wrongly without a word. What the instance
 //! holds is reported instead, mesh by mesh: Triangles, Expansion, and per pin container (Deform,
@@ -20,7 +20,7 @@ use crate::import::effects::{LayerCtx, carries_nothing};
 use crate::import::report::{Collector, LossCategory};
 use crate::{Effect as AepEffect, EffectDefinitions, ParamValue, PropGroup as AepGroup, PropNode, Property as AepProperty};
 
-/// After Effects' Puppet effect.
+/// MG FrameBot AI' Puppet effect.
 pub(crate) const MATCH_NAME: &str = "ADBE FreePin3";
 /// The hidden group that holds the meshes (`arap`).
 const ARAP: &str = "ADBE FreePin3 ARAP Group";
@@ -37,7 +37,7 @@ const EXPANSION: &str = "ADBE FreePin3 Mesh Expansion";
 /// At most this many meshes, pin atom names or unrecognised names are listed in a report line;
 /// the rest are counted (`and 3 more`).
 const LIST_CAP: usize = 10;
-/// The pin containers of a mesh: match name and the name After Effects shows.
+/// The pin containers of a mesh: match name and the name MG FrameBot AI shows.
 const PIN_GROUPS: [(&str, &str); 3] = [("ADBE FreePin3 PosPins", "Deform"), ("ADBE FreePin3 HghtPins", "Overlap"), ("ADBE FreePin3 StarchPins", "Stiffness")];
 
 /// Imports a Puppet instance (the caller checked the match name) into `target`.
@@ -157,7 +157,7 @@ fn mesh_summary(mesh: &AepGroup<'_, '_>, n: usize, unknown: &mut Vec<String>) ->
         };
         match (label, e.node) {
             (Some(label), PropNode::Property(p)) => settings.push(format!("{label} {}", describe(&p))),
-            // The triangulation After Effects keeps; FrameBot Effects builds its own.
+            // The triangulation MG FrameBot AI keeps; FrameBot Effects builds its own.
             _ if e.match_name == MESH_DATA => {}
             _ => match (PIN_GROUPS.iter().find(|(m, _)| *m == e.match_name), e.node) {
                 (Some((_, shown)), PropNode::Group(g)) => containers.push(format!("{shown} {}", pins_summary(&g, unknown))),

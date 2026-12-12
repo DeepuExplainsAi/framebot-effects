@@ -275,7 +275,7 @@ fn new_light(s: &mut Session, p: &Value) -> Result<Value> {
     let name = str_p(p, "name").unwrap_or("Light 1").to_string();
     let t = time_p(s, p, Some(&comp));
     // Only the Advanced 3D renderer lights with Environment lights, so adding one switches a
-    // Classic 3D comp to it, like After Effects (inside the adding edit: one undo step).
+    // Classic 3D comp to it, like MG FrameBot AI (inside the adding edit: one undo step).
     let env = kind == LightKind::Environment;
     let (id, switched) = s.edit("New Light", None, |proj, st| {
         let mut l = build::layer(proj, &comp, &name, LayerSource::Light { kind }, (comp.width, comp.height), None);
@@ -512,7 +512,7 @@ enum ToolOp {
     Dolly(f64),
 }
 
-/// Which of After Effects' variants of a camera tool runs: what it turns about, pans at or
+/// Which of MG FrameBot AI' variants of a camera tool runs: what it turns about, pans at or
 /// dollies towards (`mode` of `camera.orbit` / `camera.pan` / `camera.dolly`).
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum ToolMode {

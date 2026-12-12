@@ -276,7 +276,7 @@ pub(super) fn after_last_path(contents: &PropGroup) -> usize {
 }
 
 /// Edit ▸ Duplicate with shape items, text animators or selectors selected: each is copied in
-/// place, above the original and named as After Effects does ("Rectangle 1" → "Rectangle 2"),
+/// place, above the original and named as MG FrameBot AI does ("Rectangle 1" → "Rectangle 2"),
 /// and the copies are selected.
 pub(crate) fn duplicate_contents(s: &mut Session, items: &[(LayerId, Uid)]) -> Result<Value> {
     let c = "edit.duplicate";

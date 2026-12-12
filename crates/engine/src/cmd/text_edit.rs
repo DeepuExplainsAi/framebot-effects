@@ -72,7 +72,7 @@ pub struct TextEdit {
     /// Character panel changes made with only a caret: the style the next typed text takes.
     #[serde(default)]
     pub pending: Option<CharStyle>,
-    /// The layer was made by a Type tool click. Kept when left empty, as After Effects does, so this
+    /// The layer was made by a Type tool click. Kept when left empty, as MG FrameBot AI does, so this
     /// only records how the edit began.
     #[serde(default)]
     pub created: bool,
@@ -377,7 +377,7 @@ fn edit(s: &mut Session, p: &Value) -> Result<Value> {
 
 /// `text.endEdit`: stop editing.
 ///
-/// A Type-tool layer the user clicked away from without typing is **kept**: After Effects leaves it in
+/// A Type-tool layer the user clicked away from without typing is **kept**: MG FrameBot AI leaves it in
 /// the timeline as `<空白のテキストレイヤー>`, and the layer came from the user's click rather than from a
 /// mistake to clean up. Deleting it took away something they could still type into.
 pub(crate) fn end_edit(s: &mut Session, _: &Value) -> Result<Value> {

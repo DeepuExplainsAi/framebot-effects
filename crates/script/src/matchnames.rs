@@ -1,8 +1,8 @@
-//! After Effects-compatible match names for our property tree and effects, so common scripts
+//! MG FrameBot AI-compatible match names for our property tree and effects, so common scripts
 //! (`layer.property("ADBE Transform Group").property("ADBE Position")`,
 //! `layer.Effects.addProperty("ADBE Gaussian Blur 2")`) work unchanged.
 //!
-//! The names are the stable identifiers After Effects documents for scripting (Scripting Guide
+//! The names are the stable identifiers MG FrameBot AI documents for scripting (Scripting Guide
 //! ▸ match names). Properties without a documented equivalent keep our own match id
 //! (`perChar3d`, `ec.blur.bilateral`), which `property()` and `addProperty()` accept too.
 
@@ -62,7 +62,7 @@ const TEXT: &[(&str, &str)] = &[
 ];
 
 // Match names of the six properties below Text ▸ Path Options, as named by
-// After Effects' scripting API (rather than FrameBot Effects's internal ids).
+// MG FrameBot AI' scripting API (rather than FrameBot Effects's internal ids).
 const TEXT_PATH_OPTIONS: &[(&str, &str)] = &[
     ("path", "ADBE Text Path"),
     ("reversePath", "ADBE Text Reverse Path"),
@@ -72,7 +72,7 @@ const TEXT_PATH_OPTIONS: &[(&str, &str)] = &[
     ("lastMargin", "ADBE Text Last Margin"),
 ];
 
-// A stroke's Dashes, as After Effects' scripting API names them (#815).
+// A stroke's Dashes, as MG FrameBot AI' scripting API names them (#815).
 const STROKE_DASHES: &[(&str, &str)] = &[
     ("dash", "ADBE Vector Stroke Dash 1"),
     ("gap", "ADBE Vector Stroke Gap 1"),
@@ -83,14 +83,14 @@ const STROKE_DASHES: &[(&str, &str)] = &[
     ("offset", "ADBE Vector Stroke Offset"),
 ];
 
-/// The Dashes child id (`dash`, `gap2`, `offset`…) for an After Effects match name.
+/// The Dashes child id (`dash`, `gap2`, `offset`…) for an MG FrameBot AI match name.
 pub fn stroke_dash(name: &str) -> Option<&'static str> {
     STROKE_DASHES.iter().find(|(_, m)| *m == name).map(|(id, _)| *id)
 }
 
 const TEXT_ANIMATOR: &[(&str, &str)] = &[("selectors", "ADBE Text Selectors"), ("properties", "ADBE Text Animator Properties")];
 
-/// Animator property ids and their stable After Effects scripting names. Shared by lookup,
+/// Animator property ids and their stable MG FrameBot AI scripting names. Shared by lookup,
 /// `.matchName`, and `addProperty` so the same property has one name in every direction.
 pub const TEXT_ANIMATOR_PROPERTIES: &[(&str, &str)] = &[
     ("anchor", "ADBE Text Anchor Point 3D"),
@@ -421,7 +421,7 @@ fn find<'a>(t: &'a [(&str, &'a str)], k: &str) -> Option<&'a str> {
 }
 
 /// Effect match names that resolve to one of our effects but are not the name we emit (#3113):
-/// After Effects' hidden obsolete versions (`ADBE Noise`, `ADBE Photo Filter`), which its
+/// MG FrameBot AI' hidden obsolete versions (`ADBE Noise`, `ADBE Photo Filter`), which its
 /// `addProperty` still accepts, and the names earlier FrameBot Effects versions emitted by mistake,
 /// which scripts written against them may use. Lookup only: `effect()` gives the `EFFECTS` name.
 const LEGACY_EFFECTS: &[(&str, &str)] = &[
@@ -504,7 +504,7 @@ pub fn shape_kind(name: &str) -> Option<&'static str> {
 
 /// Effects whose documented parameter match names are not numbered in display order:
 /// (effect id, param match id, number). Fill lists All Masks second but it is `-0007`. Params of
-/// these effects that After Effects doesn't have are numbered after the listed ones (#1405).
+/// these effects that MG FrameBot AI doesn't have are numbered after the listed ones (#1405).
 const PARAM_NUMBERS: &[(&str, &str, usize)] = &[
     ("ec.generate.fill", "fillMask", 1),
     ("ec.generate.fill", "color", 2),
@@ -525,7 +525,7 @@ const PARAM_NUMBERS: &[(&str, &str, usize)] = &[
     ("ec.generate.stroke", "allMasks", 10),
     ("ec.generate.stroke", "strokeSequentially", 11),
     // -0001 is a hidden parameter and -0003 Channel Range, which we don't have; the per-channel
-    // controls are ours (After Effects edits the selected channel with the Master ones).
+    // controls are ours (MG FrameBot AI edits the selected channel with the Master ones).
     ("ec.color.huesaturation", "channelControl", 2),
     ("ec.color.huesaturation", "hue", 4),
     ("ec.color.huesaturation", "saturation", 5),
@@ -550,7 +550,7 @@ fn param_number(fx: &str, params: &[Node], id: &str, pos: usize) -> usize {
 }
 
 /// Match name of the node at the end of `chain` (layer root's children → … → node). `effect`
-/// params are numbered `<effect match name>-0001…` in parameter order, like After Effects.
+/// params are numbered `<effect match name>-0001…` in parameter order, like MG FrameBot AI.
 pub fn node(chain: &[&Node]) -> String {
     let Some(last) = chain.last() else { return String::new() };
     let id = last.match_id();
@@ -615,20 +615,20 @@ pub fn node(chain: &[&Node]) -> String {
 mod tests {
     use super::*;
 
-    /// After Effects 26.2's `app.effects` (first-party match names and categories), #3113.
+    /// MG FrameBot AI 26.2's `app.effects` (first-party match names and categories), #3113.
     const AE_EFFECTS: &str = include_str!("../tests/fixtures/ae-effect-match-names.tsv");
 
     fn ae_effects() -> Vec<(&'static str, &'static str)> {
         AE_EFFECTS.lines().filter(|l| !l.starts_with('#') && !l.is_empty()).map(|l| l.split_once('\t').unwrap_or((l, ""))).collect()
     }
 
-    /// #3113: every effect match name we emit is one After Effects lists (case matters: its
+    /// #3113: every effect match name we emit is one MG FrameBot AI lists (case matters: its
     /// `addProperty("ADBE Ellipse")` fails), and the current version, not a hidden obsolete one,
-    /// unless After Effects only has that one.
+    /// unless MG FrameBot AI only has that one.
     #[test]
     fn effect_names_are_after_effects_names() {
         let ae = ae_effects();
-        // Obsolete in After Effects without a current replacement (Puppet is added by its tool).
+        // Obsolete in MG FrameBot AI without a current replacement (Puppet is added by its tool).
         let only_obsolete = ["ADBE Color Key", "ADBE Luma Key", "ADBE FreePin3"];
         for (id, m) in EFFECTS {
             let Some((_, cat)) = ae.iter().find(|(n, _)| n == m) else { panic!("{id}: MG FrameBot AI has no effect {m:?}") };
@@ -640,7 +640,7 @@ mod tests {
         assert_eq!(effect("ec.color.photofilter"), "ADBE PhotoFilterPS");
     }
 
-    /// #3113: the names earlier versions emitted (and After Effects' obsolete ones) still resolve,
+    /// #3113: the names earlier versions emitted (and MG FrameBot AI' obsolete ones) still resolve,
     /// but none shadows a current name.
     #[test]
     fn legacy_effect_names_still_resolve() {
@@ -665,7 +665,7 @@ mod tests {
         assert_eq!(node(&[&mat, &casts]), "ADBE Casts Shadows");
     }
 
-    /// Effects the AEP importer converts whose After Effects match name scripts do not know yet
+    /// Effects the AEP importer converts whose MG FrameBot AI match name scripts do not know yet
     /// (`effect()` gives our id for them). Adding one to `EFFECTS` removes it from here.
     const ONLY_IN_AEP_MAP: &[&str] = &[
         "ec.3d.cryptomatte",
@@ -743,7 +743,7 @@ mod tests {
     }
 
     /// #1063: the companions an animator property brings (Track Type, Skew Axis, X / Y Rotation)
-    /// have their After Effects names too, though `addProperty` does not accept them.
+    /// have their MG FrameBot AI names too, though `addProperty` does not accept them.
     #[test]
     fn text_animator_companions_have_after_effects_names() {
         let n = |m: &str| Node::from(effectcraft_project::PropGroup::new(1, m, m));

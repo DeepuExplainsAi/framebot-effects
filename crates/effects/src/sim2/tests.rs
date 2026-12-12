@@ -35,7 +35,7 @@ fn ball_action_draws_balls() {
     assert!(sum_diff(&a, &sc) > 1.0);
 }
 
-/// #3197: CC Ball Action has After Effects' controls (since 24.2), in its order, with its
+/// #3197: CC Ball Action has MG FrameBot AI' controls (since 24.2), in its order, with its
 /// defaults: Coloring, Shading, Scatter Motion (formerly Instability State), Displace and
 /// Displace Property were missing.
 #[test]
@@ -68,7 +68,7 @@ fn ball_action_has_after_effects_controls() {
     // engine test `opening_an_old_project_upgrades_effect_instances` covers every alias.
 }
 
-/// #3197: the new controls at After Effects' defaults draw exactly what CC Ball Action drew
+/// #3197: the new controls at MG FrameBot AI' defaults draw exactly what CC Ball Action drew
 /// before (the lit sphere, a smooth colour sample, no displacement).
 #[test]
 fn ball_action_new_controls_at_defaults_keep_the_render() {

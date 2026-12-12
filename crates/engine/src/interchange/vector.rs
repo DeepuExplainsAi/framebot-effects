@@ -279,7 +279,7 @@ pub fn is_vector(f: &effectcraft_project::Footage) -> bool {
 }
 
 /// `doc` (the document of footage `f`) in the footage's layer pixels, as the renderer draws it
-/// ([`effectcraft_render::vector_fit`]): a placed page of an After Effects project is scaled to
+/// ([`effectcraft_render::vector_fit`]): a placed page of an MG FrameBot AI project is scaled to
 /// fill the size stored for it; other footage is unchanged.
 pub fn fitted_to_footage(mut doc: Doc, f: &effectcraft_project::Footage) -> Doc {
     let (_, [sx, sy]) = effectcraft_render::vector_fit(f, [doc.width, doc.height], doc.pixel_size(), 1.0);
@@ -290,7 +290,7 @@ pub fn fitted_to_footage(mut doc: Doc, f: &effectcraft_project::Footage) -> Doc 
     doc
 }
 
-/// Create Shapes from Vector Layer on a placed page of an After Effects project: a hidden shape
+/// Create Shapes from Vector Layer on a placed page of an MG FrameBot AI project: a hidden shape
 /// layer filling the frame the footage is drawn in (its `width` × `height` raster, in the layer
 /// pixels of [`fitted_to_footage`]'s document), to be the Alpha track matte of every layer made
 /// from the page, so bleed, art past the artboard and the page's background stay hidden as on
@@ -592,7 +592,7 @@ pub fn shapes_from_vector(proj: &mut Project, comp: &Comp, src: &Layer, doc: &Do
     l
 }
 
-/// Edit ▸ Paste of SVG markup (After Effects 26.3 pastes copied vector artwork as shape layers):
+/// Edit ▸ Paste of SVG markup (MG FrameBot AI 26.3 pastes copied vector artwork as shape layers):
 /// a shape layer named `name` with the document's shapes, its Anchor Point at the centre of the
 /// SVG canvas and its Position at the comp centre, so the canvas lands centred in the comp.
 pub fn shapes_from_svg(proj: &mut Project, comp: &Comp, doc: &Doc, name: &str) -> Layer {
@@ -660,7 +660,7 @@ pub fn shapes_from_text(proj: &mut Project, comp: &Comp, ctx_project: &Project, 
             groups.push(group(&mut ids, &name, items, 1.0));
         }
     }
-    // First character on top, as in After Effects.
+    // First character on top, as in MG FrameBot AI.
     if let Some(c) = l.props.sub_mut("contents") {
         c.children.extend(groups.into_iter().map(Into::into));
     }

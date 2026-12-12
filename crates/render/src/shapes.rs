@@ -1,5 +1,5 @@
 //! Shape-layer contents: groups, parametric paths, fills, strokes, gradients and path operators,
-//! with the After Effects stacking semantics:
+//! with the MG FrameBot AI stacking semantics:
 //!
 //! - path operators (Trim Paths, Round Corners, Offset Paths, Pucker & Bloat, Twist, Zig Zag,
 //!   Wiggle Paths, Wiggle Transform, Merge Paths, Repeater) act on all paths above them in the
@@ -48,7 +48,7 @@ enum Paint {
 }
 
 /// A paint item. It references path *slots* rather than copies of the geometry: path operators
-/// further down the stack rewrite the slots in place, so (as in After Effects) a Trim Paths or
+/// further down the stack rewrite the slots in place, so (as in MG FrameBot AI) a Trim Paths or
 /// Round Corners placed below a fill or stroke still changes what that paint draws.
 #[derive(Clone, Debug)]
 struct Draw {
@@ -437,7 +437,7 @@ fn collect_in(ctx: &EvalCtx, layer: &Layer, contents: &PropGroup, arena: &mut Ve
                 let input: Vec<BezPath> = live.iter().map(|&i| arena[i].clone()).collect();
                 arena.push(ops::merge(&input, mode));
                 live = vec![arena.len() - 1];
-                // As in After Effects, the merged path replaces its inputs and only the paint items
+                // As in MG FrameBot AI, the merged path replaces its inputs and only the paint items
                 // below it paint it: every draw so far paints inputs of this merge, in its own group
                 // or in the groups above it, so none of them renders (#2175). A Merge Paths saved
                 // before that (Keep Group Paint on, or no such property) keeps the paint inside the
@@ -515,7 +515,7 @@ fn collect_in(ctx: &EvalCtx, layer: &Layer, contents: &PropGroup, arena: &mut Ve
                 for i in order {
                     let m = step(i as f64 + offset);
                     // Copy i's opacity moves 1 / Copies of the way from Start to End Opacity per
-                    // copy, so the last copy stops one step short of End Opacity (After Effects
+                    // copy, so the last copy stops one step short of End Opacity (MG FrameBot AI
                     // 2026, case 709: 3 copies, End Opacity 40 give 100 %, 80 %, 60 %).
                     let t = if copies > 0.0 { (i as f64 / copies) as f32 } else { 0.0 };
                     let opk = so + (eo - so) * t;
@@ -721,7 +721,7 @@ pub fn group_at(ctx: &EvalCtx, layer: &Layer, contents: &PropGroup, p: [f64; 2])
     draw.group
 }
 
-/// Local-space visual bounds of a draw, as After Effects' layer bounds (`sourceRectAtTime` with
+/// Local-space visual bounds of a draw, as MG FrameBot AI' layer bounds (`sourceRectAtTime` with
 /// extents): the path bounds, plus half the stroke width for strokes. No anti-aliasing or miter
 /// padding, so snapping and Align put edges exactly together (#352).
 fn visual_bounds(d: &Draw, paths: &[BezPath]) -> Option<kurbo::Rect> {

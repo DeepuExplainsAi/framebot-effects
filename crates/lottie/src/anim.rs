@@ -1,6 +1,6 @@
 //! Animated properties: FrameBot Effects keyframes ↔ Lottie keyframes, through `craft-lottie`'s
 //! property encoding ([`craft_lottie::read_prop`], [`craft_lottie::write_prop`]) and its
-//! conversion between a segment's normalised Bezier ease and After Effects' speed and influence
+//! conversion between a segment's normalised Bezier ease and MG FrameBot AI' speed and influence
 //! ([`Tangents`]). Spatial properties ease along the motion path (Δv = arc length, one
 //! dimension) and carry `to`/`ti` spatial tangents.
 

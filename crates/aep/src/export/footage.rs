@@ -1,5 +1,5 @@
 //! Footage items (files), built in code per kind ([`FtProtos::build`]) with the layout of the items
-//! After Effects writes when it imports a file of that kind: png still 607, jpeg 605, OpenEXR 604,
+//! MG FrameBot AI writes when it imports a file of that kind: png still 607, jpeg 605, OpenEXR 604,
 //! TIFF 613, H.264 mp4 606, QuickTime mov 612, WAV 351, png sequence 353, OpenEXR sequence 603,
 //! jpeg sequence 611, Targa, Photoshop, Illustrator and EPS 650-653. The colour management names
 //! our own sRGB profile (`icc.rs`). The exporter then writes the decoded fields
@@ -13,7 +13,7 @@
 //! * `opti` of png: width, height and the first file's name;
 //! * the item header: id, label, name; a fresh `pgui`.
 //!
-//! After Effects reads the format options of the other kinds from the file (their `opti` beyond
+//! MG FrameBot AI reads the format options of the other kinds from the file (their `opti` beyond
 //! the header can be zero: read-backs v-fN-zoptiA).
 
 use effectcraft_project::{Footage, FootageKind};
@@ -163,7 +163,7 @@ fn parse_numbered(name: &str) -> Option<(String, u32, u32, String)> {
     Some((stem.get(..split)?.to_string(), number, u32::try_from(digits).ok()?, name.get(dot..)?.to_string()))
 }
 
-/// Whole frames at an integer rate, or `None` (a rate After Effects' footage header stores as an
+/// Whole frames at an integer rate, or `None` (a rate MG FrameBot AI' footage header stores as an
 /// integer: 30 in 353 and 603, 25 in 606).
 fn integer_rate(f: &Footage) -> Option<u32> {
     let r = f.frame_rate;
@@ -177,7 +177,7 @@ pub(crate) fn plan_footage(name: &str, f: &Footage, col: &mut Collector) -> Opti
         col.lose(LossCategory::FootageItems, what("one layer of a layered file is not exported"));
         return None;
     }
-    // Interpret Footage settings other than the defaults are not written (After Effects
+    // Interpret Footage settings other than the defaults are not written (MG FrameBot AI
     // interprets the file itself).
     let d = Footage::default();
     let unwritten = [
@@ -337,7 +337,7 @@ pub(crate) fn plan_footage(name: &str, f: &Footage, col: &mut Collector) -> Opti
     Some(plan)
 }
 
-/// The alias JSON After Effects reads (`Als2/alas`, 126, 351, 353, 603), with the path escaped.
+/// The alias JSON MG FrameBot AI reads (`Als2/alas`, 126, 351, 353, 603), with the path escaped.
 pub(crate) fn alias_json(p: &FootagePlan) -> Vec<u8> {
     let mut path = String::with_capacity(p.alias.len() + 8);
     for c in p.alias.chars() {
@@ -396,7 +396,7 @@ enum Clrs {
     Video(&'static str),
 }
 
-/// The colour description After Effects gives a JPEG, a jpeg sequence and a ProRes clip.
+/// The colour description MG FrameBot AI gives a JPEG, a jpeg sequence and a ProRes clip.
 const BT709_FULL: &str = r#"{"baseColorProfile":{"colorProfileName":"BT.709 RGB Full"},"baseProfileType":1}"#;
 /// The colour description of an H.264 clip.
 const BT709_DISPLAY: &str =
@@ -434,7 +434,7 @@ fn spec(kind: FtKind) -> KindSpec {
     KindSpec { tag, idta23, bpp, b73, opti, clrs }
 }
 
-/// The colour-management list of a kind (the order After Effects writes).
+/// The colour-management list of a kind (the order MG FrameBot AI writes).
 fn clrs(kind: Clrs) -> Chunk<'static> {
     use crate::export::base::utf8;
     let icc = crate::export::icc::srgb();
@@ -561,7 +561,7 @@ pub(crate) fn build_footage(protos: &FtProtos, id: u32, label: u8, name: &str, p
         put_u32(idta, 16, id)?;
         put_u8(idta, 58, label)?;
     }
-    // After Effects names a footage item after its file and then stores no name of its own (126,
+    // MG FrameBot AI names a footage item after its file and then stores no name of its own (126,
     // 603-607); a name of the user's is the item's `Utf8`. The WAV prototype keeps the name (351).
     let default = match &p.numbering {
         Some(n) => format!("{}[{:0w$}-{:0w$}]{}", n.prefix, n.start, n.end, n.suffix, w = usize::try_from(n.digits.min(16)).unwrap_or(0)),
@@ -631,7 +631,7 @@ pub(crate) fn build_footage(protos: &FtProtos, id: u32, label: u8, name: &str, p
 mod tests {
     use super::*;
 
-    /// Every kind's item has the chunks After Effects refuses it without (`CLRS`, `ftgi`: read-backs
+    /// Every kind's item has the chunks MG FrameBot AI refuses it without (`CLRS`, `ftgi`: read-backs
     /// u-noclrs, u-noftgi) and the f-records after it; `opti` has its header and its size.
     #[test]
     fn every_kind_has_what_after_effects_needs() {

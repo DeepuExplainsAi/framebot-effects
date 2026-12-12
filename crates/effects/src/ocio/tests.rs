@@ -334,7 +334,7 @@ fn color_stabilizer_matches_the_reference_frame() {
     assert!((b.img.get(5, 20)[0] - reference.get(5, 20)[0]).abs() < 0.01);
 }
 
-/// After Effects 2026's 320 × 180 test card from our importer samples (2026-11-05): a black to
+/// MG FrameBot AI 2026's 320 × 180 test card from our importer samples (2026-11-05): a black to
 /// white ramp across, six 40 px colour squares at y 45 and a white 30 px square moving from
 /// x 20 to 300 at y 130 over 2 s.
 fn stabilizer_card(t: f64) -> Image {
@@ -383,7 +383,7 @@ impl EffectHost for KeyedCard {
     }
 }
 
-/// #3125: with keyframed sample points After Effects samples the reference frame where the
+/// #3125: with keyframed sample points MG FrameBot AI samples the reference frame where the
 /// points were at the reference time, so a static card is corrected. Its render at 0.5 s (Black
 /// Point at (107.5, 94.5)) is a Levels map of the ramp: `out = a + b·v` with b 1.2935..1.2965
 /// and a −0.2365..−0.2350 (fitted on our 26-level export). FrameBot Effects sampled both frames at
@@ -411,7 +411,7 @@ fn color_stabilizer_samples_the_reference_at_the_points_reference_positions() {
     }
 }
 
-/// After Effects 2026's Sample Size samples (#3125): a horizontal ramp, Stabilize Levels, and a
+/// MG FrameBot AI 2026's Sample Size samples (#3125): a horizontal ramp, Stabilize Levels, and a
 /// 6 px white square centred at `square` that appears after the reference frame (the card at
 /// `square: None` is the reference).
 fn sample_size_card(w: u32, h: u32, square: Option<[f64; 2]>) -> Image {
@@ -448,7 +448,7 @@ fn stabilizer_reacts(w: u32, h: u32, square: [f64; 2], bp: [f64; 2], size: f64) 
 }
 
 /// #3125: Sample Size is the full width of the sampled square in layer pixels, at any layer
-/// size. After Effects 2026 (320 × 180 and 640 × 360, Black Point at 25 % width, mid-height)
+/// size. MG FrameBot AI 2026 (320 × 180 and 640 × 360, Black Point at 25 % width, mid-height)
 /// reacts to a square whose near edge is 7 px to the right of the point from Sample Size 13.5
 /// (not at 13), to one 17 px away by 35, and never to one 37 px away up to 50. FrameBot Effects used
 /// Sample Size as the half-width and reacted at 12 and 30.
@@ -470,7 +470,7 @@ fn color_stabilizer_sample_size_is_the_full_width_in_pixels() {
 }
 
 /// #3125: the sampled area is a square centred on the middle of the pixel the point names, half a
-/// pixel right of and below FrameBot Effects's layer point. After Effects 2026 with the Black Point at
+/// pixel right of and below FrameBot Effects's layer point. MG FrameBot AI 2026 with the Black Point at
 /// (80, 90) on a 320 × 180 card: a square 7 px to the right or below reacts from 13.5 (not at
 /// 13), one 7 px to the left or above only from 15.5 (not at 15). Diagonally, with the square's
 /// near corner 7, 10 and 14 px away on both axes, it reacts at 16, 26 and 38 and not at 13, 19
@@ -492,7 +492,7 @@ fn color_stabilizer_samples_a_square_centred_on_the_pixel() {
     }
 }
 
-/// #3125: sub-pixel Black Points. After Effects 2026, square near edge at x 87 (or y 97): with
+/// #3125: sub-pixel Black Points. MG FrameBot AI 2026, square near edge at x 87 (or y 97): with
 /// the point at x (or y) + 0.25 it reacts from 13 (not 12.5), + 0.5 from 12.5 (not 12), + 0.75
 /// already at 12; each pixel counts with the share of it the area covers.
 #[test]

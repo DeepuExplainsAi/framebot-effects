@@ -27,11 +27,11 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
     // All the selected models in one edit: one undo (or redo) removes (or restores) every
     // instance at once, as one command in the History panel.
     if op == "instance3d" {
-        // After Effects' Create 3D Layer Instance (Layer ▸ Create): 3D model layers take
+        // MG FrameBot AI' Create 3D Layer Instance (Layer ▸ Create): 3D model layers take
         // no masks or effects, so a comp-sized solid goes at the top of the layer stack
         // with a 3D Layer Instance effect referencing the model — a 2D copy of its render,
         // through the comp's camera, that 2D effects can be applied to. The model is switched
-        // off, as After Effects does (back on to keep its shadow).
+        // off, as MG FrameBot AI does (back on to keep its shadow).
         let comp = s.project.comp(cid).ok_or(EngineError::NoComp)?.clone();
         let mut eligible = vec![];
         for lid in &lids {
@@ -67,7 +67,7 @@ fn create(s: &mut Session, p: &Value) -> Result<Value> {
                     if let Some(fxg) = l.props.sub_mut("effects") {
                         fxg.children.push(g.into());
                     }
-                    // The model is switched off (After Effects turns the referenced layer off);
+                    // The model is switched off (MG FrameBot AI turns the referenced layer off);
                     // the copies go at the top of the stack, selected.
                     let c = proj.comp_mut(cid).ok_or(EngineError::NoComp)?;
                     if let Some(m) = c.layers.iter_mut().find(|x| x.id == *lid) {

@@ -1,7 +1,7 @@
 //! The prototypes the exporter clones and edits, all built in code: the project skeleton
 //! (`base`), the layer blocks (`skeleton`, `tree_defs`), and the records of Transform, masks,
 //! effects, layer styles, footage, text and text animators (see `docs/aep-export.md`). Nothing is
-//! read from a file After Effects wrote; each layout was checked by After Effects reading the
+//! read from a file MG FrameBot AI wrote; each layout was checked by MG FrameBot AI reading the
 //! export back.
 
 use crate::{AepFile, Chunk};

@@ -1,7 +1,7 @@
 //! Auto-save and crash recovery (PRJ-7).
 //!
 //! - **Auto-save**: every *n* minutes a dirty project is written to an "FrameBot Effects Auto-Save"
-//!   folder next to it (or a custom folder) as `<name> auto-save N.ecproj`, the After Effects
+//!   folder next to it (or a custom folder) as `<name> auto-save N.ecproj`, the MG FrameBot AI
 //!   naming. Slots rotate through 1…max versions, overwriting the oldest. Writes are atomic
 //!   (temporary file + rename), so a crash mid-write never damages the previous auto-save.
 //! - **Crash recovery**: while the app runs, a sentinel (`session.lock` in the config store)
@@ -268,7 +268,7 @@ pub fn end(store: &dyn ConfigStore) {
     let _ = store.remove(SENTINEL);
 }
 
-/// After Effects' Increment and Save name: `Intro.ecproj` → `Intro 2.ecproj`, `Intro 2.ecproj`
+/// MG FrameBot AI' Increment and Save name: `Intro.ecproj` → `Intro 2.ecproj`, `Intro 2.ecproj`
 /// → `Intro 3.ecproj` (skipping names that exist; the extension, `.ecprojx` too, is kept).
 pub fn increment_path(path: &str, exists: impl Fn(&str) -> bool) -> String {
     let p = Path::new(path);

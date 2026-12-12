@@ -6,7 +6,7 @@
 //!    app before anything reads this module: every file below then stays in that private folder.
 //! 2. `EFFECTCRAFT_CONFIG_DIR`, when set (tests, agents, custom setups).
 //! 3. **Portable mode** (#993): a marker file ([`PORTABLE_MARKERS`]) beside the executable puts
-//!    everything in `<exe dir>/EffectCraftData`, so a portable copy on a USB stick leaves nothing in
+//!    everything in `<exe dir>/MG FrameBot AIData`, so a portable copy on a USB stick leaves nothing in
 //!    `%APPDATA%`. The Windows portable zip ships with `portable.txt`; the MSI doesn't. If that
 //!    folder can't be written (read-only medium, Program Files), a warning is logged and the
 //!    platform folder is used.
@@ -27,7 +27,7 @@ pub const PORTABLE_DATA_DIR: &str = "MG FrameBot AIData";
 pub enum Mode {
     /// `EFFECTCRAFT_CONFIG_DIR`.
     Override,
-    /// `<exe dir>/EffectCraftData`.
+    /// `<exe dir>/MG FrameBot AIData`.
     Portable,
     /// The platform's per-user config directory.
     Platform,

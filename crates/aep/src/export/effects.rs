@@ -1,8 +1,8 @@
 //! Effects: the inverse of the importer, through the same table (`crate::effect_map`).
-//! An FrameBot Effects effect the table maps is written as the After Effects effect it came from:
+//! An FrameBot Effects effect the table maps is written as the MG FrameBot AI effect it came from:
 //!
 //! * the instance is the effect's default instance, built in code from the effect table
-//!   (`fx_defs`, `fxsynth`: `tdmn` + `sspc` with its full `parT` and the records After Effects
+//!   (`fx_defs`, `fxsynth`: `tdmn` + `sspc` with its full `parT` and the records MG FrameBot AI
 //!   always keeps: the input layer, buttons, group markers, hidden entries, arbitrary data), with
 //!   its instance name and the owning layer's id in the input-layer record;
 //! * a parameter whose value differs from its `pard` default gets a value record (absent =
@@ -12,7 +12,7 @@
 //!   slider's `tdum` / `tduM` repeat its `pard` slider range (float sliders `f32` @112 / @116,
 //!   fixed sliders 16.16 and integer sliders `i32` @132 / @136); its `tdsn` is the parameter's
 //!   name (a checkbox's `pdnm` label); `tests/effects.rs` rebuilds every value record of every
-//!   effect fixture and compares it with After Effects' bytes;
+//!   effect fixture and compares it with MG FrameBot AI' bytes;
 //! * a keyed parameter turns its record into the keyed form of its kind (fixed slider 363, colour
 //!   364, point 382, float slider 397: `tdb4@5` bit 0 cleared, `cdat` replaced by the key list);
 //! * an expression is stored as on any property (534, R15);
@@ -54,7 +54,7 @@ pub(crate) enum PKind {
     Angle,
     /// An integer slider (pard type 1).
     Int,
-    /// A float slider, stored as the float32 After Effects keeps (widened to f64).
+    /// A float slider, stored as the float32 MG FrameBot AI keeps (widened to f64).
     Float,
     /// A popup, stored 1-based.
     Popup,
@@ -134,7 +134,7 @@ pub(crate) struct EffectPlan {
 /// is the chosen layer's id, the owning layer's own id by default, 0 for None; 320, 321, 904).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum LayerPick {
-    /// The layer that owns the effect (After Effects' default).
+    /// The layer that owns the effect (MG FrameBot AI' default).
     Owner,
     /// None.
     Nothing,
@@ -184,7 +184,7 @@ impl ParDef {
             // On when the stored word is not 0 (as the importer reads it).
             4 => vec![if d(0).round().max(0.0) as u32 != 0 { 1.0 } else { 0.0 }],
             7 => vec![f64::from(d(0).round().clamp(0.0, f64::from(u16::MAX)) as u32)],
-            // Fractions of the layer, or percent after an After Effects re-save (see the reader).
+            // Fractions of the layer, or percent after an MG FrameBot AI re-save (see the reader).
             6 => {
                 let pt = [fixed(d(0)), fixed(d(1))];
                 if pt.iter().any(|c| c.abs() > 1.0 + 1e-9) { pt.iter().map(|c| c / 100.0).collect() } else { pt.to_vec() }
@@ -236,7 +236,7 @@ fn stored(conv: Conv, kind: PKind, v: &Value, size: (f64, f64), ui: &ParamUi) ->
     let g = |i: usize| c.get(i).copied().and_then(sane);
     let one = |x: f64| -> Vec<f64> {
         match kind {
-            // The float32 After Effects keeps (393, 394).
+            // The float32 MG FrameBot AI keeps (393, 394).
             PKind::Float => vec![f64::from(x as f32)],
             PKind::Int => vec![x.round()],
             _ => vec![x],
@@ -262,7 +262,7 @@ fn stored(conv: Conv, kind: PKind, v: &Value, size: (f64, f64), ui: &ParamUi) ->
             };
             let ParamUi::Popup { options } = ui else { return None };
             let name = options.get(i)?;
-            // The prototype's `pdnm` names no items: the table's are After Effects'.
+            // The prototype's `pdnm` names no items: the table's are MG FrameBot AI'.
             let at = items.iter().position(|f| f.trim() != "(-" && popup_keys_match(f, name))?;
             vec![f64::from(u32::try_from(at).ok()?.checked_add(1)?)]
         }
@@ -271,8 +271,8 @@ fn stored(conv: Conv, kind: PKind, v: &Value, size: (f64, f64), ui: &ParamUi) ->
     })
 }
 
-/// Whether a popup's items are After Effects' items in the same order (separators included, as
-/// After Effects counts them), so an expression's 1-based result picks the same item in both.
+/// Whether a popup's items are MG FrameBot AI' items in the same order (separators included, as
+/// MG FrameBot AI counts them), so an expression's 1-based result picks the same item in both.
 fn same_popup_order(items: &[&str], ui: &ParamUi) -> bool {
     let ParamUi::Popup { options } = ui else { return false };
     items.len() == options.len() && items.iter().zip(options).all(|(f, o)| f.trim() != "(-" && popup_keys_match(f, o))
@@ -287,7 +287,7 @@ fn stored_reported(conv: Conv, kind: PKind, v: &Value, (size, ui): ((f64, f64), 
         if c.iter().take(3).any(|x| !(0.0..=1.0).contains(x)) {
             col.lose(LossCategory::InvalidValues, format!("{what}: a colour channel outside 0 to 1 is written as the nearest limit"));
         }
-        // After Effects' colour parameters have no opacity (written as 255); Drop Shadow, for
+        // MG FrameBot AI' colour parameters have no opacity (written as 255); Drop Shadow, for
         // one, uses FrameBot Effects's.
         if c.get(3).is_some_and(|a| a.to_bits() != 1f64.to_bits()) {
             col.lose(LossCategory::Effects, format!("{what}: the colour's opacity is not written"));
@@ -312,7 +312,7 @@ fn is_default(kind: PKind, s: &[f64], def: &ParDef) -> bool {
         (a - b).abs() <= t
     };
     match kind {
-        // Alpha is not editable in After Effects; the RGB channels decide.
+        // Alpha is not editable in MG FrameBot AI; the RGB channels decide.
         PKind::Color => s.get(1..4).zip(def.default.get(1..4)).is_some_and(|(a, b)| a.iter().zip(b).all(|(x, y)| tol(*x, *y))),
         _ => s.len() == def.default.len() && s.iter().zip(&def.default).all(|(a, b)| tol(*a, *b)),
     }
@@ -402,9 +402,9 @@ fn plan_layer_param(layer: &Layer, g: &PropGroup, target: &str, own: bool, prop:
             LayerPick::Owner
         }
     };
-    // After Effects hands the named layer's source to the effect (904 E24, the importer's
+    // MG FrameBot AI hands the named layer's source to the effect (904 E24, the importer's
     // companion `Source` = 0); another choice is not sampled. Layer Control (`own`) has no
-    // source choice in After Effects: it only names the layer.
+    // source choice in MG FrameBot AI: it only names the layer.
     if let LayerPick::Layer(_) = pick
         && !own
         && g.prop(&format!("{target}Source")).is_some_and(|s| !matches!(s.value, Value::Enum(0)))
@@ -502,8 +502,8 @@ fn static_str<'p>(g: &'p PropGroup, id: &str, here: &str, col: &mut Collector) -
     }
 }
 
-/// Curves (FORMAT S.1): FrameBot Effects's points (0..1) as After Effects' whole 0..255 points, with
-/// the lookup tables After Effects stores for them (the natural spline); `None` at the default.
+/// Curves (FORMAT S.1): FrameBot Effects's points (0..1) as MG FrameBot AI' whole 0..255 points, with
+/// the lookup tables MG FrameBot AI stores for them (the natural spline); `None` at the default.
 fn plan_curves(g: &PropGroup, pdefs: &HashMap<u16, ParDef>, here: &str, col: &mut Collector) -> Option<(u16, Vec<u8>)> {
     let mut curves: [Vec<(u8, u8)>; 5] = Default::default();
     for (slot, id) in curves.iter_mut().zip(["rgb", "red", "green", "blue", "alpha"]) {
@@ -550,7 +550,7 @@ fn plan_curves(g: &PropGroup, pdefs: &HashMap<u16, ParDef>, here: &str, col: &mu
     }
 }
 
-/// Mesh Warp (FORMAT S.2): FrameBot Effects's per-vertex pixel offsets as After Effects' vertices
+/// Mesh Warp (FORMAT S.2): FrameBot Effects's per-vertex pixel offsets as MG FrameBot AI' vertices
 /// (fractions of the layer) with their default handles moved along; `None` at the default.
 fn plan_mesh(g: &PropGroup, pdefs: &HashMap<u16, ParDef>, size: (f64, f64), here: &str, col: &mut Collector) -> Option<(u16, Vec<u8>)> {
     let int = |id: &str| g.prop(id).map(|p| p.value.as_f64().round().clamp(1.0, 31.0) as u32).unwrap_or(7);
@@ -693,7 +693,7 @@ fn plan_param(pin: ParamIn<'_>, index: u16, cp: &CompPlan, here: &str, col: &mut
         col.exported.expressions = col.exported.expressions.saturating_add(1);
         // The expression is written as it is; where the stored value is scaled (a percent or
         // factor parameter has other units) or a popup's items are in another order, its result
-        // means something else in After Effects. Popups count from 1 in both programs' expressions.
+        // means something else in MG FrameBot AI. Popups count from 1 in both programs' expressions.
         let other_units = match conv {
             Conv::Popup { items, .. } => !same_popup_order(items, &prop.ui),
             Conv::Percent { valid_max } => (valid_max - 100.0).abs() > 1e-9,
@@ -739,7 +739,7 @@ fn plan_param(pin: ParamIn<'_>, index: u16, cp: &CompPlan, here: &str, col: &mut
 fn plan_keys(pin: ParamIn<'_>, cp: &CompPlan, what: &str, col: &mut Collector) -> Vec<KeyPlan> {
     let ParamIn { conv, kind, prop, size, .. } = pin;
     let timed = timed_keys(&prop.keys, &cp.tb, what, "key", col);
-    // The ease of colour keys is sampled only as speed 0 / influence 0, which After Effects
+    // The ease of colour keys is sampled only as speed 0 / influence 0, which MG FrameBot AI
     // interpolates linearly (598): a colour key is written linear.
     let ease_ok = matches!(kind, PKind::Fixed | PKind::Float | PKind::Point);
     // Ease speeds are in stored units per second; a point's in pixels per second over the layer

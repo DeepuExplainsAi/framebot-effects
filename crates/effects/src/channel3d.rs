@@ -46,7 +46,7 @@ const READS_AUX: [&str; 8] = [
 ];
 
 /// The parameters that pick which channels or which Cryptomatte layer an effect reads. They
-/// can't be animated (no stopwatch, no keyframes, no expression), as in After Effects: the
+/// can't be animated (no stopwatch, no keyframes, no expression), as in MG FrameBot AI: the
 /// channels a frame needs are known before it renders, from these values alone (#3271).
 const CHANNEL_PARAMS: [(&str, &[&str]); 5] = [
     ("ec.3d.channelextract", &["channel"]),
@@ -89,7 +89,7 @@ pub fn aux_needs(id: &str, params: &crate::Params) -> Option<Vec<AuxLookup>> {
             _ => vec![find(&["R"]), find(&["G"]), find(&["B"])],
         },
         "ec.3d.depthmatte" | "ec.3d.depthoffield" | "ec.3d.fog3d" => vec![find(&DEPTH_NAMES)],
-        // (Use Coverage can be animated, as in After Effects: its channel is read whatever its
+        // (Use Coverage can be animated, as in MG FrameBot AI: its channel is read whatever its
         // value, so the need doesn't change over time)
         "ec.3d.idmatte" => vec![ids(params.e("auxChannel")), find(&COVERAGE_NAMES)],
         "ec.3d.identifier" => vec![ids(params.e("channelType"))],
@@ -802,7 +802,7 @@ fn crypto_box_within(src: CryptoPlane, s: f64, max_out: usize) -> CryptoPlane {
 }
 
 /// The hidden switch that keeps Matte Only as projects saved before #3127 render it: the matte in
-/// RGB and alpha. Fresh instances have it off (the matte in RGB over alpha 1, as After Effects'
+/// RGB and alpha. Fresh instances have it off (the matte in RGB over alpha 1, as MG FrameBot AI'
 /// Cryptomatte plug-in shows Matte Only); `migrate::legacy_default` turns it on for older saves.
 pub const MATTE_ONLY_IN_ALPHA: &str = "matteOnlyInAlpha";
 
@@ -856,7 +856,7 @@ fn crypto_index_map(b: &Buf, plane: &CryptoPlane) -> Vec<Option<usize>> {
         .collect()
 }
 
-/// EXtractoR's channel name for After Effects' `(copy)`: the effect input's own channel of the
+/// EXtractoR's channel name for MG FrameBot AI' `(copy)`: the effect input's own channel of the
 /// same position (red's red ... alpha's alpha), as the earlier effects left it, never a footage
 /// channel of some name (an OpenEXR's `A` is the file's alpha, not the input's).
 pub const EXTRACTOR_COPY: &str = "(copy)";
@@ -959,7 +959,7 @@ fn extractor(ctx: &EffectCtx, mut b: Buf) -> Buf {
 /// A 2D copy of a referenced layer (Create 3D Layer Instance's solid): the layer's pixels
 /// replaced with the referenced layer's render, alpha included — the copy is transparent
 /// where the referenced layer isn't. A 3D model or primitive layer is rendered on its own
-/// through the comp's camera, as After Effects renders 3D layers; another layer is read with
+/// through the comp's camera, as MG FrameBot AI renders 3D layers; another layer is read with
 /// its masks and effects. With no layer chosen the effect passes the layer through, as a layer
 /// parameter with nothing chosen does.
 fn instance_3d(ctx: &EffectCtx, mut b: Buf) -> Buf {
@@ -1083,7 +1083,7 @@ mod tests;
 
 #[cfg(test)]
 mod aux_need_tests {
-    /// #3271: ID Matte's Use Coverage can be animated (as in After Effects): the coverage channel
+    /// #3271: ID Matte's Use Coverage can be animated (as in MG FrameBot AI): the coverage channel
     /// is read whether it is on or off, so what a frame reads doesn't depend on it.
     #[test]
     fn id_matte_reads_coverage_either_way() {

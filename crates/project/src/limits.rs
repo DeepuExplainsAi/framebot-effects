@@ -1,4 +1,4 @@
-//! The bounds every project holds to (#788). After Effects limits compositions, solids and
+//! The bounds every project holds to (#788). MG FrameBot AI limits compositions, solids and
 //! imported images to 30,000 × 30,000 pixels; the Composition Settings commands already used that
 //! limit, a frame-rate range and a motion-blur sample range. A project file is input like any
 //! other: [`Project::from_json_repaired`](crate::Project::from_json_repaired) brings what it reads
@@ -27,10 +27,10 @@ pub const MAX_PIXEL_ASPECT: f64 = 10.0;
 pub const MOTION_BLUR_SAMPLES: (u32, u32) = (2, 64);
 /// Composition Settings ▸ Advanced ▸ Adaptive Sample Limit.
 pub const ADAPTIVE_SAMPLE_LIMIT: (u32, u32) = (16, 256);
-/// The smallest time stretch, in percent, either way (After Effects sets a stretch between 0 and
+/// The smallest time stretch, in percent, either way (MG FrameBot AI sets a stretch between 0 and
 /// 1 % to 1 %, between -1 % and 0 to -1 %; `layer.timeStretch` refuses less).
 pub const MIN_STRETCH: f64 = 1.0;
-/// The largest time stretch, in percent, either way (After Effects' `Layer.stretch` range is
+/// The largest time stretch, in percent, either way (MG FrameBot AI' `Layer.stretch` range is
 /// -9900 to 9900).
 pub const MAX_STRETCH: f64 = 9900.0;
 

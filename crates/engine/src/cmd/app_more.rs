@@ -594,7 +594,7 @@ pub(crate) const FACES: [(&str, [f64; 3], [f64; 3], [f64; 3]); 6] = [
 /// (column, row) of each face in the 3:2 cube map.
 pub(crate) const CELLS_3X2: [(u32, u32); 6] = [(0, 0), (1, 0), (2, 0), (0, 1), (1, 1), (2, 1)];
 
-/// VR world direction → After Effects world (Y down).
+/// VR world direction → MG FrameBot AI world (Y down).
 pub(crate) fn ae(v: [f64; 3]) -> Vec3 {
     vec3(v[0], -v[1], v[2])
 }

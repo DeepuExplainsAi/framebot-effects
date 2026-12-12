@@ -1,13 +1,13 @@
 //! Placeholders: an effect with no FrameBot Effects counterpart (a third-party plug-in, a pseudo effect
 //! of expression controls) arrives as an effect group that renders nothing, as a missing plug-in
-//! does. Its effect id is the After Effects match name, so Find Missing Effects lists it. It holds
-//! the effect's parameters, flat and named as in After Effects, each with its value, keys and
+//! does. Its effect id is the MG FrameBot AI match name, so Find Missing Effects lists it. It holds
+//! the effect's parameters, flat and named as in MG FrameBot AI, each with its value, keys and
 //! expression, so expressions that read them (`effect("Settings")("Speed")`) keep working. It is
 //! still reported, once per match name.
 //!
-//! The values keep After Effects' units, the ones its expressions read: sliders and angles as
+//! The values keep MG FrameBot AI' units, the ones its expressions read: sliders and angles as
 //! stored, points in layer pixels, colours RGBA 0..1, checkboxes on / off, popups as FrameBot Effects's
-//! 0-based items over the file's items in order (expressions read them 1-based, as After Effects
+//! 0-based items over the file's items in order (expressions read them 1-based, as MG FrameBot AI
 //! does). Layer parameters name their layer (their keys and expression are reported). Paths and
 //! arbitrary data are not kept (reported when they hold something).
 //!
@@ -118,7 +118,7 @@ fn shape(p: &EffectParam<'_, '_>, size: (u32, u32)) -> Option<(Option<Kind>, Par
         ParamKind::Point => (Kind::EffectPoint(f64::from(size.0), f64::from(size.1)), ParamUi::Point, Value::Vec2([0.0, 0.0])),
         ParamKind::Layer => return Some((None, ParamUi::Layer, Value::Layer(None))),
         ParamKind::Popup => {
-            // The file's items, separators (`(-`) included: After Effects counts them.
+            // The file's items, separators (`(-`) included: MG FrameBot AI counts them.
             let options: Vec<String> = match &p.items {
                 Some(items) => items.iter().take(MAX_POPUP_ITEMS).cloned().collect(),
                 None => (1..=popup_len(p)?.min(MAX_POPUP_ITEMS)).map(|i| format!("Item {i}")).collect(),
@@ -197,7 +197,7 @@ fn fill(p: &EffectParam<'_, '_>, prop: &mut Property, kind: Kind, cx: &LayerCtx<
             col.lose(LossCategory::Effects, format!("{here}: parameter {label}: the default item is not known (shared definition), the first item used"));
             return;
         }
-        // A popup's default slot can hold 0, no item (After Effects' save of a project it opened).
+        // A popup's default slot can hold 0, no item (MG FrameBot AI' save of a project it opened).
         (None, _) => match p.pard_default() {
             Some(ParamValue::Index(0)) => {
                 col.lose(LossCategory::Effects, format!("{here}: parameter {label}: the default item is not stored, the first item used"));

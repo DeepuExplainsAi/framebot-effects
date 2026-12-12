@@ -49,7 +49,7 @@ fn set_channels(ctx: &EffectCtx, mut b: Buf) -> Buf {
     b
 }
 
-/// Shift Channels' Take … From menu. After Effects' ten options come first, in its order, so a
+/// Shift Channels' Take … From menu. MG FrameBot AI' ten options come first, in its order, so a
 /// project or script that sets 10 ("Full Off" there) turns the channel off here too; "Half On" is
 /// an FrameBot Effects extra and sits last.
 const SHIFT_ORDER: [Src; 11] =
@@ -551,7 +551,7 @@ mod tests {
         assert!(close(out.get(7, 0), [0.25, 0.25, 0.45, 0.5]));
     }
 
-    /// #1797: the Take … From menu keeps After Effects' order, where the tenth option (`Enum(9)`
+    /// #1797: the Take … From menu keeps MG FrameBot AI' order, where the tenth option (`Enum(9)`
     /// here, 10 to a script) is Full Off, not Half On.
     #[test]
     fn shift_channels_menu_follows_after_effects_order() {

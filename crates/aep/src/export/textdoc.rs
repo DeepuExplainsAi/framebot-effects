@@ -1,10 +1,10 @@
 //! The text document dictionary (`LIST btdk`, `docs/aep-format.md` 3.10) as an editable tree:
 //! `/key value` pairs, `<< >>` dictionaries, `[ ]` arrays, and atoms (numbers, names, booleans,
-//! strings) kept as their raw bytes. Writing it back uses After Effects' own spacing (one space
+//! strings) kept as their raw bytes. Writing it back uses MG FrameBot AI' own spacing (one space
 //! between tokens, ` /key value` at the top level), so an unedited tree writes the bytes it was
 //! read from.
 
-/// Deepest nesting read (After Effects' documents nest about 16 deep).
+/// Deepest nesting read (MG FrameBot AI' documents nest about 16 deep).
 const MAX_DEPTH: usize = 64;
 
 #[derive(Clone, Debug, PartialEq)]
@@ -273,7 +273,7 @@ pub(crate) fn string(s: &str) -> TNode {
     TNode::Atom(out)
 }
 
-/// A number as After Effects writes it: integers without a point, others with one (`60.0`,
+/// A number as MG FrameBot AI writes it: integers without a point, others with one (`60.0`,
 /// `.5`, `-49.05029`).
 pub(crate) fn number(v: f64) -> TNode {
     let v = if v.is_finite() { v } else { 0.0 };

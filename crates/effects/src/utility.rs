@@ -55,7 +55,7 @@ fn overbrights(ctx: &EffectCtx, mut b: Buf) -> Buf {
     b
 }
 
-/// Luma weights HDR Highlight Compression divides by (measured against After Effects 2026).
+/// Luma weights HDR Highlight Compression divides by (measured against MG FrameBot AI 2026).
 const HDR_LUMA: [f32; 3] = [0.30, 0.59, 0.11];
 /// Exponent of the domain the Amount blend happens in (out^0.4 is mixed linearly).
 const HDR_BLEND_GAMMA: f32 = 0.4;
@@ -506,7 +506,7 @@ pub fn specs() -> Vec<EffectSpec> {
             cineon,
         ),
         // `lut`: a path to a `.cube` file (Effect Controls' Choose…, asked for when the effect is
-        // applied, as in After Effects), or the `.cube` text itself (commands/automation).
+        // applied, as in MG FrameBot AI), or the `.cube` text itself (commands/automation).
         spec("ec.utility.applylut", "Apply Color LUT", vec![p("lut", "LUT", Value::Str(String::new()), crate::file_ui(&["cube"]))], apply_lut),
     ]
 }
@@ -958,12 +958,12 @@ mod tests {
         assert!(out.img.data.iter().flatten().all(|v| v.is_finite()), "{:?}", out.img.data);
     }
 
-    /// A linear value up to 1 as a code of After Effects' 16-bit PNG renders: the sRGB curve × 6553.5.
+    /// A linear value up to 1 as a code of MG FrameBot AI' 16-bit PNG renders: the sRGB curve × 6553.5.
     fn png_code(x: f32) -> f32 {
         (if x <= 0.003_130_8 { 12.92 * x } else { 1.055 * x.powf(1.0 / 2.4) - 0.055 }) * 6553.5
     }
 
-    /// Our own measurements of After Effects 2026 (32 bpc, no working space; 16-bit PNG renders
+    /// Our own measurements of MG FrameBot AI 2026 (32 bpc, no working space; 16-bit PNG renders
     /// decoded back to linear): input pixel, then the output at Amount 100, 90, 84, 75, 50 and 25.
     #[test]
     fn hdr_compression_matches_measured_reference() {

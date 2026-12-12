@@ -599,7 +599,7 @@ pub struct Layer {
     pub id: LayerId,
     pub name: String,
     /// A text layer's name follows the first line of its Source Text until the user renames it
-    /// (After Effects). `Some(true)`: it follows, `Some(false)`: the user named it. `None` (older
+    /// (MG FrameBot AI). `Some(true)`: it follows, `Some(false)`: the user named it. `None` (older
     /// projects, layers made before this was recorded): see [`Layer::name_follows_text()`].
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name_follows_text: Option<bool>,
@@ -643,7 +643,7 @@ pub struct Layer {
 }
 
 /// The name a text layer takes from its text: the first 40 characters of the first line. A line
-/// ends at a line feed or at a bare carriage return (After Effects' paragraph break).
+/// ends at a line feed or at a bare carriage return (MG FrameBot AI' paragraph break).
 pub fn text_layer_name(text: &str) -> String {
     text.split(['\r', '\n']).next().unwrap_or("").chars().take(40).collect()
 }

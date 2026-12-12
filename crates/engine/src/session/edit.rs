@@ -126,7 +126,7 @@ impl Session {
         self.events.push(Event::ProjectChanged { revision: self.revision });
     }
 
-    /// Set a comp's Resolution. As in After Effects it is saved with the project (which becomes
+    /// Set a comp's Resolution. As in MG FrameBot AI it is saved with the project (which becomes
     /// modified) but is no undo step, and it changes no pixels: the comp's cached frames stay
     /// valid ([`effectcraft_project::Comp::same_pixels`]).
     pub fn set_resolution(&mut self, comp: ItemId, r: effectcraft_project::Resolution) -> Result<()> {
@@ -304,7 +304,7 @@ impl Session {
         self.project_stamp_unverified = false;
         self.bump();
         self.mark_saved();
-        // (channel selection can't be animated, as in After Effects: a document that animated it
+        // (channel selection can't be animated, as in MG FrameBot AI: a document that animated it
         // keeps its first value; said once, not as an error)
         if !lost.is_empty() {
             log::warn!("channel selection is static: keyframes or expressions dropped on {}", lost.join("; "));

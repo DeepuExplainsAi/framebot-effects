@@ -83,7 +83,7 @@ fn worker_cap() -> usize {
     std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(1, MAX_WORKERS)
 }
 
-/// Process-wide counters for the shared decoder routes, added to the FilmCraft counters by
+/// Process-wide counters for the shared decoder routes, added to the VE FrameBot AI counters by
 /// [`crate::gop_stats`].
 pub(crate) mod stats {
     use std::sync::atomic::{AtomicU64, Ordering};
@@ -252,7 +252,7 @@ pub(crate) fn open_bytes(name: &str, bytes: Arc<[u8]>) -> Option<Result<SharedSo
 }
 
 /// Open a YUV4MPEG2 stream through the shared indexed source. A stream the shared source reports
-/// as unsupported keeps the FilmCraft route, so a file that opened before still opens.
+/// as unsupported keeps the VE FrameBot AI route, so a file that opened before still opens.
 fn open_y4m(name: &str, source: SharedBytes) -> Option<Result<SharedSource>> {
     match craft_media_source::y4m::Y4mSource::open(name, source) {
         Ok(y4m) => Some(Ok(Arc::new(y4m))),
@@ -485,8 +485,8 @@ struct PacketTime {
 /// (OBS's) turns that rounding into uneven sample durations: a 1024-sample AAC frame at 48 kHz
 /// lasts 21.33 ms, so frames are stamped at 0, 1008, 2064, 3072… Placing each decoded packet at its
 /// stamp overwrote the end of one packet and left a hole of silence after another, a click every
-/// few packets: crackling throughout playback and export (`storytold/effectcraft#1546`,
-/// `storytold/filmcraft#359`).
+/// few packets: crackling throughout playback and export (`framebot/effectcraft#1546`,
+/// `framebot/filmcraft#359`).
 fn contiguous_starts(packets: impl IntoIterator<Item = PacketTime>, tolerance: i64) -> Vec<i64> {
     let tolerance = tolerance.max(0).unsigned_abs();
     let mut next = None;
@@ -1137,7 +1137,7 @@ fn open_matroska(name: &str, source: SharedBytes) -> Option<Result<SharedSource>
             return None;
         }
         // Native FFV1 without CodecPrivate cannot initialize the shared v3 decoder.
-        // Keep FilmCraft's metadata at open; an unsupported read stays a playback error.
+        // Keep VE FrameBot AI's metadata at open; an unsupported read stays a playback error.
         if video_track.codec_private.is_empty() && matches!(&video_track.codec, matroska::Codec::Other(id) if id == "V_FFV1") {
             return None;
         }
@@ -1146,7 +1146,7 @@ fn open_matroska(name: &str, source: SharedBytes) -> Option<Result<SharedSource>
             return None;
         }
         let v_meta = video_track.video.as_ref();
-        // WebM/Matroska alpha_mode == 1 stores alpha in BlockAdditional; fall back to FilmCraft.
+        // WebM/Matroska alpha_mode == 1 stores alpha in BlockAdditional; fall back to VE FrameBot AI.
         if v_meta.is_some_and(|v| v.alpha_mode == 1) {
             return None;
         }
@@ -1321,7 +1321,7 @@ fn mxf_start_timecode(tc: mxf::Timecode, rate: Option<FrameRate>) -> i64 {
         return tc.start;
     };
     let denominator = tc_num * i128::from(rate.den);
-    // Match FilmCraft's nearest-frame rounding for recorded nonnegative labels.
+    // Match VE FrameBot AI's nearest-frame rounding for recorded nonnegative labels.
     // Keep the shared reader's existing truncation for negative counts.
     let round_up = numerator >= 0 && numerator % denominator >= denominator - denominator / 2;
     let converted = numerator / denominator + i128::from(round_up);
@@ -1368,7 +1368,7 @@ fn open_parsed_mxf(name: &str, source: SharedBytes, file: mxf::MxfFile) -> Optio
         return None;
     }
 
-    // Fall back to FilmCraft for compressed MXF sound until MXF compressed audio is wired.
+    // Fall back to VE FrameBot AI for compressed MXF sound until MXF compressed audio is wired.
     let mut audio_tracks = Vec::new();
     let mut audio_infos = Vec::new();
     for &idx in &sound_indices {
@@ -4501,7 +4501,7 @@ mod tests {
             let file = mxf::open(bytes.as_ref()).expect("demux fixture");
             assert_eq!(file.tracks[0].picture.as_ref().expect("picture descriptor").aspect_ratio, dar);
             let footage = crate::probe::probe_bytes("aspect.mxf", bytes.clone()).expect("public probe");
-            // The FilmCraft backend labels the same essence "Apple ProRes 422 HQ".
+            // The VE FrameBot AI backend labels the same essence "Apple ProRes 422 HQ".
             assert_eq!(footage.codec, "ProRes", "must use the shared MXF route");
             assert_eq!(footage.pixel_aspect, f64::from(expected.0) / f64::from(expected.1));
 

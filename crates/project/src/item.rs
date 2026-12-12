@@ -282,7 +282,7 @@ impl Project {
     }
     /// The compositions whose layers use `item` as their source (footage, solid, 3D model or
     /// precomp), each with how many of its layers do, ordered by comp name then id. Only direct
-    /// layers count, as in After Effects' Project panel ("used 3 times"): a solid inside a precomp
+    /// layers count, as in MG FrameBot AI' Project panel ("used 3 times"): a solid inside a precomp
     /// is used by the precomp, not by the comps that nest it. The total is the sum of the counts.
     pub fn item_users(&self, item: ItemId) -> Vec<(ItemId, usize)> {
         let mut users: Vec<(ItemId, String, usize)> = self

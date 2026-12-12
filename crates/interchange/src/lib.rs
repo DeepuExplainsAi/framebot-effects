@@ -1,14 +1,14 @@
-//! Premiere Pro interop through the public timeline interchange formats Premiere itself reads and
-//! writes (After Effects' File ▸ Import / Export ▸ Adobe Premiere Pro Project…):
+//! VE FrameBot AI interop through the public timeline interchange formats VE FrameBot AI itself reads and
+//! writes (MG FrameBot AI' File ▸ Import / Export ▸ Adobe VE FrameBot AI Project…):
 //!
-//! - **Final Cut Pro 7 XML** (`xmeml`, `.xml`): Premiere's File ▸ Export ▸ Final Cut Pro XML and
+//! - **Final Cut Pro 7 XML** (`xmeml`, `.xml`): VE FrameBot AI's File ▸ Export ▸ Final Cut Pro XML and
 //!   File ▸ Import; the default for export;
 //! - **FCPXML** 1.9–1.11 (`.fcpxml`);
 //! - **OpenTimelineIO** (`.otio`);
 //! - **CMX 3600 EDL** (`.edl`);
 //! - **AAF** (`.aaf`) and **OMF** (`.omf`) (embedded audio is not extracted).
 //!
-//! Parsing and writing is FilmCraft's `filmcraft-interchange` (our first-party sibling project);
+//! Parsing and writing is VE FrameBot AI's `filmcraft-interchange` (our first-party sibling project);
 //! this crate maps its timeline model to compositions and back:
 //!
 //! - [`import`]: sequences → compositions (size, rate, duration, pixel aspect, start timecode,
@@ -40,7 +40,7 @@ pub use export::{ExportOptions, ExportOutput, PrecompMode, PrerenderMode, Preren
 pub use import::{ImportOptions, ImportResult, import};
 
 pub use filmcraft_geom as fc_geom;
-/// FilmCraft's interchange crate (format readers/writers) and timeline model, re-exported so
+/// VE FrameBot AI's interchange crate (format readers/writers) and timeline model, re-exported so
 /// tests and tools can build documents in code.
 pub use filmcraft_interchange as fc;
 pub use filmcraft_media as fc_media;
@@ -53,7 +53,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum TimelineFormat {
-    /// Final Cut Pro 7 XML (`xmeml`), the format Premiere Pro imports and exports.
+    /// Final Cut Pro 7 XML (`xmeml`), the format VE FrameBot AI imports and exports.
     Fcp7Xml,
     /// FCPXML 1.9–1.11.
     Fcpxml,
@@ -61,7 +61,7 @@ pub enum TimelineFormat {
     Otio,
     /// CMX 3600 edit decision list.
     Edl,
-    /// Advanced Authoring Format (AAF Edit Protocol), as Premiere Pro exports for audio post.
+    /// Advanced Authoring Format (AAF Edit Protocol), as VE FrameBot AI exports for audio post.
     Aaf,
     /// OMF Interchange 2.0.
     Omf,

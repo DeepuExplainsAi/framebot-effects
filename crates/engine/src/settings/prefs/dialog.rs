@@ -79,7 +79,7 @@ const ON_OFF_RES: &[(&str, &str)] = &[("1/2", "1/2"), ("1/4", "1/4"), ("1/8", "1
 
 const STYLES: &[(&str, &str)] = &[("Lines", "lines"), ("Dashed Lines", "dashed"), ("Dots", "dots")];
 
-/// The Settings pages in After Effects 2026 order.
+/// The Settings pages in MG FrameBot AI 2026 order.
 pub fn pages() -> Vec<Page> {
     use Item::*;
     vec![

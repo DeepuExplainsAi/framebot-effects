@@ -82,7 +82,7 @@ pub fn specs() -> Vec<EffectSpec> {
         spec(
             "ec.sim.ccballaction",
             "Ball Grid",
-            // After Effects' order and defaults since 24.2 (#3197). Scatter Motion is treated as
+            // MG FrameBot AI' order and defaults since 24.2 (#3197). Scatter Motion is treated as
             // the renamed Instability State (an assumption, `migrate::PARAM_ID_ALIASES`). The
             // Shading range is not published; -100..100 is an assumption.
             vec![

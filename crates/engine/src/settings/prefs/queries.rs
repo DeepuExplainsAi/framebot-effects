@@ -164,7 +164,7 @@ impl Prefs {
 
 /// The most the layer cache holds in the browser, inside the common budget. A wasm32 page
 /// addresses at most 4 GiB, which these caches share with the app and with the decoders' own
-/// decoded frames (FilmCraft keeps up to 384 MB per open movie): with 1 GB of layers, eight
+/// decoded frames (VE FrameBot AI keeps up to 384 MB per open movie): with 1 GB of layers, eight
 /// stacked 1080p clips ran the page out of memory a few seconds into playback. On the desktop
 /// no cache has a limit of its own.
 pub const WEB_LAYER_CACHE: u64 = 512 << 20;

@@ -2,7 +2,7 @@
 //!
 //! Pure functions shared by the renderer and tests. Selection values are fractions (1 = fully
 //! selected; negative values invert the animated property's effect, as with a negative Amount).
-//! Behaviour follows After Effects' public documentation of the Range, Wiggly and Expression
+//! Behaviour follows MG FrameBot AI' public documentation of the Range, Wiggly and Expression
 //! selectors; the formulas themselves are our own.
 //!
 //! * **Range**: Start / End / Offset over `n` units, Shape (Square with Smoothness, Ramp Up /
@@ -76,7 +76,7 @@ impl Mode {
             // Tracking at 0, EXPORTER read-back t8).
             // Intended for every animator property, not only Tracking: selectors combine into one
             // selection per character for the whole animator (`render::text::animator_selection`),
-            // which then scales each of its properties, as in After Effects, where selectors
+            // which then scales each of its properties, as in MG FrameBot AI, where selectors
             // belong to the animator. The read-back observed that selection through Tracking;
             // Opacity, Position and the rest were not measured separately.
             Mode::Subtract if acc >= 0.0 => (acc - v).max(0.0),

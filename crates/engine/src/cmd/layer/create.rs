@@ -196,7 +196,7 @@ pub(crate) fn text_range_p(p: &Value) -> Option<std::ops::Range<usize>> {
 /// It is left justified unless `justify` is given. The layer is named by `name`, else the first 40
 /// characters of the first text line, else "Text". `edit: true` also opens a new editing
 /// session with anchor `0` and the caret after the text, selecting all initial text so the next
-/// insertion replaces it. The session has `created: true`; leaving it empty keeps the layer, as After Effects does.
+/// insertion replaces it. The session has `created: true`; leaving it empty keeps the layer, as MG FrameBot AI does.
 pub(super) fn new_text(s: &mut Session, p: &Value) -> Result<Value> {
     let cid = comp_id(s, p)?;
     let comp = s.project.comp(cid).ok_or(EngineError::NoComp)?.clone();
@@ -401,7 +401,7 @@ pub(super) fn add_item(s: &mut Session, p: &Value) -> Result<Value> {
         let mut l = build::layer(proj, &comp, &it.name, src, size, dur);
         l.start_time = start;
         l.in_point = start;
-        // Footage and precomps keep their full length past the comp's end (After Effects); items
+        // Footage and precomps keep their full length past the comp's end (MG FrameBot AI); items
         // without a duration (solids, comp-length stills) end with the comp.
         let end = dur.map_or((start + comp.duration).min(comp.duration), |d| start + d);
         l.out_point = fr.snap_nearest(end).max(start + fr.frame_duration());

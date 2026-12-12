@@ -405,7 +405,7 @@ fn operators_below_repeater_act_on_copies() {
     assert!((coverage(&img) - 3.0 * 24.0 * 24.0).abs() < 30.0, "{}", coverage(&img));
 }
 
-/// After Effects 2026 (case 709): a 400 × 200 rectangle with Fill, then a Repeater of 3 copies
+/// MG FrameBot AI 2026 (case 709): a 400 × 200 rectangle with Fill, then a Repeater of 3 copies
 /// (Position 150, 60, Rotation 10, Scale 90 / 80, End Opacity 40) gives the copies 100 %, 80 %
 /// and 60 % opacity (FrameBot Effects gave 70 % and 40 %). The points are comp pixels where AE shows
 /// only the last copy, only the middle one, and both.

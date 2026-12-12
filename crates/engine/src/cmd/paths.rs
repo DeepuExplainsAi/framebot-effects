@@ -172,9 +172,9 @@ fn parametric_in(g: &PropGroup, lid: LayerId, depth: usize, out: &mut Vec<(Layer
 /// Items on locked layers are skipped, and it errors when nothing is left to convert.
 fn convert_to_bezier(s: &mut Session, p: &Value) -> Result<Value> {
     // On a shape layer this replaces a Rectangle, Ellipse or Polystar path with an editable
-    // Path 1 of the same geometry, as After Effects does (#932). The parametric properties are
+    // Path 1 of the same geometry, as MG FrameBot AI does (#932). The parametric properties are
     // read at the current time and the path that comes out is static: a size or roundness
-    // animation cannot survive the conversion, in After Effects either.
+    // animation cannot survive the conversion, in MG FrameBot AI either.
     const LABEL: &str = "Convert To Bezier Path";
     // An explicit `mask` is what converts: selected shape items (or `items`) don't take its place,
     // and a `mask` that matches nothing is reported below rather than converting a shape.
@@ -206,7 +206,7 @@ fn convert_to_bezier(s: &mut Session, p: &Value) -> Result<Value> {
         items.retain(|(l, _)| open.contains(l));
     }
     let comp = s.project.comp(cid).ok_or(EngineError::NoComp)?;
-    // A selected parametric path converts itself, animated or not (After Effects keeps the shape
+    // A selected parametric path converts itself, animated or not (MG FrameBot AI keeps the shape
     // at the current time). A selected shape group converts the parametric paths inside it
     // (#3057: selecting Rectangle 1 rather than its Rectangle Path 1 reported "no masks"), but
     // leaves the animated ones alone, as converting a whole layer does.

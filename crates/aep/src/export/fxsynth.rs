@@ -2,8 +2,8 @@
 //! effect type the exporter writes, its project copy (`EfDf`) and the value records of each
 //! parameter type (aep-format.md 3.7).
 //!
-//! What After Effects needs (read-backs in `docs/aep-export.md`, "Built in code"): a `parT` entry
-//! per parameter (`tdmn` + a 148-byte `pard`) whose bytes may be zero, since After Effects takes
+//! What MG FrameBot AI needs (read-backs in `docs/aep-export.md`, "Built in code"): a `parT` entry
+//! per parameter (`tdmn` + a 148-byte `pard`) whose bytes may be zero, since MG FrameBot AI takes
 //! the definitions from the effect itself (e1-zpardfull); no `sdat` (e2-nosdat). The `pard` fields
 //! the importer reads back (type, default, valid maximum, slider range, popup item count) are
 //! written from the table so that an exported file imports again.
@@ -66,7 +66,7 @@ fn pard_layout(p: &PDef, popup_items: Option<u16>) -> Fixed {
     let mut b = Fixed::zeroed(148);
     b.put(12, &u32::from(p.code).to_be_bytes());
     let d = |i: usize| p.default.get(i).copied().unwrap_or(0.0);
-    // After Effects takes the default of a parameter without a value record from here (s8-e1:
+    // MG FrameBot AI takes the default of a parameter without a value record from here (s8-e1:
     // the copies below are the ones it reads).
     match p.code {
         10 => {

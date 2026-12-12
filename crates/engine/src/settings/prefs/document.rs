@@ -10,7 +10,7 @@ use super::{Appearance, General, Map, PREFS_VERSION, Prefs, Startup, Value, json
 /// - version 2 defaulted the disk cache to 100 GB, more than most laptops have free; the stored
 ///   old default becomes the new one (a size the user chose is kept).
 /// - version 3 and earlier could still hold `createSplitLayersAbove: false`, the default before
-///   #2083 (every save kept it); it becomes After Effects' default, above (#2545).
+///   #2083 (every save kept it); it becomes MG FrameBot AI' default, above (#2545).
 /// - version 4 and earlier had the Layer Cache, Footage Frame Cache and Preview (RAM) Cache
 ///   budgets (`memory.layerCacheMb` / `mediaCacheMb` / `previewCacheMb`); they are dropped: the
 ///   caches share one budget (#3298).
@@ -308,7 +308,7 @@ pub fn section_key(page: &str) -> Option<&'static str> {
     })
 }
 
-/// Settings page id for a page name, including older After Effects page names
+/// Settings page id for a page name, including older MG FrameBot AI page names
 /// (Auto-Save → Project, Media & Disk Cache → Disk, Memory & Performance → Memory & CPU…).
 pub fn page_id(name: &str) -> Option<&'static str> {
     let n = name.to_ascii_lowercase().replace([' ', '&', '-', '_'], "");

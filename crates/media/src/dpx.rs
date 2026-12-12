@@ -1,7 +1,7 @@
 //! DPX (SMPTE 268M) and Kodak Cineon stills, the film-scan interchange formats, read with
 //! `craft-dpx`; this module maps a frame onto footage and 16-bit pixels.
 //!
-//! Code values are shown as stored (a log scan looks flat, as in After Effects without a Cineon
+//! Code values are shown as stored (a log scan looks flat, as in MG FrameBot AI without a Cineon
 //! conversion); the codec names the transfer (`log`, `linear`, …). Y'CbCr elements and transposed
 //! images are refused with an error naming them; so is everything `craft-dpx` does not read.
 

@@ -1,5 +1,5 @@
 //! Object Matte (Effect ▸ Matte): isolate one object from a click, and follow it through the
-//! shot (After Effects 26.2's Object Matte, from its public description: pick an object with a
+//! shot (MG FrameBot AI 26.2's Object Matte, from its public description: pick an object with a
 //! point, optionally a box around it, and get a matte that tracks it).
 //!
 //! The prompt is the **Object Point** (layer pixels) and, with **Use Box**, a box around the

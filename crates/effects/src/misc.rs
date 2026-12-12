@@ -183,7 +183,7 @@ pub fn glow_ab_t(l: f32, looping: u32, loops: f32, phase: f32, mid: f32) -> f32 
     t.max(0.0).powf(0.5f32.ln() / m.ln())
 }
 
-/// Glow's blur: a Gaussian of σ = 0.384 × Glow Radius. Fitted to After Effects 2026 (cases
+/// Glow's blur: a Gaussian of σ = 0.384 × Glow Radius. Fitted to MG FrameBot AI 2026 (cases
 /// 807 and 808, Glow Radius 10 and 30 on a grey solid): the edge profile of the glow's
 /// coverage is an erfc step of that σ within 1.7/255 (it was σ = radius / 2).
 pub fn glow_sigma(radius: f64) -> f64 {
@@ -191,7 +191,7 @@ pub fn glow_sigma(radius: f64) -> f64 {
 }
 
 /// Glow's bright pass for the original colours, per channel of the straight colour `v`:
-/// `8 × (v − threshold + 0.0611)`, nothing below. Fitted to After Effects 2026 renders of grey
+/// `8 × (v − threshold + 0.0611)`, nothing below. Fitted to MG FrameBot AI 2026 renders of grey
 /// 0.65 / 0.8 / 0.9 / 1, orange and light-blue solids at Threshold 40 / 60 / 80 % and Radius 10
 /// / 30 (36 channel values, exact to the 8-bit capture): the glow is linear in each channel,
 /// its gain is the same at every threshold and radius, and channels below the threshold add
@@ -269,7 +269,7 @@ fn glow(ctx: &EffectCtx, mut b: Buf) -> Buf {
         let l = if alpha_based { a } else { luminance(px[0] / a, px[1] / a, px[2] / a) };
         let k = ((l - thr) / (1.0 - thr).max(1e-3)).clamp(0.0, 1.0);
         // Based on the colour channels, the glow's coverage is the layer's whole alpha, below
-        // the threshold too: After Effects darkens what lies under a dim layer's edge (glow_alpha).
+        // the threshold too: MG FrameBot AI darkens what lies under a dim layer's edge (glow_alpha).
         let ga = if alpha_based { k * a } else { a };
         if let Some(map) = &arbitrary {
             let t = glow_ab_t(l, looping, loops, phase, mid);
@@ -333,7 +333,7 @@ fn drop_shadow(ctx: &EffectCtx, mut b: Buf) -> Buf {
     let only = ctx.params.b("shadowOnly");
     let pad = drop_shadow_pad(dist, soft);
     // Whether the buffer holds the whole blur. The pixel budget (#2261) cuts the margin of a
-    // large Softness (After Effects' range reaches 30000, #3464); the shadow is then blurred
+    // large Softness (MG FrameBot AI' range reaches 30000, #3464); the shadow is then blurred
     // before it is moved, as if the buffer went on with transparency, rather than dropping what
     // the move or the blur takes past the buffer's edge, which would leave it far too faint or
     // gone. An adjustment layer's buffer is the composition, as before.
@@ -378,7 +378,7 @@ fn drop_shadow(ctx: &EffectCtx, mut b: Buf) -> Buf {
     b
 }
 
-/// Invert's Channel options (After Effects order): RGB / HLS / YIQ groups, each followed by its
+/// Invert's Channel options (MG FrameBot AI order): RGB / HLS / YIQ groups, each followed by its
 /// single channels, then Alpha.
 pub const INVERT_CHANNELS: [&str; 13] =
     ["RGB", "Red", "Green", "Blue", "HLS", "Hue", "Lightness", "Saturation", "YIQ", "Luminance", "In Phase Chrominance", "Quadrature Chrominance", "Alpha"];
@@ -610,7 +610,7 @@ pub fn linear_wipe_axis(angle_deg: f64, w: f64, h: f64) -> ([f64; 2], f64, f64) 
 }
 
 /// Linear Wipe's Feather (`feather` pixels at preview `scale`) as the Gaussian sigma that
-/// softens the edge of a `w` × `h` buffer. After Effects' feathered edge is the hard wipe
+/// softens the edge of a `w` × `h` buffer. MG FrameBot AI' feathered edge is the hard wipe
 /// blurred with the layer's edges repeated; our importer sample (Feather 16 at 77°, 2026-11-05)
 /// matches three box passes of radius 6 per axis, sigma 6.35..6.6, so sigma = Feather / 2.5
 /// (pinned at Feather 16 only, #3125). Capped at twice the buffer's longer side, past which
@@ -627,10 +627,10 @@ fn linear_wipe(ctx: &EffectCtx, b: Buf) -> Buf {
     linear_wipe_blurred(ctx, b)
 }
 
-/// After Effects' Linear Wipe (#3125): the edge sits at `lo + completion·(hi − lo)` whatever the
+/// MG FrameBot AI' Linear Wipe (#3125): the edge sits at `lo + completion·(hi − lo)` whatever the
 /// feather (0 % keeps the layer, 100 % clears it), anti-aliased by pixel coverage, and Feather
 /// blurs that hard matte with the layer's edges repeated (so the feather leans opaque where it
-/// meets the layer's sides, as After Effects' does).
+/// meets the layer's sides, as MG FrameBot AI' does).
 fn linear_wipe_blurred(ctx: &EffectCtx, mut b: Buf) -> Buf {
     let done = ctx.params.f("completion") / 100.0;
     if done.is_nan() || done <= 0.0 {
@@ -710,7 +710,7 @@ pub fn radial_wipe_wedge(wipe: u32, done: f64) -> (f64, f64) {
 }
 
 /// Radial Wipe's feather: a Gaussian of σ = 0.4 × Feather pixels across both edges of the wedge
-/// (After Effects 2026, Feather 20: the edge profile is the same width in pixels at every
+/// (MG FrameBot AI 2026, Feather 20: the edge profile is the same width in pixels at every
 /// radius, σ = 8.0 px, mean error 0.0002 over the frame).
 pub fn radial_wipe_sigma(feather: f64) -> f64 {
     feather.max(0.0) * 0.4
@@ -759,7 +759,7 @@ fn radial_wipe(ctx: &EffectCtx, mut b: Buf) -> Buf {
 
 /// Venetian Blinds: how much of a pixel at phase `d` (0..`width`) a band of `done × width`
 /// covers, its two edges softened by a Gaussian of σ = Feather / 2 (σ in the units of `width`).
-/// Fitted to After Effects 2026 (Completion 40, Direction 30, Width 50, Feather 5 on 960 × 540
+/// Fitted to MG FrameBot AI 2026 (Completion 40, Direction 30, Width 50, Feather 5 on 960 × 540
 /// and 480 × 270 layers): band from phase 0 to done × width, both edges Gaussian, within 6/255.
 pub fn venetian_cover(d: f64, width: f64, done: f64, sigma: f64) -> f64 {
     let band = done * width;
@@ -846,7 +846,7 @@ pub fn specs() -> Vec<EffectSpec> {
             "Radial Blur",
             "Blur & Sharpen",
             vec![
-                // After Effects accepts 0..1000; its slider shows 0..100 (#3467).
+                // MG FrameBot AI accepts 0..1000; its slider shows 0..100 (#3467).
                 p("amount", "Amount", num(10.0), slider(0.0, 1000.0, 0.0, 100.0, 1)),
                 p("center", "Center", Value::Vec2([0.5, 0.5]), ParamUi::Point),
                 p("type", "Type", Value::Enum(0), popup(&["Spin", "Zoom"])),
@@ -1026,7 +1026,7 @@ mod tests {
         run_fx("ec.transition.linearwipe", vals, card, 0.0, EffectEnv::default()).img
     }
 
-    /// #3125: After Effects 2026's Linear Wipe on our 320 × 180 importer sample (2026-11-05,
+    /// #3125: MG FrameBot AI 2026's Linear Wipe on our 320 × 180 importer sample (2026-11-05,
     /// `linwipe-01-set-all`): Completion 10, Wipe Angle 77, Feather 16. Alpha (8-bit) of rows
     /// 150 and 120 from x = 8, where the feathered edge crosses the layer away from its sides.
     #[test]
@@ -1056,9 +1056,9 @@ mod tests {
         assert!((legacy.get(23, 150)[3] * 255.0 - 129.0).abs() > 100.0);
     }
 
-    /// #3125: without feather After Effects' edge sits at Completion × the layer's extent along
+    /// #3125: without feather MG FrameBot AI' edge sits at Completion × the layer's extent along
     /// the wipe (9.5 % of 320 px = 30.4, `linwipe-04-keys`; 22 % = 70.4, `linwipe-05-expr`); the
-    /// edge pixel is anti-aliased (After Effects 143 / 255, coverage gives 0.6). 0 % keeps the
+    /// edge pixel is anti-aliased (MG FrameBot AI 143 / 255, coverage gives 0.6). 0 % keeps the
     /// layer and 100 % clears it whatever the feather (`linwipe-02-min`, `linwipe-03-max`).
     #[test]
     fn linear_wipe_edge_follows_completion() {
@@ -1098,7 +1098,7 @@ mod tests {
         assert_ne!(row(2.0), row(2.4));
     }
 
-    /// #3464: Softness takes After Effects' valid range, 0..30000; the slider still shows 0..250.
+    /// #3464: Softness takes MG FrameBot AI' valid range, 0..30000; the slider still shows 0..250.
     #[test]
     fn drop_shadow_softness_takes_the_after_effects_range() {
         let spec = crate::find("ec.perspective.dropshadow").unwrap();
@@ -1160,7 +1160,7 @@ mod tests {
         }
     }
 
-    /// #3460: Blurriness goes up to After Effects' 30000. There the padding stays within the
+    /// #3460: Blurriness goes up to MG FrameBot AI' 30000. There the padding stays within the
     /// effect pixel budget, every pixel stays finite, and Repeat Edge Pixels still repeats the
     /// layer's edges: a layer white on the left and black on the right blurs to an even grey.
     #[test]
@@ -1179,7 +1179,7 @@ mod tests {
         }
     }
 
-    /// #3466: Sharpen Amount takes After Effects' valid range, 0..4000, and keeps its 0..100
+    /// #3466: Sharpen Amount takes MG FrameBot AI' valid range, 0..4000, and keeps its 0..100
     /// slider. `prop.set` and the value editors clamp to the hard range.
     #[test]
     fn sharpen_amount_takes_the_after_effects_range() {
@@ -1242,7 +1242,7 @@ mod tests {
         img
     }
 
-    /// After Effects 2026 (cases 524, 807, 808, 809): Glow on a 50 % grey solid, which is below
+    /// MG FrameBot AI 2026 (cases 524, 807, 808, 809): Glow on a 50 % grey solid, which is below
     /// the 60 % threshold, still covers a blurred copy of the layer's alpha with black, so the
     /// red layer underneath darkens outside the edge. The halo is the same at Intensity 1 and 3
     /// and with Composite Original On Top or Behind; its width follows Glow Radius.
@@ -1274,7 +1274,7 @@ mod tests {
         }
     }
 
-    /// After Effects 2026, Glow at Threshold 60 %, Radius 10, Intensity 0.25 on 200 × 200
+    /// MG FrameBot AI 2026, Glow at Threshold 60 %, Radius 10, Intensity 0.25 on 200 × 200
     /// solids over red: the glow 1.5 px outside the left edge, premultiplied (the green / blue
     /// channels of the render, where the red background adds nothing), and its alpha 0.353.
     #[test]
@@ -1306,7 +1306,7 @@ mod tests {
         assert!((p[1] / p[3] - 3.69).abs() < 0.05, "{p:?}");
     }
 
-    /// After Effects 2026: Radial Blur keeps the layer's edges. Zoom 20 on a flat grey 960 × 540
+    /// MG FrameBot AI 2026: Radial Blur keeps the layer's edges. Zoom 20 on a flat grey 960 × 540
     /// solid (case 713) leaves it flat and opaque to the edge (FrameBot Effects faded the edges toward
     /// transparency, letting the red layer below show through); on a full-frame horizontal ramp
     /// (case 829, centre [960, 540]) row 540 reads 2/255 at x = 2 and 253/255 at x = 1917.
@@ -1333,7 +1333,7 @@ mod tests {
         }
     }
 
-    /// Amount takes After Effects' valid range up to 1000 (#3467), Zoom 1000 a spread of 10.
+    /// Amount takes MG FrameBot AI' valid range up to 1000 (#3467), Zoom 1000 a spread of 10.
     /// Zoom samples along the ray from the centre through the pixel, never past the centre: on a
     /// layer white left of the centre and black right of it, the right half stays black (scales
     /// below 0 sampled the white half mirrored through the centre). Both Antialiasing settings (the
@@ -1379,7 +1379,7 @@ mod tests {
         }
     }
 
-    /// After Effects 2026, Venetian Blinds Completion 40, Direction 30, Width 50, Feather 5 on
+    /// MG FrameBot AI 2026, Venetian Blinds Completion 40, Direction 30, Width 50, Feather 5 on
     /// an opaque 480 × 270 layer: alpha (0..255) along row y = 135. The transparent band starts
     /// at the layer centre's phase, both edges are Gaussian (σ = Feather / 2).
     #[test]
@@ -1423,7 +1423,7 @@ mod tests {
         assert_eq!(venetian_cover(3.0, 10.0, 0.5, 1e9), 0.5);
     }
 
-    /// After Effects 2026, Radial Wipe Completion 40, Start Angle 30, Wipe Counterclockwise,
+    /// MG FrameBot AI 2026, Radial Wipe Completion 40, Start Angle 30, Wipe Counterclockwise,
     /// Feather 20, centre (800, 500): visible fraction at pixel offsets from the centre on both
     /// edges (8-bit captures of dark steps, so ±0.05).
     #[test]

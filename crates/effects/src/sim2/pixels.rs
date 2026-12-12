@@ -3,7 +3,7 @@ use super::shatter::{ShatterPlan, shatter_impl};
 use super::{Acc, Buf, EffectCtx, IntoParallelIterator, ParallelIterator, Post, Shape, Sprite, SpritePlan, h, hs, unpremul};
 
 /// CC Ball Action's Coloring: how a ball takes its colour from the layer under its grid cell.
-/// An approximation: After Effects' own meaning is not published beyond "how smooth the
+/// An approximation: MG FrameBot AI' own meaning is not published beyond "how smooth the
 /// balls look". Crisp takes the nearest pixel, Medium keeps FrameBot Effects's earlier smooth
 /// sample at the cell centre (for compatibility), Smooth averages 16 samples over the cell.
 pub(super) const BALL_COLORING: &[&str] = &["Crisp", "Medium", "Smooth"];
@@ -12,7 +12,7 @@ pub(super) const BALL_COLORING_MEDIUM: u32 = 1;
 pub(super) const BALL_SHADING_DEFAULT: f64 = -75.0;
 /// CC Ball Action's Displace Property: what pushes a ball towards (high values) or away from
 /// (low values) the camera. The option names come from public descriptions; what Radius,
-/// Diamond and Spherize compute here is an assumption pending a comparison with After Effects.
+/// Diamond and Spherize compute here is an assumption pending a comparison with MG FrameBot AI.
 pub(super) const BALL_DISPLACE_PROPERTIES: &[&str] = &["Red", "Green", "Blue", "Brightness", "Saturation", "RGB", "Radius", "Diamond", "Spherize"];
 pub(super) const BALL_DISPLACE_BRIGHTNESS: u32 = 3;
 
@@ -55,7 +55,7 @@ fn ball_color(src: &effectcraft_raster::Image, sx: f64, sy: f64, cell: f64, colo
 
 /// CC Ball Action's Displace Property `prop` (0..1) for a ball of straight colour `c` at
 /// (`gx`, `gy`) on a `lw` × `lh` layer (`maxr`: half its diagonal). Assumed meanings (not
-/// compared with After Effects yet): Radius, Diamond and Spherize are shapes that peak at the
+/// compared with MG FrameBot AI yet): Radius, Diamond and Spherize are shapes that peak at the
 /// layer centre.
 fn ball_displace_value(prop: u32, c: [f32; 3], gx: f32, gy: f32, lw: f32, lh: f32, maxr: f32) -> f32 {
     let (cx, cy) = (lw * 0.5, lh * 0.5);
@@ -97,14 +97,14 @@ fn ball_action_plan(ctx: &EffectCtx, b: &Buf) -> SpritePlan {
     let twist = pr.f("twistAngle").to_radians();
     let spacing = pr.f("gridSpacing").max(1.0) as f32;
     let size = pr.f("ballSize") as f32 / 100.0;
-    // Scatter Motion, treated as the renamed Instability State (an assumption: After Effects
+    // Scatter Motion, treated as the renamed Instability State (an assumption: MG FrameBot AI
     // 24.2 shows Scatter Motion and no Instability State): turns each ball's scatter direction.
     let instab = pr.f("scatterMotion").to_radians() as f32;
     let coloring = pr.values.get("coloring").map(|v| v.as_enum()).unwrap_or(BALL_COLORING_MEDIUM);
     let shading = f_or(ctx, "shading", BALL_SHADING_DEFAULT);
     // Shading: -75 is the lit sphere as it always was, 0 flat discs; the magnitude scales the
     // light and shine (strength 1 at 75) and the sign mirrors the light's direction (positive
-    // lights the balls from the lower right). How this compares with After Effects' sign
+    // lights the balls from the lower right). How this compares with MG FrameBot AI' sign
     // (described as concave versus convex) is unverified, as is the -100..100 range.
     let shape = if shading == BALL_SHADING_DEFAULT || !shading.is_finite() {
         Shape::Sphere
@@ -117,7 +117,7 @@ fn ball_action_plan(ctx: &EffectCtx, b: &Buf) -> SpritePlan {
     // Displace: pushes each ball along z by its Displace Property (high values towards the
     // camera, pivoting at the property's middle value); 100 moves the extremes by half the
     // layer's diagonal. Scale, direction, pivot and range are FrameBot Effects's own choice,
-    // pending a comparison with After Effects. Clamped so huge values stay finite.
+    // pending a comparison with MG FrameBot AI. Clamped so huge values stay finite.
     let displace = pr.f("displace").clamp(-1000.0, 1000.0) as f32;
     let displace_prop = pr.values.get("displaceProperty").map(|v| v.as_enum()).unwrap_or(BALL_DISPLACE_BRIGHTNESS);
     let seed = ctx.seed.wrapping_mul(0x2545f491);

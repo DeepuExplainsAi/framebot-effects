@@ -368,10 +368,10 @@ pub(super) fn profile_converter(ctx: &EffectCtx, mut b: Buf) -> Buf {
     b
 }
 
-/// Mean straight colour of Color Stabilizer's sampled area for layer point `pt`, as After Effects
+/// Mean straight colour of Color Stabilizer's sampled area for layer point `pt`, as MG FrameBot AI
 /// 2026 samples it (#3125): a square `size` layer pixels wide (Sample Size is the full width)
 /// centred on the middle of the pixel the point names, i.e. half a pixel right of and below the
-/// layer point (After Effects' point (x, y) is the centre of pixel (x, y)). Each pixel counts
+/// layer point (MG FrameBot AI' point (x, y) is the centre of pixel (x, y)). Each pixel counts
 /// with the share of it the square covers, so the mean changes smoothly with a sub-pixel point
 /// or a fractional size. At least one buffer pixel wide.
 fn sample_mean(b: &Buf, pt: [f64; 2], size: f64) -> [f64; 3] {

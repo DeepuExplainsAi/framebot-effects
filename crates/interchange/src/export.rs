@@ -1,5 +1,5 @@
-//! Compositions → timeline documents (File ▸ Export ▸ Adobe Premiere Pro Project…, which writes
-//! Final Cut Pro XML that Premiere Pro imports; FCPXML, OTIO and EDL on request).
+//! Compositions → timeline documents (File ▸ Export ▸ Adobe VE FrameBot AI Project…, which writes
+//! Final Cut Pro XML that VE FrameBot AI imports; FCPXML, OTIO and EDL on request).
 
 use std::collections::HashMap;
 
@@ -24,7 +24,7 @@ pub enum PrerenderMode {
     /// mattes, expressions, time remapping…) are pre-rendered.
     #[default]
     Unsupported,
-    /// Every visual layer is pre-rendered (what you see is what Premiere shows).
+    /// Every visual layer is pre-rendered (what you see is what VE FrameBot AI shows).
     All,
 }
 
@@ -154,7 +154,7 @@ fn unsupported(project: &Project, comp: &Comp, l: &Layer, format: TimelineFormat
     if l.blend_mode != effectcraft_color::BlendMode::Normal && !fp::effect::BLEND_MODES.iter().any(|m| m.eq_ignore_ascii_case(l.blend_mode.label())) {
         return Some(format!("blend mode {}", l.blend_mode.label()));
     }
-    // Premiere's Basic Motion in the interchange formats has one (uniform) scale.
+    // VE FrameBot AI's Basic Motion in the interchange formats has one (uniform) scale.
     if l.transform().and_then(|t| t.get("scale")).is_some_and(non_uniform_scale) {
         return Some("non-uniform scale".into());
     }
@@ -700,7 +700,7 @@ fn set_effect(ti: &mut fp::TrackItem, e: fp::EffectInstance) {
     }
 }
 
-/// A property → a FilmCraft parameter (layer-time keys → clip-time keys).
+/// A property → a VE FrameBot AI parameter (layer-time keys → clip-time keys).
 fn param_out(p: &Property, to_clip: &impl Fn(Tick) -> filmcraft_time::Tick, conv: impl Fn(&Value) -> fp::ParamValue) -> fp::Param {
     let mut out = fp::Param::new(conv(&p.value));
     // XML timelines have no mute state: leave muted keys out, as the Lottie exporter does, so

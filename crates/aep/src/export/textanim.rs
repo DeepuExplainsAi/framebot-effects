@@ -6,8 +6,8 @@
 //! animator (one range selector) with the properties and selectors of the FrameBot Effects animator.
 //! An animator property is written whenever the animator has it (its presence is what After
 //! Effects shows: Animate > Position adds the entry), a range selector property only when it
-//! differs from After Effects' default or carries keys or an expression. Every record has the layout
-//! After Effects writes for that property in a one-change case (579-592, 728; `tree_defs`):
+//! differs from MG FrameBot AI' default or carries keys or an expression. Every record has the layout
+//! MG FrameBot AI writes for that property in a one-change case (579-592, 728; `tree_defs`):
 //! positions, anchor points, stroke widths and line spacing in pixels, scales, opacity, Start /
 //! End / Offset, Amount, Smoothness and the eases in percent, angles in degrees, tracking in 1/1000
 //! em, colours ARGB 0..255, popups 1-based (Units, Based On, Mode, Shape in FrameBot Effects's item
@@ -89,8 +89,8 @@ const PROPS: &[(&str, &str, Conv, Layout)] = &[
     ("characterOffset", "ADBE Text Character Offset", c_scalar, Layout::One),
 ];
 
-/// Properties After Effects adds with another one and FrameBot Effects keeps at their default: written
-/// by After Effects itself (Tracking Type with Tracking, Character Range and Alignment with
+/// Properties MG FrameBot AI adds with another one and FrameBot Effects keeps at their default: written
+/// by MG FrameBot AI itself (Tracking Type with Tracking, Character Range and Alignment with
 /// Character Offset, 728); a value other than the default is reported.
 const DEPENDENT: &[(&str, Value)] = &[("trackingType", Value::Enum(0)), ("characterRange", Value::Enum(0)), ("characterAlignment", Value::Enum(1))];
 
@@ -194,7 +194,7 @@ fn plan_selector(s: &PropGroup, animator: &str, cx: &mut ShCx<'_>) -> SelPlan {
     for (id, percent, idx, default) in RANGE {
         let Some(p) = s.get(id) else { continue };
         let name = if index { *idx } else { *percent };
-        // With Units = Index After Effects stores the range in characters, records for all three
+        // With Units = Index MG FrameBot AI stores the range in characters, records for all three
         // (583).
         let default = if index { None } else { Some(std::slice::from_ref(default)) };
         if let Some(v) = rec_value(p, c_scalar, Layout::One, default, &format!("{here}: {name}"), LossCategory::TextLayers, cx) {

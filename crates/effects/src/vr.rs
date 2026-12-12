@@ -2162,7 +2162,7 @@ mod tests {
 
     // ---------------------------------------------------------------- #4368: AE's missing properties
 
-    /// The properties After Effects has that these effects lacked (#4368), by effect id.
+    /// The properties MG FrameBot AI has that these effects lacked (#4368), by effect id.
     const NEW_PROPS: &[(&str, &[&str])] = &[
         (
             "ec.vr.digitalglitch",
@@ -2230,7 +2230,7 @@ mod tests {
             }
         }
         let names = |id: &str| all.iter().find(|s| s.id == id).unwrap().params.iter().map(|p| p.name).collect::<Vec<_>>();
-        // After Effects' order within the groups the effects share.
+        // MG FrameBot AI' order within the groups the effects share.
         let order = |id: &str, seq: &[&str]| {
             let n = names(id);
             let at: Vec<usize> = seq.iter().map(|s| n.iter().position(|x| x == s).unwrap_or_else(|| panic!("{id} lacks {s}"))).collect();

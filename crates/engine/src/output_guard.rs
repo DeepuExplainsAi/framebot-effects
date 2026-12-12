@@ -1053,7 +1053,7 @@ impl Session {
 
     /// A new item's default output must not be a file the project reads, nor one another item of
     /// the queue writes (any of its output modules, whether or not it is ticked): `[compName]_1`,
-    /// `[compName]_2`… take its place, as After Effects numbers a second item of the same
+    /// `[compName]_2`… take its place, as MG FrameBot AI numbers a second item of the same
     /// composition. An output nothing is in the way of keeps the composition's own name; the name
     /// is stored in the item, so it stays as it is when the item it avoided goes away. One the
     /// caller chose is not touched: rendering it is refused instead ([`Session::duplicate_outputs`]).

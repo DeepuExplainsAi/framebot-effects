@@ -3,7 +3,7 @@ use super::{
     unlocked,
 };
 
-/// A layer whose source is an item (footage, precomposition or solid), as in After Effects'
+/// A layer whose source is an item (footage, precomposition or solid), as in MG FrameBot AI'
 /// Replace Source. Text, shape, null, camera, light and 3D model layers have no AVItem source to
 /// replace.
 fn replaceable_layer(l: &Layer) -> bool {

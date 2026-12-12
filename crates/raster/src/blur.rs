@@ -463,7 +463,7 @@ pub fn radial_blur_spin_degrees(i: usize, amount: f64) -> f64 {
 /// to the centre): evenly over `1 ± amount / 2`. Past a spread of 2 (Radial Blur's Amount 200)
 /// that would reach below 0 and sample the point mirrored through the centre, so the samples
 /// spread evenly from the centre (0) to `1 + |amount| / 2` instead (#3467). That wider shape is
-/// FrameBot Effects's; After Effects has not been measured past Amount 200.
+/// FrameBot Effects's; MG FrameBot AI has not been measured past Amount 200.
 pub fn radial_blur_zoom_scale(i: usize, amount: f64) -> f64 {
     let t = radial_blur_t(i);
     if amount.abs() <= 2.0 {
@@ -491,7 +491,7 @@ pub fn radial_blur(img: &Image, center: (f64, f64), amount: f64, zoom: bool) -> 
                     let (s, c) = radial_blur_spin_degrees(i, amount).to_radians().sin_cos();
                     (center.0 + vx * c - vy * s, center.1 + vx * s + vy * c)
                 };
-                // Samples outside the image repeat its edge: After Effects' Radial Blur keeps a
+                // Samples outside the image repeat its edge: MG FrameBot AI' Radial Blur keeps a
                 // layer's edges (cases 713, 829) instead of fading them toward transparency.
                 let p = img.sample_bilinear(sx.clamp(0.5, (img.width as f64 - 0.5).max(0.5)), sy.clamp(0.5, (img.height as f64 - 0.5).max(0.5)));
                 for ch in 0..4 {

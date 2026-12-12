@@ -84,7 +84,7 @@ pub fn read_exr_channels(bytes: &[u8]) -> Option<AuxChannels> {
 /// The main picture of an OpenEXR file's bytes ([`crate::exr_index::MainPicture`]), linear,
 /// straight RGB(A) as the file stores it (a `Y` picture as grey); a file without one (named
 /// layers only, as Blender's `ViewLayer.Combined.R`) is black at its display window's size, as
-/// After Effects shows it (its layers are reached by name, EXtractoR). Only the picture's
+/// MG FrameBot AI shows it (its layers are reached by name, EXtractoR). Only the picture's
 /// channels are decoded (in a multi-part file the other parts aren't read). `None` when it is
 /// not a readable EXR.
 pub fn picture_image(bytes: &[u8]) -> Option<image::DynamicImage> {
@@ -338,7 +338,7 @@ mod tests {
     }
 
     /// A file of named layers only (Blender's single-part multilayer) imports at its display
-    /// window's size and shows black, opaque, as After Effects does; its layers stay readable by
+    /// window's size and shows black, opaque, as MG FrameBot AI does; its layers stay readable by
     /// effects (EXtractoR, Cryptomatte) and nothing is an error.
     #[test]
     fn layered_exr_without_an_unnamed_rgb_layer_imports_black() {
@@ -410,7 +410,7 @@ mod tests {
         img.get_pixel(0, 0).0.to_vec()
     }
 
-    /// The main picture is After Effects': the unprefixed `R`, `G`, `B` (`A`), else `Y` (`A`) as
+    /// The main picture is MG FrameBot AI': the unprefixed `R`, `G`, `B` (`A`), else `Y` (`A`) as
     /// grey. A file of named layers only (Blender's multilayer `ViewLayer.Combined.R`, a
     /// compositor's `Image.R`, Cryptomatte, depth) has none and shows black, opaque (#412 chose a
     /// beauty pass by name before; its layers are reached by name, EXtractoR).

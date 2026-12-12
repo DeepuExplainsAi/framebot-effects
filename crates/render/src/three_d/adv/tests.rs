@@ -539,7 +539,7 @@ fn cards_and_environment_light() {
 }
 
 /// An Environment light with no Source and no Environment Layer lights the scene with a flat
-/// default environment of its colour × intensity — After Effects "uses a default environment
+/// default environment of its colour × intensity — MG FrameBot AI "uses a default environment
 /// map" for an Environment light — not nothing at all (#2436).
 #[test]
 fn environment_light_without_a_source_lights_the_scene() {
@@ -641,7 +641,7 @@ fn a_failed_environment_source_lights_nothing() {
     assert!(c2[3] > 0.99 && (c2[0] - c[0]).abs() > 0.05, "the unconfigured light still lights: {c2:?} vs {c:?}");
 }
 
-/// #2436: an Environment light's Cast Shadows works like After Effects' — its image's dominant
+/// #2436: an Environment light's Cast Shadows works like MG FrameBot AI' — its image's dominant
 /// (brightest) region shadows the scene. A bright disc above the image's centre, turned to
 /// shine from up and behind the camera (rotation 180°), shadows a sphere onto the floor below
 /// it; Cast Shadows off lights it evenly.
@@ -821,9 +821,9 @@ fn a_red_light_shadows_from_the_red_region_of_a_chromatic_environment() {
 
 /// #2436: the default environment (no Source, no Environment Layer) is a dim studio — a mean
 /// of 0.3, not the 1.0 that would act like a 100 % white Ambient light and wash the scene out
-/// (After Effects' default does not) — and directional: its dominant region points up and
+/// (MG FrameBot AI' default does not) — and directional: its dominant region points up and
 /// toward the initial camera, so a shadow-casting Environment light casts soft, partial
-/// shadows out of the box, like After Effects' default.
+/// shadows out of the box, like MG FrameBot AI' default.
 #[test]
 fn default_environment_keeps_the_level_and_points_up() {
     let (w, h, d) = scene::default_environment();
@@ -1706,9 +1706,9 @@ fn hard_edges_ramp_over_two_texels() {
     }
 }
 
-// ---------------------------------------------------------------- the After Effects look (#2436)
+// ---------------------------------------------------------------- the MG FrameBot AI look (#2436)
 
-/// #2436: an Environment light with every option at its default renders like After Effects':
+/// #2436: an Environment light with every option at its default renders like MG FrameBot AI':
 /// a dim studio that leaves the lit floor a mid gray instead of washing it out to white (the
 /// fog of a mean-1 default), a partial shadow (the key lobe occluded, the fill still shining —
 /// not the pitch black a point light casts), and a soft edge in both quality and draft renders

@@ -106,7 +106,7 @@ pub(crate) fn reference(comp: &Comp, from: &Layer, target: &Layer, uid: Uid, com
 }
 
 /// [`reference`], with the properties inside an effect selected by their index (`by_index`, an
-/// Alt pick whip in After Effects): `effect("Color Control")(1)` rather than `("Color")`. The
+/// Alt pick whip in MG FrameBot AI): `effect("Color Control")(1)` rather than `("Color")`. The
 /// effect keeps its name. An index is the property's place among its group's children, as an
 /// expression's `(1)` reads it: it follows a renamed parameter, not one moved to another place.
 pub(crate) fn reference_with(comp: &Comp, from: &Layer, target: &Layer, uid: Uid, compact: bool, by_index: bool) -> Option<String> {
@@ -154,7 +154,7 @@ pub(crate) fn reference_with(comp: &Comp, from: &Layer, target: &Layer, uid: Uid
     let mut out = if from.id == target.id { String::new() } else { format!("thisComp.layer({}).", quote(&target.name)) };
     let _ = comp;
     if !compact {
-        // Match names: language-independent, like After Effects with Compact English off.
+        // Match names: language-independent, like MG FrameBot AI with Compact English off.
         let mut out = if from.id == target.id { "thisLayer".to_string() } else { format!("thisComp.layer({})", quote(&target.name)) };
         for (i, n) in chain.iter().copied().enumerate() {
             out.push_str(&selector(i, n.match_id()));
@@ -193,14 +193,14 @@ fn pick_whip(s: &mut Session, p: &Value) -> Result<Value> {
         .ok_or_else(|| bad("prop.pickWhip", "no such target property"))?;
     let (me, them) = (from.props.find(uid).ok_or(EngineError::NoComp)?, target.props.find(tu).ok_or(EngineError::NoComp)?);
     let (dm, dt) = (dims(from, me), dims(target, them));
-    // Dropped on one of the target's values: that dimension (`position[0]`), as in After Effects.
+    // Dropped on one of the target's values: that dimension (`position[0]`), as in MG FrameBot AI.
     let (r, dt) = match t.get("dimension").and_then(Value::as_u64) {
         Some(d) if d < dt as u64 => (format!("{r}[{d}]"), 1),
         Some(d) => return Err(bad("prop.pickWhip", format!("the target has {dt} dimension(s), no dimension {d}"))),
         None => (r, dt),
     };
     // While the expression is being edited the reference goes in at the cursor, replacing the
-    // selected text (After Effects): `expression` is the text being edited, `range` the
+    // selected text (MG FrameBot AI): `expression` is the text being edited, `range` the
     // selection [start, end] in characters.
     if let Some(base) = str_p(p, "expression") {
         let range: Option<Vec<u64>> = p.get("range").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_u64).collect());

@@ -5,14 +5,14 @@
 //!   settings on the desktop, so dropping `.jsx` files in those folders works too. File ▸ Scripts
 //!   lists them with the bundled sample scripts and extensions ([`BUNDLED`]) and runs them by name; ScriptUI
 //!   panels appear at the bottom of the Window menu and open as dockable panels
-//!   (`window.scriptPanel`), running with `this` = the panel as in After Effects. A subfolder of
+//!   (`window.scriptPanel`), running with `this` = the panel as in MG FrameBot AI. A subfolder of
 //!   either folder (one level) is a submenu named after it; its scripts are named `Folder/File.jsx`.
 //! * **Startup and Shutdown scripts** in `Scripts/Startup/` and `Scripts/Shutdown/` run by
 //!   themselves, in alphabetical order: at launch (`file.runStartupScripts`) and as FrameBot Effects
 //!   quits, after the project is closed (`file.runShutdownScripts`).
 //! * **ScriptUI windows** (`scriptui.*`): list the open script windows, read their control
 //!   trees, click buttons and set values like a user, close them (see [`crate::scriptui`]).
-//! * **Script settings** (`script.settings.*`): After Effects' `app.settings`, string values by
+//! * **Script settings** (`script.settings.*`): MG FrameBot AI' `app.settings`, string values by
 //!   section and key that last between runs ([`SCRIPT_SETTINGS_FILE`]).
 
 use std::collections::BTreeMap;
@@ -41,11 +41,11 @@ const MAX_SHUTDOWN_DIALOGS: usize = 64;
 /// [`PANELS_DIR`]'s name in [`SCRIPTS_DIR`]: it holds the panels, so it is not a folder of scripts.
 const PANELS_FOLDER: &str = "ScriptUI Panels";
 /// Subfolders of Scripts that hold scripts the app runs itself (panels; launch and quit, as in
-/// After Effects): never listed as File ▸ Scripts submenus.
+/// MG FrameBot AI): never listed as File ▸ Scripts submenus.
 const RESERVED_FOLDERS: [&str; 3] = [PANELS_FOLDER, "Startup", "Shutdown"];
 /// The ScriptUI panels open when FrameBot Effects last quit (settings store), reopened at launch.
 pub const OPEN_PANELS_FILE: &str = "scriptui_panels.json";
-/// Scripts' `app.settings` in the settings store: `{section: {key: value}}`, as After Effects
+/// Scripts' `app.settings` in the settings store: `{section: {key: value}}`, as MG FrameBot AI
 /// keeps them in its preferences.
 pub const SCRIPT_SETTINGS_FILE: &str = "script_settings.json";
 /// User presets of the core Ease Presets panel of v0.6.0 (#254) and where the Ease Presets
@@ -119,7 +119,7 @@ fn settings_save(s: &mut Session, p: &Value) -> Result<Value> {
 
 /// Scripts that ship with FrameBot Effects (original work): (file name, ScriptUI panel, source, code).
 /// `sample`s show how to script FrameBot Effects; `extension`s (in `extensions/`) are optional tools
-/// built on the public scripting API, outside the core, like third-party scripts in After Effects.
+/// built on the public scripting API, outside the core, like third-party scripts in MG FrameBot AI.
 pub const BUNDLED: &[(&str, bool, &str, &str)] = &[
     ("Create Null at Selected Layers.jsx", false, "sample", include_str!("../../scripts/Create Null at Selected Layers.jsx")),
     ("Rename Layers.jsx", false, "sample", include_str!("../../scripts/Rename Layers.jsx")),
@@ -237,7 +237,7 @@ fn install(s: &mut Session, p: &Value, panel: bool) -> Result<Value> {
     let dir = if panel { PANELS_DIR } else { SCRIPTS_DIR };
     cfg.write(&format!("{dir}/{name}"), &code).map_err(|e| EngineError::Other(format!("cannot install {name}: {e}")))?;
     s.scripts_changed();
-    // After Effects asks for a restart; our menus pick it up at once.
+    // MG FrameBot AI asks for a restart; our menus pick it up at once.
     s.toast(if panel {
         format!("Installed ScriptUI panel {name}: find it at the bottom of the Window menu")
     } else {
@@ -310,7 +310,7 @@ fn remembered_panels(s: &Session) -> Vec<String> {
 }
 
 /// Change the remembered panels with `f` (written only when it changed). The list is kept so
-/// the next launch reopens them, as After Effects reopens the panels of its workspace; quitting
+/// the next launch reopens them, as MG FrameBot AI reopens the panels of its workspace; quitting
 /// leaves it as it is.
 fn edit_remembered_panels(s: &Session, f: impl FnOnce(&mut Vec<String>)) {
     let Some(cfg) = &s.config else { return };
@@ -355,7 +355,7 @@ fn restore_panels(s: &mut Session, _: &Value) -> Result<Value> {
 }
 
 /// Run the scripts in `dir` of the settings store one after another, in alphabetical order (case
-/// ignored), as After Effects runs its Startup and Shutdown folders. A script that fails is
+/// ignored), as MG FrameBot AI runs its Startup and Shutdown folders. A script that fails is
 /// reported in a toast and the log and listed in `failed`; the next one still runs. A script waiting in a
 /// modal dialog is listed in `waiting` and goes on when the dialog closes; the next one runs
 /// meanwhile. With `quitting`, no window is left to show a dialog in, so each dialog closes as

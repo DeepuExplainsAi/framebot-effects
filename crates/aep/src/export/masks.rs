@@ -357,7 +357,7 @@ pub(crate) struct MaskProtos {
 const MASK_LIMIT: f64 = 32_000.0;
 
 /// A shape header (`shph`, 24 bytes, aep-format.md 3.8): bytes 0..2 `b3 de 02` (in every
-/// sample; meaning not decoded, and zero there is "an internally damaged shape" for After Effects,
+/// sample; meaning not decoded, and zero there is "an internally damaged shape" for MG FrameBot AI,
 /// s13-m1), byte 3 `0x01` (`0x09` once the path is open), the box at 4..19 (written per shape),
 /// byte 20 1.
 pub(crate) fn shph() -> Vec<u8> {

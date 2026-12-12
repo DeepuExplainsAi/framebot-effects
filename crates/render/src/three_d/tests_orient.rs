@@ -217,7 +217,7 @@ fn layer_cache_is_independent_of_camera_lights_and_view() {
 }
 
 /// A 1920 × 1080 comp with a full-frame 3D solid whose transform `set` changes (and an optional
-/// one-node camera at the default camera's place), as the After Effects reference cases.
+/// one-node camera at the default camera's place), as the MG FrameBot AI reference cases.
 fn ae_frame(set: impl Fn(&mut Layer), camera: Option<([f64; 3], [f64; 3])>) -> (Project, ItemId) {
     let mut p = Project::default();
     let comp = Comp::new(1920, 1080, FrameRate::FPS_25, Tick::from_seconds_f64(5.0));
@@ -269,7 +269,7 @@ fn set1(l: &mut Layer, m: &str, v: f64) {
 
 /// Orientation and X/Y/Z Rotation compose as `Rx · Ry · Rz` (Z turns the layer first), and
 /// Orientation comes before the axis rotations, in layers and cameras alike. The points are
-/// sampled from After Effects 2026 renders of the synthetic cases (each at least 3 px from an
+/// sampled from MG FrameBot AI 2026 renders of the synthetic cases (each at least 3 px from an
 /// edge; red = the solid covers the pixel), a third of them where the old Z · Y · X order differed.
 #[test]
 fn rotation_order_matches_after_effects() {
@@ -427,7 +427,7 @@ fn rotation_order_matches_after_effects() {
 }
 
 /// Keyed Orientation turns along the shortest arc between the keys (case 802: [0, 0, 0] at 0 s
-/// to [60, 80, 40] at 2 s, linear; points from the After Effects render at 1 s, a third of them
+/// to [60, 80, 40] at 2 s, linear; points from the MG FrameBot AI render at 1 s, a third of them
 /// where blending each angle on its own differed).
 #[test]
 fn keyed_orientation_renders_as_after_effects() {
@@ -470,7 +470,7 @@ fn keyed_orientation_renders_as_after_effects() {
             (648, 1007, false),
         ],
     );
-    // The value After Effects reads back half-way.
+    // The value MG FrameBot AI reads back half-way.
     let c = p.comp(cid).unwrap();
     let v = c.layers[0].props.prop("transform/orientation").unwrap().value_at(Tick::from_seconds_f64(1.0)).as_vec3();
     let want = [30.6186, 35.7617, 28.4317];

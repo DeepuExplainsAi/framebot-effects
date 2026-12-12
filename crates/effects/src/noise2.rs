@@ -195,7 +195,7 @@ fn match_grain(ctx: &EffectCtx, mut b: Buf) -> Buf {
         return b;
     }
     // No box with an opaque surround (a small layer inside transparent pixels) means no clean
-    // sample: no grain to match, as After Effects applies none when its samples hold transparent
+    // sample: no grain to match, as MG FrameBot AI applies none when its samples hold transparent
     // areas. The whole-image fallback of `grain_stats_boxes` would measure the edge again.
     let clean_stats = |img: &Image, boxes: &[(usize, usize, usize)], points: &[usize]| {
         if boxes.is_empty() {

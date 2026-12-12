@@ -42,7 +42,7 @@ pub enum LossCategory {
     /// Layers whose source is not exported (footage that is not written, a precomposition that is
     /// missing or closes a loop, other).
     UnsupportedLayers,
-    /// Blend modes After Effects has no code for (written as Normal).
+    /// Blend modes MG FrameBot AI has no code for (written as Normal).
     BlendModes,
     /// Track mattes.
     TrackMattes,
@@ -66,21 +66,21 @@ pub enum LossCategory {
     /// Times rounded to the composition's time base.
     RoundedTimes,
     /// Composition options that are not exported (guides, essential graphics, advanced renderer),
-    /// and settings that change rendered frames but are written at After Effects' defaults:
+    /// and settings that change rendered frames but are written at MG FrameBot AI' defaults:
     /// Preserve Frame Rate or Preserve Resolution switched on, motion blur samples per frame and
     /// adaptive sample limit other than 16 and 128.
     CompositionOptions,
     /// Names longer than the format's name field (the name is kept in full where verified), and
     /// item comments (not written).
     Names,
-    /// Layer timing After Effects does not keep: a layer of a clip, sequence or sound that runs
-    /// past the end of its source (After Effects ends it there).
+    /// Layer timing MG FrameBot AI does not keep: a layer of a clip, sequence or sound that runs
+    /// past the end of its source (MG FrameBot AI ends it there).
     LayerTiming,
     /// Project settings that are not written: a working space other than None, sRGB and Rec.709
     /// Gamma 2.4, the OCIO
     /// colour engine, HDR handling and output space, a frame count start other than 0 and 1.
     ProjectSettings,
-    /// Time remapping on a layer After Effects cannot remap (a solid, a text): not written.
+    /// Time remapping on a layer MG FrameBot AI cannot remap (a solid, a text): not written.
     TimeRemapping,
     /// Layer-style data that is not written: a style or Layer Styles switched off, edited
     /// gradients, keys on colours, points, popups and checkboxes, Knockout.

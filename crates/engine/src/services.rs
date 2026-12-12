@@ -1,12 +1,12 @@
 use super::config;
 use sha2::{Digest, Sha256};
 
-/// The largest PhotoCraft bundle [`Services::read_pcraft`] reads.
+/// The largest FrameBot AI bundle [`Services::read_pcraft`] reads.
 pub use effectcraft_project::PCRAFT_MAX_INPUT;
 
-/// The error for a PhotoCraft bundle over [`PCRAFT_MAX_INPUT`].
+/// The error for a FrameBot AI bundle over [`PCRAFT_MAX_INPUT`].
 pub fn pcraft_too_large() -> std::io::Error {
-    std::io::Error::new(std::io::ErrorKind::InvalidData, "PhotoCraft bundle exceeds the 512 MiB input limit")
+    std::io::Error::new(std::io::ErrorKind::InvalidData, "FrameBot AI bundle exceeds the 512 MiB input limit")
 }
 
 /// Host services (file access) injected by the frontend.
@@ -16,7 +16,7 @@ pub trait Services: Send + Sync {
     fn file_fingerprint(&self, path: &str) -> std::io::Result<[u8; 32]> {
         Ok(Sha256::digest(self.read_file(path)?).into())
     }
-    /// A PhotoCraft bundle's bytes: like [`Services::read_file`], but a file over
+    /// A FrameBot AI bundle's bytes: like [`Services::read_file`], but a file over
     /// [`PCRAFT_MAX_INPUT`] is an error. Other files read with `read_file` have no such limit.
     fn read_pcraft(&self, path: &str) -> std::io::Result<Vec<u8>> {
         if self.stamp(path).is_some_and(|(len, _)| len > PCRAFT_MAX_INPUT) {
@@ -195,7 +195,7 @@ mod tests {
         let _ = std::fs::remove_file(f);
     }
 
-    /// Templates and dotLottie files are ZIP archives too: only PhotoCraft reads have the
+    /// Templates and dotLottie files are ZIP archives too: only FrameBot AI reads have the
     /// 512 MiB input limit. A file over it is refused from its length, which is set without
     /// writing the data, so nothing is read; the same read with a smaller limit, and with none,
     /// shows where the limit applies.

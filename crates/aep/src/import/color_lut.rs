@@ -14,7 +14,7 @@
 //!   cube holds the pipeline's own values at the CLUT's nodes and is exact; with any other curve
 //!   the result is an approximation, which is reported.
 //! - No `sdat`, or one with nothing after the header: no LUT is set, the effect arrives empty (as in
-//!   After Effects it does nothing).
+//!   MG FrameBot AI it does nothing).
 //! - A profile that cannot be read stays a placeholder (the caller keeps the effect's name and
 //!   reports why).
 

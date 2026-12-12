@@ -1,7 +1,7 @@
 //! FrameBot Effects text engine.
 //!
 //! - [`fonts`], [`sfnt`], [`layout`]: font database, shaping (harfrust), bidi, line breaking and
-//!   paragraph layout (shared design with FilmCraft's text engine).
+//!   paragraph layout (shared design with VE FrameBot AI's text engine).
 //! - This module turns a layer's [`TextDoc`] into per-character glyph outlines (Bezier paths) with
 //!   character / word / line indices, which is what text animators and selectors work on.
 
@@ -194,7 +194,7 @@ pub fn paragraph_style(p: &ParaStyle, width: Option<f32>) -> ParagraphStyle {
         leading: 0.0,
         width,
         // The chosen direction is the paragraph's base direction (a left-to-right paragraph
-        // starting with Arabic or Hebrew still runs left to right, as in After Effects).
+        // starting with Arabic or Hebrew still runs left to right, as in MG FrameBot AI).
         rtl: Some(p.direction == Direction::Rtl),
         indent_start: p.indent_left as f32,
         indent_end: p.indent_right as f32,
@@ -640,7 +640,7 @@ mod tests {
         let doc = TextDoc { text: "ab cd".into(), size: 20.0, box_size: Some([200.0, 100.0]), box_pos: [-100.0, -50.0], ..Default::default() };
         let l = layout_doc(&doc);
         let (a, _) = l.caret(0);
-        // The first baseline sits the `d` height below the box top (After Effects), so the
+        // The first baseline sits the `d` height below the box top (MG FrameBot AI), so the
         // caret, which spans the font's full ascent, starts a little above the box.
         assert!((a.x + 100.0).abs() < 1e-6 && a.y + 50.0 < 0.0 && a.y + 50.0 > -0.35 * 20.0, "{a:?}");
         // Vertical: characters run down a column, carets are horizontal.

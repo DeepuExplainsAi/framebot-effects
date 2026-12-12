@@ -1,13 +1,13 @@
 //! The text document a text layer starts from, built in code (`docs/aep-format.md` 3.10): the
-//! smallest dictionary After Effects reads back unchanged (read-backs t2-*, t3-*). `text::build_doc`
+//! smallest dictionary MG FrameBot AI reads back unchanged (read-backs t2-*, t3-*). `text::build_doc`
 //! then writes the text, the runs, the fonts and the box frame into it.
 //!
 //! What stays and why: the font list (`/0/1`, names only), the style and paragraph sheets with
 //! their name only (`/0/5`, `/0/6`; without them the layer is skipped), one text frame (`/0/8`: a
 //! point text's, or a box text's with its outline), the document settings (`/1/0`: the line-break
 //! classes of seven characters, the superscript and subscript size and offset, the small caps
-//! size; without them, or with `/1/0/0` cut down, After Effects refuses or crashes), the composer
-//! (`/1/5`; without it After Effects rewrites the document on open) and one run with one
+//! size; without them, or with `/1/0/0` cut down, MG FrameBot AI refuses or crashes), the composer
+//! (`/1/5`; without it MG FrameBot AI rewrites the document on open) and one run with one
 //! paragraph and one style (`/1/1`) and an empty layout.
 
 use crate::export::textdoc::{TNode, boolean, int, number, string};
@@ -161,7 +161,7 @@ mod tests {
 
 #[cfg(test)]
 mod needed {
-    /// The parts After Effects skips the layer without, or crashes on (read-backs t2-*, t3-*).
+    /// The parts MG FrameBot AI skips the layer without, or crashes on (read-backs t2-*, t3-*).
     #[test]
     fn the_document_keeps_what_after_effects_needs() {
         for boxed in [false, true] {

@@ -7,7 +7,7 @@
 //! project's masks are; a tangent is the handle minus the vertex (232). Feather and expansion are
 //! pixels, opacity a fraction (percent here). The path keyframes (64-byte records, 093) carry time,
 //! interpolation, label, roving and the ease at byte 24 (599, 700: FrameBot Effects's path at 0.5 / 1 /
-//! 1.5 s within 0.5 px of After Effects'); only speed 0 is sampled, another speed is imported as
+//! 1.5 s within 0.5 px of MG FrameBot AI'); only speed 0 is sampled, another speed is imported as
 //! progress per second and reported.
 
 use crate::{Layer as AepLayer, MaskAtom, MaskMode as AepMode, PropNode, ShapePath as AepPath, ValueSource};
@@ -38,7 +38,7 @@ fn mode(m: AepMode) -> Option<MaskMode> {
 
 /// A stored path in layer pixels (`size` is the layer's source size), or why it cannot be used.
 /// The path of a mask whose path was never set: the source rectangle, clockwise from the top left
-/// as After Effects reads it back (900: `[0,0] [0,1080] [1920,1080] [1920,0]`), no tangents.
+/// as MG FrameBot AI reads it back (900: `[0,0] [0,1080] [1920,1080] [1920,0]`), no tangents.
 fn source_rectangle(size: (u32, u32)) -> ShapePath {
     let (w, h) = (f64::from(size.0), f64::from(size.1));
     ShapePath {
@@ -119,7 +119,7 @@ fn import_mask(atom: &MaskAtom<'_, '_>, index: usize, name: &str, what: &str, ml
     let MaskLayer { size, source, tm } = ml;
     let m = &atom.mask;
     // The path: the first shape (the static path, or the shape of the first key). A mask atom
-    // without a Mask Path entry is a mask whose path was never set: After Effects reads it back as
+    // without a Mask Path entry is a mask whose path was never set: MG FrameBot AI reads it back as
     // the layer's source rectangle (900; 901 renders it shrunk by its expansion).
     let unset = atom.path_shapes.is_empty() && atom.atom.get("ADBE Mask Shape").is_none();
     let first = match atom.path_shapes.first() {

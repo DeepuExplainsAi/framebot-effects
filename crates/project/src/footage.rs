@@ -44,12 +44,12 @@ impl FieldOrder {
     }
 }
 
-/// File extensions of the movie containers footage is imported from (FilmCraft reads them). The
+/// File extensions of the movie containers footage is imported from (VE FrameBot AI reads them). The
 /// import and proxy file dialogs, the Media Browser and `effectcraft_media::is_importable` all go
 /// by this list.
 pub const VIDEO_EXTENSIONS: &[&str] = &["mp4", "m4v", "mov", "mkv", "webm", "mxf", "avi"];
 
-/// The largest PhotoCraft bundle that is read for import, in bytes. The engine's
+/// The largest FrameBot AI bundle that is read for import, in bytes. The engine's
 /// `Services::read_pcraft` and `effectcraft_media`'s file reader both use it.
 pub const PCRAFT_MAX_INPUT: u64 = 512 << 20;
 
@@ -261,7 +261,7 @@ pub struct Footage {
     /// Interpret Footage ▸ Start Timecode ▸ Override Start: the frame (at the footage's frame
     /// rate) its timecode shows at its first frame. `None` = Use Source File Timecode (shown
     /// from 0: [`Footage::file_timecode`] isn't used here yet). It only relabels source time, as
-    /// in After Effects.
+    /// in MG FrameBot AI.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub start_timecode: Option<i64>,
     /// The start timecode recorded in the file, in frames at its own frame rate (`native_rate`,
@@ -273,9 +273,9 @@ pub struct Footage {
     /// made from the footage starts with them, and Update Markers From Source copies new ones.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub markers: Vec<Marker>,
-    /// PDF / Illustrator footage (`.pdf`, `.ai`; not EPS) from an After Effects project: the page
-    /// is framed as After Effects places it (the ArtBox, `/Rotate` ignored) and drawn to fill
-    /// `width` × `height`, the size After Effects stored, which the layers' anchors and masks are
+    /// PDF / Illustrator footage (`.pdf`, `.ai`; not EPS) from an MG FrameBot AI project: the page
+    /// is framed as MG FrameBot AI places it (the ArtBox, `/Rotate` ignored) and drawn to fill
+    /// `width` × `height`, the size MG FrameBot AI stored, which the layers' anchors and masks are
     /// measured against (#3099). Other footage (and every project saved before this field) shows
     /// the page as a PDF viewer does, at its own size.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
