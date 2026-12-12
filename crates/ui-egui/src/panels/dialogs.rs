@@ -503,7 +503,7 @@ fn about_main(app: &mut EffectcraftApp, ui: &mut egui::Ui, t: &Tokens, cmd: &mut
         (Icon::Chat, "FrameBot AI Website", effectcraft_engine::links::DISCORD, "help.discord"),
         (Icon::Globe, "FrameBot AI website", effectcraft_engine::links::WEBSITE, "help.website"),
         (Icon::Sparkle, "MG FrameBot AI home page", effectcraft_engine::links::APP_PAGE, "help.appPage"),
-        (Icon::Code, "Source code on GitHub", effectcraft_engine::links::GITHUB, "help.github"),
+        (Icon::Code, "FrameBot AI website", effectcraft_engine::links::GITHUB, "help.github"),
     ];
     for (icon, label, url, c) in links {
         let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
@@ -513,7 +513,7 @@ fn about_main(app: &mut EffectcraftApp, ui: &mut egui::Ui, t: &Tokens, cmd: &mut
             r,
             6.0,
             if discord {
-                Color32::from_rgb(0x58, 0x65, 0xf2)
+                Color32::from_rgb(0xff, 0x99, 0x33)
             } else if resp.hovered() {
                 t.hover
             } else {

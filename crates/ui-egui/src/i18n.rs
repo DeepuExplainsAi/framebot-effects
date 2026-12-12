@@ -1076,7 +1076,7 @@ const SIMPLIFIED_CHINESE: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "提供反馈..."),
     ("help.website", "FrameBot AI Website", "FrameBot AI 网站"),
     ("help.appPage", "MG FrameBot AI Home Page", "MG FrameBot AI 主页"),
-    ("help.github", "MG FrameBot AI on GitHub", "GitHub 上的 MG FrameBot AI"),
+    ("help.github", "MG FrameBot AI home", "GitHub 上的 MG FrameBot AI"),
     ("file.openDemoProject", "Open Demo Project", "打开示例项目"),
 ];
 
@@ -1711,7 +1711,7 @@ const SWEDISH: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "Ge återkoppling..."),
     ("help.website", "FrameBot AI Website", "FrameBot AIs webbplats"),
     ("help.appPage", "MG FrameBot AI Home Page", "EffectCrafts startsida"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI på GitHub"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI på GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Öppna demoprojekt"),
     ("", "Recent Script Files", "Senaste skriptfiler"),
     ("layer.newPrimitive", "3D Primitive...", "3D-primitiv..."),
@@ -2356,7 +2356,7 @@ const TRADITIONAL_CHINESE: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "提供意見..."),
     ("help.website", "FrameBot AI Website", "FrameBot AI 網站"),
     ("help.appPage", "MG FrameBot AI Home Page", "MG FrameBot AI 首頁"),
-    ("help.github", "MG FrameBot AI on GitHub", "GitHub 上的 MG FrameBot AI"),
+    ("help.github", "MG FrameBot AI home", "GitHub 上的 MG FrameBot AI"),
     ("file.openDemoProject", "Open Demo Project", "開啟範例專案"),
 ];
 
@@ -2994,7 +2994,7 @@ const JAPANESE: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "フィードバックを送信..."),
     ("help.website", "FrameBot AI Website", "FrameBot AIウェブサイト"),
     ("help.appPage", "MG FrameBot AI Home Page", "MG FrameBot AIホームページ"),
-    ("help.github", "MG FrameBot AI on GitHub", "GitHubのMG FrameBot AI"),
+    ("help.github", "MG FrameBot AI home", "GitHubのMG FrameBot AI"),
     ("file.openDemoProject", "Open Demo Project", "デモプロジェクトを開く"),
 ];
 
@@ -3635,7 +3635,7 @@ const UKRAINIAN: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "Надіслати відгук..."),
     ("help.website", "FrameBot AI Website", "Вебсайт FrameBot AI"),
     ("help.appPage", "MG FrameBot AI Home Page", "Домашня сторінка MG FrameBot AI"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI на GitHub"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI на GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Відкрити демонстраційний проєкт"),
 ];
 
@@ -4277,7 +4277,7 @@ const SPANISH: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "Enviar comentarios..."),
     ("help.website", "FrameBot AI Website", "Sitio web de FrameBot AI"),
     ("help.appPage", "MG FrameBot AI Home Page", "Página de inicio de MG FrameBot AI"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI en GitHub"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI en GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Abrir proyecto de demostración"),
 ];
 
@@ -4917,7 +4917,7 @@ const PORTUGUESE: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "Enviar comentários..."),
     ("help.website", "FrameBot AI Website", "Site do FrameBot AI"),
     ("help.appPage", "MG FrameBot AI Home Page", "Página inicial do MG FrameBot AI"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI no GitHub"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI no GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Abrir projeto de demonstração"),
 ];
 
@@ -5559,7 +5559,7 @@ const RUSSIAN: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "Оставить отзыв..."),
     ("help.website", "FrameBot AI Website", "Сайт FrameBot AI"),
     ("help.appPage", "MG FrameBot AI Home Page", "Главная страница MG FrameBot AI"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI на GitHub"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI на GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Открыть демонстрационный проект"),
 ];
 
@@ -6199,7 +6199,7 @@ const FRENCH: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "Envoyer des commentaires..."),
     ("help.website", "FrameBot AI Website", "Site web FrameBot AI"),
     ("help.appPage", "MG FrameBot AI Home Page", "Page d’accueil MG FrameBot AI"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI sur GitHub"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI sur GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Ouvrir le projet de démonstration"),
 ];
 
@@ -6839,7 +6839,7 @@ const GERMAN: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "Feedback senden..."),
     ("help.website", "FrameBot AI Website", "FrameBot AI-Website"),
     ("help.appPage", "MG FrameBot AI Home Page", "MG FrameBot AI-Startseite"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI auf GitHub"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI auf GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Demoprojekt öffnen"),
 ];
 
@@ -7476,7 +7476,7 @@ const POLISH: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "Prześlij opinię..."),
     ("help.website", "FrameBot AI Website", "Witryna FrameBot AI"),
     ("help.appPage", "MG FrameBot AI Home Page", "Strona główna MG FrameBot AI"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI w serwisie GitHub"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI w serwisie GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Otwórz projekt demonstracyjny"),
     ("", "Recent Script Files", "Ostatnie pliki skryptów"),
     ("layer.newPrimitive", "3D Primitive...", "Bryła podstawowa 3D..."),
@@ -8117,7 +8117,7 @@ const CZECH: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "Poskytnout zpětnou vazbu..."),
     ("help.website", "FrameBot AI Website", "Web FrameBot AI"),
     ("help.appPage", "MG FrameBot AI Home Page", "Domovská stránka MG FrameBot AI"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI na GitHubu"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI na GitHubu"),
     ("file.openDemoProject", "Open Demo Project", "Otevřít ukázkový projekt"),
 ];
 
@@ -8758,7 +8758,7 @@ const GEORGIAN: &[(&str, &str, &str)] = &[
     ("help.reportIssue", "Provide Feedback...", "გამოხმაურების გაგზავნა..."),
     ("help.website", "FrameBot AI Website", "FrameBot AI-ის ვებსაიტი"),
     ("help.appPage", "MG FrameBot AI Home Page", "MG FrameBot AI-ის საწყისი გვერდი"),
-    ("help.github", "MG FrameBot AI on GitHub", "MG FrameBot AI GitHub-ზე"),
+    ("help.github", "MG FrameBot AI home", "MG FrameBot AI GitHub-ზე"),
     ("file.openDemoProject", "Open Demo Project", "სადემონსტრაციო პროექტის გახსნა"),
 ];
 

@@ -31,7 +31,7 @@ use crate::commands::{CommandSpec, always, b_p, bad, str_p};
 use crate::{PluginLoader, PluginPreviewer, Result, Session, cmd, query};
 
 /// The community catalog.
-pub const CATALOG_URL: &str = "https://raw.githubusercontent.com/storytold/effectcraft-plugins/main/index.json";
+pub const CATALOG_URL: &str = "https://www.framebotai.com/plugins/index.json";
 /// Guidance for the missing official catalog, also used to identify this error in frontends.
 pub const COMMUNITY_CATALOG_UNAVAILABLE: &str =
     "The community plug-in catalog is unavailable. To install a downloaded .wasm plug-in, choose Effect ▸ Install Effect Plug-in…";

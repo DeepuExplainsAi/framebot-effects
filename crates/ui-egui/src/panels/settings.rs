@@ -390,7 +390,7 @@ fn theme_preview(ui: &mut egui::Ui, kind: ThemeKind, width: f32) {
     painter.rect_filled(
         Rect::from_min_max(pos2(bar.right() - 22.0, bar.top() + 3.0), pos2(bar.right() - 4.0, bar.bottom() - 3.0)),
         3.5,
-        egui::Color32::from_rgb(0x58, 0x65, 0xf2),
+        egui::Color32::from_rgb(0xff, 0x99, 0x33),
     );
     let gap = 2.0;
     let body = Rect::from_min_max(pos2(rect.left() + gap, bar.bottom() + gap), pos2(rect.right() - gap, rect.bottom() - gap));
@@ -823,7 +823,7 @@ fn library_links_ui(app: &mut EffectcraftApp, ui: &mut egui::Ui, t: &Tokens, p: 
         }
         let repo = s("repo");
         if repo.starts_with("https://") {
-            let label = if repo.starts_with("https://github.com/") { tr("Open on GitHub") } else { tr("Source") };
+            let label = if repo.starts_with("https://github.com/") { tr("Open page") } else { tr("Source") };
             let r = ui.link(label);
             reg(app, &format!("settings.library.repo.{id}"), &r, "Source");
             if r.clicked() {

@@ -277,8 +277,6 @@ fn rail_ui(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, rail:
     let links = [
         (Icon::Chat, "FrameBot AI Website", "help.discord"),
         (Icon::Globe, "framebotai.com", "help.website"),
-        (Icon::Globe, "MG FrameBot AI home page", "help.appPage"),
-        (Icon::Code, "MG FrameBot AI on GitHub", "help.github"),
     ];
     let sib = effectcraft_engine::links::SIBLINGS;
     let sib_rows = sib.len().div_ceil(2) as f32;
@@ -292,7 +290,7 @@ fn rail_ui(app: &mut EffectcraftApp, ui: &mut egui::Ui, p: &egui::Painter, rail:
         let resp = ui.interact(r, egui::Id::unique(("home-link", cmd)), Sense::click());
         let discord = cmd == "help.discord";
         if discord {
-            p.rect_filled(r, 13.0, Color32::from_rgb(0x58, 0x65, 0xf2));
+            p.rect_filled(r, 13.0, Color32::from_rgb(0xff, 0x99, 0x33));
         } else if resp.hovered() {
             p.rect_filled(r, 13.0, t.hover);
         }
