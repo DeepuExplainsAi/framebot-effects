@@ -176,7 +176,7 @@ impl Tokens {
             danger: Color32::from_rgb(0xe0, 0x4a, 0x3c),
             warning: Color32::from_rgb(0xe8, 0x9a, 0x2c),
             fx_header: Color32::from_rgb(0x2a, 0x2a, 0x2a),
-            fx_header_active: Color32::from_rgb(0x2f, 0x3a, 0x52),
+            fx_header_active: Color32::from_rgb(0x4a, 0x34, 0x1e),
             tl_graph_selected: Color32::from_rgb(0x2a, 0x2a, 0x2a),
             switch_well: Color32::from_rgb(0x19, 0x19, 0x19),
             tl_nav_bar: Color32::from_rgb(0x55, 0x55, 0x55),
@@ -234,7 +234,7 @@ impl Tokens {
                 // Custom-painted surfaces in the Light palette, so dark text stays readable on
                 // them (#644).
                 fx_header: Color32::from_rgb(0xd8, 0xd8, 0xd8),
-                fx_header_active: Color32::from_rgb(0xb0, 0xcf, 0xec),
+                fx_header_active: Color32::from_rgb(0xf5, 0xd5, 0xb0),
                 tl_graph_selected: Color32::from_rgb(0xc2, 0xc2, 0xc2),
                 switch_well: Color32::from_rgb(0xf2, 0xf2, 0xf2),
                 tl_nav_bar: Color32::from_rgb(0x9a, 0x9a, 0x9a),
