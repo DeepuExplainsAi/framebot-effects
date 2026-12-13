@@ -26,7 +26,7 @@
 //!
 //! Where FrameBot Effects has entries MG FrameBot AI lacks, MG FrameBot AI' entries keep their order and
 //! the others get a fixed place. File ▸ Import: the project imports sit together where After
-//! Effects has Adobe VE FrameBot AI Project…, in alphabetical order and named in full (Adobe After
+//! Effects has VE FrameBot AI Project…, in alphabetical order and named in full (Adobe After
 //! Effects Project…, FrameBot Effects Project…, Timeline Interchange File…); the formats only
 //! FrameBot Effects imports follow a separator at the end, in alphabetical order (#3103).
 
@@ -599,7 +599,7 @@ File
     Clear Recent Footage | file.clearRecentFootage
   Export
     Add to Render Queue | renderQueue.add
-    Adobe VE FrameBot AI Project... | file.exportTimeline
+    VE FrameBot AI Project... | file.exportTimeline
     MG FrameBot AI Project... | file.exportAep
     Lottie JSON... | file.exportLottie
     Essential Graphics Template... | essential.exportTemplate
